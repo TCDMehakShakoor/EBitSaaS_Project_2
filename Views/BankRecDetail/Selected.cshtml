@@ -1,0 +1,49 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.BankRecD
+
+<div class="modal-header" id="Modalheader">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Are you sure to delete this Address?</h4>
+</div>
+
+<div class="modal-body">
+    <div class="row">
+
+       
+
+        <div class="col-lg-9">
+            @if (@Model.Selected == false)
+            {
+                <h3>Are you sure to select this record?</h3>
+            }
+            else if (@Model.Posted == false)
+            {
+                <h3>Are you sure to Posted this record?</h3>
+            }
+            else { 
+            
+                   <h3>Already Posted this record</h3>
+            }
+
+        </div>
+
+    </div>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="modal-footer">
+        <button class="btn btn-danger" type="submit">
+            <span class='glyphicon glyphicon-check'></span>
+            <span>Yes</span>
+        </button>
+        <button class="btn" type="button" data-dismiss="modal">
+            <span class='glyphicon glyphicon-remove'></span>
+            <span>No</span>
+        </button>
+    </div>
+}

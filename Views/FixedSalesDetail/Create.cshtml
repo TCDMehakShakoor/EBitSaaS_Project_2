@@ -1,0 +1,243 @@
+﻿@model CoreModel.Models.FDChallanD
+
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/selectpicker.js"></script>
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<script src="~/Scripts/Forms/SockList.js"></script>
+<script src="~/Scripts/Formula/IssueSideFormula.js"></script>
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Add Transaction</h4>
+</div>
+
+
+@using (Html.BeginForm())
+{
+
+    <div class="modal-body">
+
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(model => model.RefID)
+            @Html.HiddenFor(model => model.IRefID)
+            @Html.HiddenFor(model => model.IRefSeq)
+            @Html.HiddenFor(model => model.Unit)
+            @*@Html.HiddenFor(model => model.Rate)
+            @Html.HiddenFor(model => model.Amount)*@
+            @Html.HiddenFor(model => model.cRefID)
+            @Html.HiddenFor(model => model.cRefSeq)
+            @Html.HiddenFor(model => model.JobID)
+            @Html.HiddenFor(model => model.cInputtype)
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.ContractID, new { @class = "control-label" })
+                    @Html.DropDownList("ContractID", null, htmlAttributes: new {  @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.ContractID)
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.ItemID, new { @class = "control-label" })
+                    @Html.DropDownList("ItemID", null, htmlAttributes: new { @id = "cItemID", @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.ItemID)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Brand, new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Brand, htmlAttributes: new { @class = "form-control hidden", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.Brand)
+
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Quality, new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Quality, htmlAttributes: new { @class = "form-control hidden", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.Quality)
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Modal, new { @class = "control-label" })
+
+                    @Html.TextBoxFor(model => model.Modal, htmlAttributes: new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.Modal)
+
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Serial, new { @class = "control-label" })
+
+                    @Html.TextBoxFor(model => model.Serial, htmlAttributes: new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.Serial)
+
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.LocationID, new { @class = "control-label" })
+                    @Html.DropDownList("LocationID", null, htmlAttributes: new { @id = "cLocationID", @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.LocationID)
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Packing, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Packing, new { @class = "form-control hidden", @id = "Packing", @readonly = "readonly", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Packing, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Pcs, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Pcs, new { @class = "form-control hidden", @id = "Pcs", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Pcs, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Quantity, new { @class = "form-control hidden", @id = "Quantity", @readonly = "readonly", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Rate, htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @id = "Rate", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Rate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control hidden", @id = "Amount", @readonly = "readonly", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Tax, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Tax, new { @class = "form-control hidden", @id = "Tax", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Tax, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TaxAmount, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.TaxAmount, new { @class = "form-control hidden", @id = "TaxAmount", @readonly = "readonly", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.TaxAmount, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NetAmount, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.NetAmount, new { @class = "form-control hidden", @id = "NetAmount", @readonly = "readonly", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.NetAmount, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Remarks, new { @class = "control-label" })
+                    @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control", rows = "3", @id = "Remark", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+        @*        <input class="btn btn-primary" type="submit" value="Save changes" >*@
+
+        <button class="btn btn-success" type="submit">
+            <span class='glyphicon glyphicon-saved'></span>
+            <span>Save Changes</span>
+        </button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+
+        var RefID = $('select#RefID option:selected').val();
+
+        $('#ContractID').change(function () {
+            var ContractID = $(this).val();
+
+            $.ajax({
+                type: "post",
+                url: "/FixedSalesDetail/GetJobItemData",
+                data: { ContractID: ContractID },
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                    $("#cItemID").empty();
+                    $("#cLocationID").empty();
+                    $.each(data, function (i, d) {
+                        $("#cItemID").append('<option value=' + d.ItemID + '>' + d.ItemName + '</option>');
+                        $("#Brand").val(d.Brand);
+                        $("#Quality").val(d.Quality);
+                        $("#Modal").val(d.Modal);
+                        $("#Serial").val(d.Serial);
+                        $("#cLocationID").append('<option value=' + d.LocationID + '>' + d.LocationName + '</option>');
+                        $("#JobID").val(d.JobID);
+                        $("#IRefID").val(d.RefID);
+                        $("#IRefSeq").val(d.IRefSeq);
+                        $("#Packing").val(d.Packing);
+                        $("#Pcs").val(d.Pcs);
+                        $("#Quantity").val(d.DQuantity);
+                        $("#cInputtype").val(d.cInputype);
+                        //$("#Rate").val(d.cRate);
+                        
+                    });
+                    $("#cItemID").selectpicker('refresh');
+                    $("#cLocationID").selectpicker('refresh');
+                    
+                   // $("#cSizeID").selectpicker('refresh');
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+        });
+
+        //$.ajax({
+        //    type: "post",
+        //    url: "/FifoStockList/GetItemLoad",
+        //    data: { RefID: RefID },
+        //    datatype: "json",
+        //    cache: false,
+        //    success: function (data) {
+        //        if ($('select#cItemID option:selected').val() != 0) {
+
+        //        } else {
+        //            $("#cItemID").empty();
+        //            $.each(data, function (i, d) {
+
+        //                $("#cItemID").append("<option value='" + d.ID + "'>" + d.Name + "</option>");
+
+        //            });
+        //            $('#IRefID').val(RefID);
+        //            $("#cItemID").selectpicker('refresh');
+        //        }
+        //    },
+        //    failure: function (data) {
+        //        alert('error occured');
+        //    }
+
+        //});
+
+    });
+</script>
+<script src="~/Scripts/AllDate.js"></script>
+<script src="~/Scripts/Formula/TaxAmountFormula.js"></script>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

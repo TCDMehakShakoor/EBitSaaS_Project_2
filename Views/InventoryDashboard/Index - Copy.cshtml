@@ -1,0 +1,123 @@
+﻿@using TestAjax.Helpers
+
+
+@*<script src="~/Scripts/Chart.js"></script>*@
+<script src="~/Scripts/jquery-2.1.1.js"></script>
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+
+
+@*<script>
+
+    var PieChartData =
+        {
+            labels:  [@Html.Raw(ViewBag.Productname_List)],
+            datasets: [{
+                label: 'ProductWise Sales Count',
+                backgroundColor: [
+                    "#f990a7",
+                    "#aad2ed",
+                    "#9966FF",
+                    "#99e5e5",
+                    "#f7bd83",
+                ],
+                borderWidth: 2,
+                data: [@ViewBag.MobileCount_List]
+                }]
+        };
+
+    window.onload = function () {
+        var ctx1 = document.getElementById("Piecanvas").getContext("2d");
+        window.myBar = new Chart(ctx1,
+            {
+                type: 'pie',
+                data: PieChartData,
+                options:
+                    {
+                        title:
+                        {
+                            display: true,
+                            text: "ProductWise Sales Count"
+                        },
+                        responsive: true,
+                        maintainAspectRatio: true
+                    }
+            });
+    }
+</script>*@ 
+
+
+<div class="row">
+    <div class="col-lg-7 col-xs-6">
+        <!-- small box -->
+        <div class="small-box bg-green">
+            <div class="inner">
+                <h3 style="font-size: 33px; font-weight: bold; ">Home Page Customization</h3>
+                <p>Currently your Home Page is set to show no information,<br /> you can customize this page please hit customize content to layout link.</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-pie-graph"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <!-- ./col -->
+  
+    <!-- ./col -->
+ 
+    <!-- ./col -->
+   
+</div>
+<!-- ./col -->
+@*Mid Body*@
+
+
+
+@*<div class="row">
+    <section class="col-lg-7 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header ">
+                <i class="fa fa-th"></i>
+                <h3 class="box-title">Chart</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="remove">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="box-body border-radius-none">
+                <canvas id="Piecanvas" width="6" height="4"></canvas>
+            </div>
+        </div>
+    </section>
+    <section class="col-lg-5 connectedSortable">
+
+        <div class="box box-solid bg-teal-gradient">
+            <div class="box-header">
+                <i class="fa fa-th"></i>
+                <h3 class="box-title">Chart</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="remove">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="box-body border-radius-none">
+
+                <div id="container" style="height: 250px;"></div>
+            </div>
+        </div>
+    </section>
+
+
+</div>*@
+@*End Mid Body*@
+
+
+
+<script src="~/Scripts/AdminLTE/dist/js/pages/dashboard.js"></script>

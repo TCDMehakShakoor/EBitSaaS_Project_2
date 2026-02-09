@@ -1,0 +1,82 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.JOrderD3View>
+
+    <link rel="stylesheet" href="~/Content/style.css" />
+
+    <style>
+        .Descc {
+            font-size: 11px;
+            color: gray;
+        }
+    </style>
+    <div class="panel" id="mySeachDiv">
+
+        <table class="table table-hover" id="Table3">
+            <tr>
+                <th>
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "JobOrderDetail3", routeValues: new { RefID = ViewBag.RefID }, htmlAttributes: new { @id = "ThirdGridAddButton", @class = "btn btn-success pull-left" })
+                </th>
+
+                <th>
+                    @Html.Label("Size")
+                </th>
+
+                <th>
+                    @Html.Label("Quantity")
+                </th>
+
+
+
+                <th>
+
+                </th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "JobOrderDetail3", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "ThirdGridButton", @class = "btn btn-default" })
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.SizeName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Quantity)
+                    </td>
+
+                    <td>
+                        <div class="pull-right">
+                            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "JobOrderDetail3", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "ThirdGridButton", @class = "btn btn-danger" })
+                        </div>
+                    </td>
+                </tr>
+            }
+            @*<tfoot>
+                    <tr>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>Total :</label>
+                        </td>
+
+                        <td></td>
+                        <td></td>
+                        <td></td>
+
+                        <td id="number">
+                            <label>@string.Format("{0:#,##0.00}", @ViewBag.TotalAmount)</label>
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>*@
+        </table>
+    </div>
+
+
+
+
+
+
+    <script src="~/Scripts/Forms/JobTabWiseModal.js"></script>

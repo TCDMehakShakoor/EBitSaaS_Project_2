@@ -1,0 +1,344 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.FOCInvoiceM
+
+@{
+    ViewBag.Title = "Edit";
+    
+}
+@{
+
+    int EditLock = ViewBag.EditLock;
+}
+
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h2 class="Inputhead">@ViewBag.Heading</h2>
+                    <span class="MiniHeading">FOC Sales</span>
+
+            </div>
+            <div class="col-md-6">
+                <div class="ManualHeader">
+                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span> <span> Insert Transition</span>", "Add", "Create", "CBookD", routeValues: new { PersonId = Model.Id }, htmlAttributes: new { data_modal = "", @class = "btn btn-info" })*@
+
+                  
+                    <button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Edit", "FOCSales", new { FID = @ViewBag.MenuID }, null)';return false;">
+                        <span class='glyphicon glyphicon-saved'></span>
+                        <span>Update</span>
+                    </button>
+                    @if (EditLock == 0)
+                    {
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "FOCSales", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                    }
+                    else { 
+
+                    @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "FOCSales", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.RefNo)
+        @Html.HiddenFor(model => model.CompanyID)
+        @*@Html.HiddenFor(model => model.InputType)*@
+        @Html.HiddenFor(model => model.InputType, htmlAttributes: new { @Value = @TempData["cInPutType"] })
+        @Html.HiddenFor(model => model.UserID)
+        
+        @Html.HiddenFor(model => model.AdvancePaid)
+        @Html.HiddenFor(model => model.Discount)
+        @Html.HiddenFor(model => model.AdvanceBal)
+        
+        <div class="row">
+            <div class="col-md-6">
+              @*  @Html.LabelFor(model => model.CompanyID, "Company", new { @class = "control-label" })*@
+                @Html.LabelFor(model => model.CompanyID, new { @class = "control-label" })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+            </div>
+        
+
+    @if (EditLock != 0){
+            <div class="col-md-6">         
+                <div class="col-sm-9">
+                    @Html.LabelFor(model => model.RefID, htmlAttributes: new { @class = "control-label hidden" })
+                    <div class="row">
+                        <div class="col-sm-6">
+                            @Html.DropDownList("RefID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker hidden" })
+                            @Html.ValidationMessageFor(model => model.RefID)
+                            @Html.HiddenFor(model => model.RefID)
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-danger pull-left" id="btnUpload" type="button" style="display:none;">
+                                <span class='glyphicon glyphicon-refresh'></span>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>                  
+            </div>
+    }
+    else
+    {
+            <div class="col-md-6">         
+                <div class="col-sm-9">
+                    @Html.LabelFor(model => model.RefID, htmlAttributes: new { @class = "control-label hidden" })
+                    <div class="row">
+                        <div class="col-sm-6">
+                            @Html.DropDownList("RefID", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                            @Html.ValidationMessageFor(model => model.RefID)
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-danger pull-left" id="btnUpload" type="button" style="display:none;">
+                                <span class='glyphicon glyphicon-refresh'></span>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>                  
+            </div>
+        
+    }
+    
+         
+        </div>
+        @*<div class="row">
+            <div class="col-sm-9">
+                Level 1: .col-sm-9
+                <div class="row">
+                    <div class="col-8 col-sm-4">
+                        Level 2: .col-8 .col-sm-6
+                    </div>
+                    <div class="col-4 col-sm-6">
+                        Level 2: .col-4 .col-sm-6
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.PartyID, new { @class = "control-label" })
+                    @Html.DropDownList("PartyID", null, htmlAttributes: new {  @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.PartyID)
+
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.Discount, htmlAttributes: new { @class = "control-label hidden" })
+                    @*@Html.TextBoxFor(model => model.Discount, new { @class = "form-control", @id = "Discount", @autocomplete = "off" })*@
+                    @Html.EditorFor(model => model.Discount, new { htmlAttributes = new { @class = "form-control hidden", @id = "Discount", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Discount, "", new { @class = "text-danger" })
+                </div>            
+                
+                <div class="col-md-2 right-addon">
+                    @Html.LabelFor(model => model.Freight, htmlAttributes: new { @class = "control-label hidden" })
+                    @*@Html.TextBoxFor(model => model.Freight, new { @class = "form-control", @id = "Freight", @autocomplete = "off" })*@
+                    @Html.EditorFor(model => model.Freight, new { htmlAttributes = new { @class = "form-control hidden", @id = "Freight", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Freight, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.SPersonID, new { @class = "control-label" })
+                @Html.DropDownList("SPersonID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.SPersonID)
+                @*@Html.HiddenFor(model => model.SPersonID)*@
+
+            </div>
+
+        </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control", @id = "VDate" } })
+                        @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+      
+
+
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.DRefNo, htmlAttributes: new { @class = "control-label" })
+                        @*@Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { @readonly = "readonly", @class = "form-control" })*@
+                        @Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { disabled = "disabled", @style = "background:#ffffff !important;", @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.DRefNo, "", new { @class = "text-danger" })
+
+                    </div>
+                
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.AdvanceBal, htmlAttributes: new { @class = "control-label hidden" })
+                    @*@Html.TextBoxFor(model => model.MWHTax, new { @class = "form-control", @id = "MWHTax", @autocomplete = "off" })*@
+                    @Html.EditorFor(model => model.AdvanceBal, new { htmlAttributes = new { @class = "form-control hidden", @id = "MWHTax", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.AdvanceBal, "", new { @class = "text-danger" })
+                </div>
+
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.MWHTax, htmlAttributes: new { @class = "control-label hidden" })
+                        @*@Html.TextBoxFor(model => model.MWHTax, new { @class = "form-control", @id = "MWHTax", @autocomplete = "off" })*@
+                        @Html.EditorFor(model => model.MWHTax, new { htmlAttributes = new { @class = "form-control hidden", @id = "MWHTax", @autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.MWHTax, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+
+                    @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            
+        </div>
+}
+    <script>
+        $(document).ready(function () {
+            $('#btnUpload').click(function () {
+
+
+                $.ajax({
+                    url: "/FOCSales/FireButtonClick",
+                    type: 'POST',
+
+                    data: { 'PartyID': $('select#PartyID option:selected').val(), 'InvoiceID': $('#Id').val(), 'RefID': $('select#RefID option:selected').val() },
+
+                    cache: false,
+                    success: function (result) {
+
+                        $('#replacetarget').load("/FOCSalesDetail/Index/" + $('#Id').val());
+                    },
+
+                });
+            });
+        });
+    </script>
+    <!-- modal placeholder-->
+    <div id='myModal' class='modal fade in'>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id='myModalContent'></div>
+            </div>
+        </div>
+    </div>
+    <div id='myModal-Delete' class='modal fade in'>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id='myModalContent-Delete'></div>
+            </div>
+        </div>
+    </div>
+<div id='myModal2' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent2'></div>
+        </div>
+    </div>
+</div>
+
+<div id='myModal3' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent3'></div>
+        </div>
+    </div>
+</div>
+
+    @*<ul class="nav nav-tabs" role="tablist">
+        <li role="presentation" class="active"><a href="#first" aria-controls="first" role="tab" data-toggle="tab">Invoice Information</a></li>
+        <li role="presentation"><a href="#second" aria-controls="second" role="tab" data-toggle="tab">Account Information</a></li>
+
+
+
+    </ul>*@
+    
+       
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 class="Inputhead">Item Information</h2>
+                    <br />
+                </div>
+                <div class="col-md-12" id="replacetarget">
+                    
+                    @{ Html.RenderAction("Index", "FOCSalesDetail", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+                </div>
+            </div>
+            @*<div class="row">
+                <div class="col-md-12">
+                    <h2 class="Inputhead">Receipt Information</h2>
+                    <br />
+                </div>
+                <div class="col-md-12" id="replacetarget2">
+                    
+                    @{ Html.RenderAction("Index", "ReceiptDetail2", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 class="Inputhead">Receipt Return Information</h2>
+                    <br />
+                </div>
+                <div class="col-md-12" id="replacetarget3">
+
+                    @{ Html.RenderAction("Index", "ReceiptDetail3", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+                </div>
+            </div>*@
+
+
+
+    @*<script>
+        $("#MWHTax").bind("propertychange change keyup paste input", function () {
+            var x = $("#TotalAmount").val(),
+                y = $("#MWHTax").val(),
+
+
+            result = "";
+            var a = document.getElementById("TotalAmount").value;
+            var b = document.getElementById("MWHTax").value;
+            var c = (a * b);
+            //if (val1.length > 0) {
+            //    result = val1 * val2;
+            //}
+            3
+
+
+            if (y.length > 0) {
+
+                result = y;
+            }
+
+
+
+
+            $("#Discount").val(c);
+
+
+
+        });*@
+
+
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/AllDate.js"></script>
+    }

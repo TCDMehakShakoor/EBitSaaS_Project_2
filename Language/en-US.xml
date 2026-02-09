@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<values>
+
+  <value key="msgUploadFile" message="Please Upload the File" />
+  <value key="msgChequeNumberRequired" message="Cheque Number is mandatory" />
+  <value key="RequiredField" message="Please fill this field" />
+  <value key="StringLength" message="Please enter charachters less than 20" />
+  <value key="StringLength50" message="Please enter charachters less than 50" />
+  <value key="StringLength90" message="Please enter charachters less than 90" />
+  <value key="StringLength200" message="Please enter charachters less than 200" />
+  <value key="StringLength500" message="Please enter charachters less than 500" />
+  <value key="EndGreater" message="EndDate should be greater than StartDate" />
+  <!--<value key="NICStringLength" message="A valid N.I.C No contains 13 digits" />-->
+  <value key="Invalid" message="Please enter valid input" />
+  <value key="Numeric" message="Please enter digits only" />
+  <value key="Email" message="Please enter a valid email address" />
+  <value key="StringLength4" message="Code should not be greater than 4"/>
+  <value key="StringLength5" message="Prefix should not be greater than 5"/>
+  <value key="StringLength10" message="Code should not be greater than 10"/>
+  <value key="StringLength1" message="Separation should not be greater than 1"/>
+  <value key="StringLength2" message="Both Seperation can not be identical"/>
+  <value key="Insert" message="Record Saved Successfully"/>
+  <value key="NotSaved" message="Record Not Saved"/>
+  <value key="Update" message="Record Updated Successfully"/>
+  <value key="Delete" message="Record Deleted Successfully"/>
+  <value key="Duplicate" message="Record with the same Field already exist"/>
+  <value key="DuplicateAccountCode" message="Record with the same Account Code already exist"/>
+  <value key="InsertPermission" message="You do not have permission to Insert record"/>
+  <value key="UpdatePermission" message="You do not have permission to Update record"/>
+  <value key="DeletePermission" message="You do not have permission to Delete record"/>
+  <value key="CheckExpiry" message="Sorry, Your Software key has been expired"/>
+  <value key="NotToDelete" message="This record can not be deleted"/>
+  <value key="NotToDeleteEmployee" message= "This Employee can not be deleted because its user exists "/>
+  <value key="InactiveAccount" message="This account is currently Inactive"/>
+  <value key="Invalid" message="Invalid Credentials"/>
+  <value key="EmployeeHasUser" message="The employee you selected already has a user acount"/>
+  <value key="BPTab" message="Please check if you have filled all tabs properly"/>
+  <value key="BranchUserDuplicate" message="This branch has already been assigned to the selected User"/>
+
+  <value key="AdminRigts" message="You can not change Admin Rights"/>
+  <value key="AdminRigtsEdit" message="You can not Edit Admin"/>
+  <value key="AdminRigtsDelete" message="You can not Delete Admin"/>
+
+  <value key="AdminDataPrivileges" message="You can not change Admin Privileges"/>
+  <value key="AdminDataPrivilegesDelete" message="You can not Delete Admin Privileges"/>
+
+
+  <value key="AdminUser" message="You can not Update Admin User"/>
+  <value key="AdminUserDelete" message="You can not Delete Admin User"/>
+
+
+  <value key="RoleAssign" message="Roles Assigned Successfully"/>
+  <value key="RightsUpdated" message="Rights updated successfully"/>
+  <value key="FormDuplicate" message="This form has already been assigned"/>
+  <value key="NotInsert" message="Record Not Saved Your Credit Amount Is Not Equal To Debit Amount"/>
+
+  <value key="GLLock" message="Your GL is now lock."/>
+  <value key="GLUNLock" message="Your GL is now unlock."/>
+  <value key="VoucherTypeCode" message="Please select voucher type."/>
+  <value key="BPAccountCode" message="Please select business partner account."/>
+  <value key="CurrencySelect" message="Please select currency."/>
+  <value key="SelectPaymentMode" message="Please the payment Mode."/>
+  <value key="SelectPaymentAccount" message="Please the payment Account."/>
+  <value key="FormDuplicate" message="This form has already been assigned"/>
+
+  <value key="UnathorizedPerson" message="You are not authenticated"/>
+  <value key="Aplhabets" message="Please Enter Alphabets Only."/>
+  <value key="Numeric" message="Please Enter Numbers Only."/>
+  <value key="Amount" message="Please Enter Amount(0.0000)."/>
+  <value key="Contect" message="Please Enter Valid Number."/>
+  <value key="Address" message="Please Enter Valid Address."/>
+  <value key="NIC" message="Please Enter Valid Number (12345-1234567-1)."/>
+  <value key="NICStringLength" message="A valid N.I.C No contains 15 digits" />
+  <value key="GLConfiguration" message="Please Select Business Partner OR Office Account" />
+  <value key="Correct" message="Please Enter Correct Numbers." />
+  <value key="SelectRole" message="Please Select Role And Module." />
+  <value key="NotDelete" message="Can Not Be Deleted." />
+  <value key="SubsidiaryAccountDelete" message="Sorry! Record cannot be deleted.. It might have a Subsidiary Account Created" />
+  <value key="MemoDelete" message="Sorry! Record cannot be deleted.. It might have a Memo Created" />
+  <value key="PaymentVoucherDelete" message="Sorry! Record cannot be deleted.. It might have a Payment Voucher Created" />
+  <value key="ReceiptVoucherDelete" message="Sorry! Record cannot be deleted.. It might have a Receipt Voucher Created" />
+  <value key="VoucherDelete" message="Sorry! Record cannot be deleted.. It might have a Voucher Created" />
+  <value key="GLHeaderDelete" message="Sorry! Record cannot be deleted.. It might have a General Voucher Created" />
+  <value key="OpeningBalanceDelete" message="Sorry! Record cannot be deleted.. It might have a Opening Balance Created" />
+  <value key="GLConfigurationDelete" message="Sorry! Record cannot be deleted.. It might have a GLConfiguration Created" />
+  <value key="ParentAccountDelete" message="Sorry! Record cannot be deleted.. It might have a Child Account Created" />
+  <value key="InventoryMasterLock" message="Sorry! Record cannot be deleted.. Is Use Other Table" />
+  <value key="PostedVoucherDelete" message="Sorry! Record cannot be deleted.. First UnPost the record!" />
+  <value key="PostedVoucherEdit" message="Sorry! Record cannot be Edit.. First UnPost the record!" />
+  <value key="PostedVoucherAdd" message="Sorry! Record cannot be Add.. First UnPost the record!" />
+  <value key="Exception" message="Sorry! There is some technical error in processing your request"/>
+
+</values>

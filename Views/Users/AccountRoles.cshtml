@@ -1,0 +1,138 @@
+﻿@model List<TestAjax.ViewModel.VAccountOnRole>
+    @{
+        ViewBag.Title = "AccountRoles";
+    }
+
+
+    <link rel="stylesheet" href="~/Content/style.css" />
+               <script>
+                   $(document).ready(function () {
+                       $("#Search").on("keyup", function () {
+                           var value = $(this).val().toLowerCase();
+                           $("#ATable tr").filter(function () {
+                               $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                           });
+                       });
+                   });
+               </script>
+    @using (Html.BeginForm())
+    {
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="col-sm-3">
+                    <h1>@ViewBag.PersonName</h1>
+                </div>
+                <div class="col-sm-9">
+                    <div class="ManualHeader">
+
+
+                        @Html.TextBox("Search", null, htmlAttributes: new { @class = "form-control", autocomplete = "off", @id = "Search" })
+                    </div>
+                </div>
+            </div>
+              
+                <div class="col-md-6">
+                    <div class="ManualHeader">
+                        <button class="btn btn-success" type="submit" id="submit_fourth">
+                            <span class='glyphicon glyphicon-saved'></span>
+                            <span>Update</span>
+                        </button>
+                        <button class="btn btn-default" onclick="location.href='@Url.Action("Index", new { FID = @ViewBag.MenuID })';return false;">
+                            <span class='glyphicon glyphicon-remove'></span>
+                            <span>Cancel</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <div class="panel" id="mySeachDiv">
+
+
+            <table class="table table-hover" id="myTable">
+                <thead>
+                    <tr>
+
+                        <th>
+                            Name
+                        </th>
+                        <th>
+                            <input type="checkbox" name="chkLock" id="chkLock"> Lock
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody id="ATable">
+                    @if (Model != null)
+                    {
+
+                        for (int i = 0; i < Model.Count(); i++)
+                        {
+                            <tr>
+
+                                @Html.HiddenFor(modelItem => Model[i].RightsID)
+
+                                @Html.HiddenFor(modelItem => Model[i].UserID)
+
+
+                                @Html.HiddenFor(modelItem => Model[i].GroupID)
+
+
+                                @Html.HiddenFor(modelItem => Model[i].AccountID)
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => Model[i].MenuName)
+                                </td>
+                                <td>
+                                    @Html.CheckBoxFor(modelItem => Model[i].Lock, new { @class = "Lock-checkboxes" })
+                                </td>
+
+                            </tr>
+
+                        }
+                    }
+                    </tbody>
+
+</table>
+        </div>
+
+
+
+
+    }
+    <script>
+
+        if (($('.Lock-checkboxes').length - $('.Lock-checkboxes:checked').length) == 0) {
+            this.chkLock.checked = true;
+        }
+
+        $('#submit_fourth').click(function () {
+            //alert('data sent');
+            $.ajax({
+                url: "/Role/RightsRoles",
+                type: 'POST',
+                success: function (result) {
+                    //do the necessary updations
+                },
+                error: function (result) {
+                }
+            });
+        });
+        // View All Select Checkbox Working
+        $("#chkLock").click(function () {
+            if ($(this).is(':checked')) {
+                $('.Lock-checkboxes').each(function () {
+                    this.checked = true;
+                });
+            }
+            else {
+                $('.Lock-checkboxes').each(function () {
+                    this.checked = false;
+                });
+            }
+        });
+
+    </script>

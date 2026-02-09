@@ -1,0 +1,382 @@
+﻿@using TestAjax.Helpers
+
+<script src="~/Scripts/jquery-2.1.1.js"></script>
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+
+<style>
+    .small-box .icon > i.ion {
+        font-size: 70px;
+        top: 20px;
+    }
+
+    .small-box .icon > i {
+        font-size: 70px;
+        position: absolute;
+        right: 5px;
+        top: 25px;
+        transition: -webkit-transform .3s linear;
+        transition: transform .3s linear;
+        transition: transform .3s linear,-webkit-transform .3s linear;
+    }
+
+    .content {
+        background-color: #f4f6f9;
+    }
+
+    .card {
+        position: relative;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 0 solid rgba(0,0,0,.125);
+        border-radius: .25rem;
+    }
+
+    .card-body {
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        min-height: 1px;
+        padding: 1.25rem;
+    }
+</style>
+
+<div class="row">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Summary</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+
+
+                <div class="container-fluid">
+
+                    <div class="row">
+
+                        <!-- small box -->
+                        <!-- ./col -->
+
+
+                        
+
+                        
+
+                        
+
+                        
+
+                        <div class="col-lg-4 col-6">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: #28a745; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    <div class="col-lg-12">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                @*<h3 style="color: #fff; font-family: Tahoma">200K</h3>*@
+                                                <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.TotalPAmount) <sup style="font-size: 22px">Value</sup></h2>
+                                                @*<h2 style="color: #fff; font-family: Tahoma">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.TotalPQnty) <sup style="font-size: 18px">Qty</sup></h2>*@
+
+
+                                                @*<br />*@
+                                                @*<p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">RESERVES</p>*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="inner row">
+
+                                    <div class="icon">
+                                        <i class="ion-ios-cart"></i>
+
+                                    </div>
+
+                                    <div class="col-lg-12" style="border-top: 1px solid #fff; padding-top: 10px;">
+
+                                        <div class="row" style="display:none">
+                                            <div class="col-sm-8">
+                                                <h5 style="margin-bottom: 0px;">UP TO YESTERDAY IN THIS MONTH IN Qty</h5>
+                                            </div>
+                                            <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.YesterdayPQnty)</h4>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <h5 style="margin-bottom: 0px;">UP TO YESTERDAY IN THIS MONTH VALUE</h5>
+                                            </div>
+                                            <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.YesterdayPAmount)</h4>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="display:none">
+                                            <div class="col-sm-8">
+                                                <h5 style="margin-bottom: 0px;">TODAY PURCHASE IN Qty</h5>
+                                            </div>
+                                            <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.TodayPQnty)</h4>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <h5 style="margin-bottom: 0px;">TODAY PURCHASE VALUE</h5>
+                                            </div>
+                                            <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.TodayPAmount)</h4>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Purchase</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-6">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: #17a2b8; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    <div class="col-lg-12">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                @*<h3 style="color: #fff; font-family: Tahoma">200K</h3>*@
+                                                <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.TotalSAmount) <sup style="font-size: 22px">Value</sup></h2>
+                                                @*<h2 style="color: #fff; font-family: Tahoma">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.TotalSQnty) <sup style="font-size: 18px">Qty</sup></h2>*@
+
+
+                                                @*<br />*@
+                                                @*<p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">RESERVES</p>*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="inner row">
+
+                                    <div class="icon">
+                                        <i class="ion-bag"></i>
+
+                                    </div>
+
+                                    <div class="col-lg-12" style="border-top: 1px solid #fff; padding-top: 10px;">
+
+                                        <div class="row" style="display:none">
+                                            <div class="col-sm-7">
+                                                <h5 style="margin-bottom: 0px;">UP TO YESTERDAY IN THIS MONTH IN Qty</h5>
+                                            </div>
+                                            <div class="col-lg-5" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.YesterdaySQnty)</h4>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-7">
+                                                <h5 style="margin-bottom: 0px;">UP TO YESTERDAY IN THIS MONTH VALUE</h5>
+                                            </div>
+                                            <div class="col-lg-5" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.YesterdaySAmount)</h4>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="display:none">
+                                            <div class="col-sm-7">
+                                                <h5 style="margin-bottom: 0px;">TODAY'S SALES IN Qty</h5>
+                                            </div>
+                                            <div class="col-lg-5" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.TodaySQnty)</h4>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-7">
+                                                <h5 style="margin-bottom: 0px;">TODAY'S SALES VALUE</h5>
+                                            </div>
+                                            <div class="col-lg-5" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.TodaySAmount)</h4>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Sales</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-6" style="display:none">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: darkcyan; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    <div class="col-lg-12">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                @*<h3 style="color: #fff; font-family: Tahoma">200K</h3>*@
+                                                <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.StockAmount) <sup style="font-size: 22px">Value</sup></h2>
+                                                @*<h2 style="color: #fff; font-family: Tahoma">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.StockQnty) <sup style="font-size: 18px">Qty</sup></h2>*@
+
+
+                                                @*<br />*@
+                                                @*<p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">RESERVES</p>*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @*<div class="col-lg-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <h3 style="color: #fff; font-family: Tahoma">700K</h3>
+                                <br />
+                                <p style="white-space:nowrap;text-overflow: ellipsis; overflow: hidden; color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">OTHER RECEIVABLE</p>
+                            </div>
+                        </div>
+                    </div>*@
+
+
+
+
+
+                                </div>
+
+
+                                <div class="inner row">
+
+                                    <div class="icon">
+                                        <i class="ion-ios-pulse-strong"></i>
+
+                                    </div>
+
+                                    <div class="col-lg-12" style="border-top: 1px solid #fff; padding-top: 10px">
+
+                                        <div class="row" style="display:none">
+                                            <div class="col-sm-8">
+                                                <h5 style="margin-bottom: 0px;">CURRENT POSITION IN Qty</h5>
+                                            </div>
+                                            <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.StockQnty)</h4>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <h5 style="margin-bottom: 0px;">TOTAL RESERVES VALUE</h5>
+                                            </div>
+                                            <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.StockAmount)</h4>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+
+
+
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Reserves</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 col-6">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: #0026ff; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    <div class="col-lg-12">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                @*<h3 style="color: #fff; font-family: Tahoma">200K</h3>*@
+                                                <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.TotalEAmount) <sup style="font-size: 22px">Value</sup></h2>
+                                                @*<h2 style="color: #fff; font-family: Tahoma">@string.Format("{0:#,##0.00;(#,##0);}", @ViewBag.TotalSQnty) <sup style="font-size: 18px">Qty</sup></h2>*@
+
+
+                                                @*<br />*@
+                                                @*<p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">RESERVES</p>*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="inner row">
+
+                                    <div class="icon">
+                                        <i class="ion-bag"></i>
+
+                                    </div>
+
+                                    <div class="col-lg-12" style="border-top: 1px solid #fff; padding-top: 10px;">
+
+                                       
+                                        <div class="row">
+                                            <div class="col-sm-7">
+                                                <h5 style="margin-bottom: 0px;">UP TO YESTERDAY IN THIS MONTH VALUE</h5>
+                                            </div>
+                                            <div class="col-lg-5" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.YesterdayEAmount)</h4>
+                                            </div>
+                                        </div>
+                                       
+                                        <div class="row">
+                                            <div class="col-sm-7">
+                                                <h5 style="margin-bottom: 0px;">TODAY'S EXPENSE VALUE</h5>
+                                            </div>
+                                            <div class="col-lg-5" style="font-style: normal; text-align: right; ">
+                                                <h4 style="margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @ViewBag.TodayEAmount)</h4>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Expense</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        
+                        <!-- ./col -->
+                        <!-- ./col -->
+                    </div>
+                </div>
+
+
+                @*<canvas id="barcanvas" width="6" height="1"></canvas>*@
+            </div>
+        </div>
+    </section>
+</div>

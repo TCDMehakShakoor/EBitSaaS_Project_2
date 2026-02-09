@@ -1,0 +1,404 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.CostSheetD2View>
+
+<link rel="stylesheet" href="~/Content/style.css" />
+@*<script src="~/Scripts/Forms/ReceiptModalSetting.js"></script>*@
+@*<script src="~/Scripts/Forms/modal-detail-setting.js"></script>*@
+
+<style>
+    .Descc {
+        font-size: 11px;
+        color: gray;
+    }
+    .highlite {
+        font-weight: bold;
+        color: #0a9600 !important;
+    }
+
+
+ 
+</style>
+<div class="panel" id="mySeachDiv">
+
+    <table class="table table-hover" id="TableR">
+        <tr>
+            <th style="width:3%;">
+                @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "CostSheetDetail2", routeValues: new { RefID = ViewBag.RefID }, htmlAttributes: new { @id = "SecondGridButton", @class = "btn btn-success pull-left" })*@
+            </th>
+            <th>
+                @Html.Label("Date")
+            </th>
+            <th>
+                @Html.Label("Cost Expense")
+            </th>
+
+            <th>
+                @Html.Label("GL Account")
+            </th>
+            <th id="numberheading">
+                @Html.Label("Amount")
+            </th>
+            <th>
+
+            </th>
+            <th style="display:none;">
+
+            </th>
+            @*<th>
+
+                </th>*@
+
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="col-md-1">
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "CostSheetDetail2", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "SecondGridAButton", @class = "btn btn-default" })
+                </td>
+                @*<td class="col-md-2">
+                        @Html.DisplayFor(modelItem => item.IDate)
+                    </td>
+                    <td class="col-md-2">
+                        @Html.DisplayFor(modelItem => item.IVoucher)
+                    </td>*@
+                <td class="col-md-2">
+                    @Html.DisplayFor(modelItem => item.Date)
+                </td>
+                <td class="col-md-4">
+                    @Html.DisplayFor(modelItem => item.CostExpName)
+                </td>
+                <td class="col-md-2">
+                    @Html.DisplayFor(modelItem => item.GLActName)
+                </td>
+
+
+                @*<td id="number">
+                        @Html.DisplayFor(modelItem => item.Quantity)
+                    </td>*@
+                @*<td id="number">
+                        @Html.DisplayFor(modelItem => item.Rate)
+                    </td>*@
+                @*<td id="number" >
+                        @Html.DisplayFor(modelItem => item.InvoiceAmt)
+                    </td>
+                    <td id="number" >
+                        @Html.DisplayFor(modelItem => item.BalanceAmt)
+                    </td>*@
+                <td id="number">
+                    @Html.DisplayFor(modelItem => item.Amount)
+                </td>
+                <td>
+                    @*<div class="pull-right">
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "CostSheetDetail2", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "SecondGridAButton", @class = "btn btn-danger" })
+                    </div>*@
+                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "CostSheetDetail2", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "DeleteButton2", @class = "btn btn-danger" })*@
+                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-print'></span>", "Print", "Print", "LoanRecDetail", routeValues: new { id = item.Id }, htmlAttributes: new { target = "_blank", @class = "btn btn-default" })
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-send'></span>", "Posted", "Posted", "LoanRecDetail", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "DeleteButton", @class = "btn btn-danger" })*@
+
+                </td>
+                <td style="display:none;">
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                @*<td>
+                        <div class="pull-right">
+                        </div>
+                    </td>*@
+
+            </tr>
+        }
+        <tfoot>
+            <tr></tr>
+            <tr>
+                <td>
+                    <label>Total</label>
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td id="number">
+                    <label>@string.Format("{0:#,##0.00}", @ViewBag.TotalAmount)</label>
+                </td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<script>
+    $(function () {
+        $.ajaxSetup({ cache: false });
+        //$("a[data-modal]").on("click", function (e) {
+        //    $('#myModalContent').load(this.href, function () {
+        //        $('#myModal').on('shown.bs.modal', function () {
+        //            $exampleModalClose = $(".modal-header button");
+        //            document.activeElement.blur();
+        //            $exampleModalClose.focus();
+        //        }).modal({
+        //            /*backdrop: 'static',*/
+        //            keyboard: true
+        //        }, 'show');
+        //        bindForm(this);
+        //    });
+        //    return false;
+        //});
+
+        //$("#myTable").on('click', '#DeleteButton', function () {
+        //    $('#myModalContent-Delete').load(this.href, function () {
+        //        $('#myModal-Delete').on('shown.bs.modal', function () {
+        //            $exampleModalClose = $(".modal-header button");
+        //            document.activeElement.blur();
+        //            $exampleModalClose.focus();
+        //        }).modal({
+        //            /*backdrop: 'static',*/
+        //            keyboard: true
+        //        }, 'show');
+        //        bindFormD(this);
+        //    });
+        //    return false;
+        //});
+        //$("#TableR").on('click', '#ReceiptButton', function () {
+        //    $('#myModalContent-Receipt').load(this.href, function () {
+        //        $('#myModal-Receipt').modal({
+
+        //            keyboard: true
+        //        }, 'show');
+        //        bindFormReceipt(this);
+        //    });
+        //    return false;
+        //});
+
+        //$("#TableR").on('click', '#ReceiptAButton', function () {
+        //    $('#myModalContent').load(this.href, function () {
+        //        $('#myModal').modal({
+
+        //            keyboard: true
+        //        }, 'show');
+        //        bindFormAReceipt(this);
+        //    });
+        //    return false;
+        //});
+
+        //$("#TableR").on('click', '#SecondGridButton', function () {
+        //    $('#myModalContent2').load(this.href, function () {
+        //        $('#myModal2').on('shown.bs.modal', function () {
+        //            $exampleModalClose = $(".modal-header button");
+        //            document.activeElement.blur();
+        //            $exampleModalClose.focus();
+        //        }).modal({
+
+        //            keyboard: true
+        //        }, 'show');
+        //        bindFormGrid(this);
+        //    });
+        //    return false;
+        //});
+
+
+        $("#TableR").on('click', '#SecondGridAButton', function () {
+            //alert("oo");
+            $('#myModalContent-Delete2').load(this.href, function () {
+                $('#myModal-Delete2').on('shown.bs.modal', function () {
+                    $exampleModalClose = $(".modal-header button");
+                    document.activeElement.blur();
+                    $exampleModalClose.focus();
+                }).modal({
+
+                    keyboard: true
+                }, 'show');
+                bindFormD2(this);
+            });
+            return false;
+        });
+    });
+
+
+    //function bindFormReceipt(dialog) {
+
+    //    $('form', dialog).submit(function () {
+    //        $.ajax({
+    //            url: this.action,
+    //            type: this.method,
+    //            data: $(this).serialize(),
+    //            success: function (result) {
+    //                if (result.success) {
+    //                    //$('#myModal').modal('hide');
+    //                    $('#myModal-Receipt').modal('hide');
+    //                    $('#receipttarget2').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+    //                    $('#replacetarget3').load("/CostSheet/GTotal/" + $("#Id").val());
+    //                    $('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+    //                } else {
+    //                    $('#myModalContent-Receipt').html(result);
+    //                    bindFormD(dialog);
+    //                }
+    //            }
+    //        });
+    //        return false;
+    //    });
+    //}
+
+    //function bindFormAReceipt(dialog) {
+
+    //    $('form', dialog).submit(function () {
+    //        $.ajax({
+    //            url: this.action,
+    //            type: this.method,
+    //            data: $(this).serialize(),
+    //            success: function (result) {
+    //                if (result.success) {
+    //                    $('#myModal').modal('hide');
+    //                    //$('#myModal-Delete').modal('hide');
+    //                    //$('#myModal-Receipt').modal('hide');
+
+    //                    reset2();
+    //                    $('#receipttarget2').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+    //                    $('#replacetarget3').load("/CostSheet/GTotal/" + $("#Id").val());
+    //                    $('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+    //                } else {
+    //                    $('#myModalContent').html(result);
+    //                    bindForm(dialog);
+    //                }
+    //            }
+    //        });
+    //        return false;
+    //    });
+    //}
+
+    //function bindForm(dialog) {
+
+    //    $('form', dialog).submit(function () {
+    //        $.ajax({
+    //            url: this.action,
+    //            type: this.method,
+    //            data: $(this).serialize(),
+    //            success: function (result) {
+    //                if (result.success) {
+    //                    //           $('#myModal').modal('hide');
+    //                    // $('#myModal-Delete').modal('hide');
+    //                    reset2();
+    //                    $('#replacetarget2').load(result.url);
+    //                    $('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+    //                    $('#replacetarget3').load("/CostSheet/GTotal/" + $("#Id").val());
+    //                    //$('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+    //                    //  Load data from the server and place the returned HTML into the matched element
+    //                } else {
+    //                    $('#myModalContent').html(result);
+    //                    bindForm(dialog);
+    //                }
+    //            }
+    //        });
+    //        return false;
+    //    });
+    //}
+    function bindFormD2(dialog) {
+
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        //alert("ok");
+                        //$('#myModal').modal('hide');
+                        $('#myModal-Delete2').modal('hide');
+                        $('#replacetarget2').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                        $('#replacetarget3').load("/CostSheet/GTotal/" + $("#Id").val());
+                        $('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+                    } else {
+                        $('#myModalContent-Delete2').html(result);
+                        bindFormD2(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+
+    //function bindFormGrid(dialog) {
+
+    //    $('form', dialog).submit(function () {
+    //        $.ajax({
+    //            url: this.action,
+    //            type: this.method,
+    //            data: $(this).serialize(),
+    //            success: function (result) {
+    //                if (result.success) {
+    //                    //$('#myModal').modal('hide');
+    //                    //$('#myModal2').modal('hide');
+    //                    reset2();
+    //                    $('#replacetarget2').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+    //                    $('#replacetarget3').load("/CostSheet/GTotal/" + $("#Id").val());
+    //                    $('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+    //                } else {
+    //                    $('#myModalContent2').html(result);
+    //                    bindFormD2(dialog);
+    //                }
+    //            }
+    //        });
+    //        return false;
+    //    });
+    //}
+
+    //function bindFormAGrid(dialog) {
+
+    //    $('form', dialog).submit(function () {
+    //        $.ajax({
+    //            url: this.action,
+    //            type: this.method,
+    //            data: $(this).serialize(),
+    //            success: function (result) {
+    //                if (result.success) {
+    //                    //$('#myModal').modal('hide');
+    //                    $('#myModal').modal('hide');
+    //                    reset2();
+    //                    $('#replacetarget2').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+    //                    $('#replacetarget3').load("/CostSheet/GTotal/" + $("#Id").val());
+    //                    $('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+    //                } else {
+    //                    $('#myModalContent').html(result);
+    //                    bindForm(dialog);
+    //                }
+    //            }
+    //        });
+    //        return false;
+    //    });
+    //}
+
+    
+    function reset2() {
+        ////$('input[type=text]').val('');
+        ////$('textarea').val('');
+        //$('#Cheque').val('');
+        //$('#PO').val('');
+        //$('#ManualNo').val('');
+        //$('#DebitAmount').val(0);
+        //$('#CreditAmount').val(0);
+        ////$('#Quantity').val(0);
+        //$('#Quantity2').val(0);
+        //$('#Quantity3').val(0);
+        //$('#RejectQty').val(0);
+
+        //$('#Whperc').val(0);
+        //$('#Rate').val(0);
+        //$('#Amount').val(0);
+        //$('#Packing').val(0);
+        //$('#Pcs').val(0);
+        //$('#Tax').val(0);
+        //$('#TaxAmount').val(0);
+        //$('#WhTax').val(0);
+        //$('#WhTaxAmount').val(0);
+        //$('#FGst').val(0);
+        //$('#NetAmount').val(0);
+        //$("#DepartmentID").selectpicker('refresh');
+
+        //$('#LessWhAmt').val(0);
+        //$('#RRate').val(0);
+        //$('#RAmount').val(0);
+
+        //$('#RQuantity').val(0);
+    }
+</script>
+@*<script src="~/Scripts/Forms/modal-detail-setting.js"></script>*@
+                
+@*<script src="~/Scripts/Forms/JobTabWiseModal.js"></script>*@

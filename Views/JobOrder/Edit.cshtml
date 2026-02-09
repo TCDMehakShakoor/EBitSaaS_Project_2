@@ -1,0 +1,257 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.JOrderM
+
+@{
+    ViewBag.Title = "Edit";
+
+}
+
+@{
+
+    int EditLock = ViewBag.EditLock;
+}
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        <div class="row">
+            <div class="col-md-6">
+                <h2 class="Inputhead">@ViewBag.Heading</h2>
+                <span class="MiniHeading">Job Order</span>
+
+            </div>
+            <div class="col-md-6">
+                <div class="ManualHeader">
+                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span> <span> Insert Transition</span>", "Add", "Create", "CBookD", routeValues: new { PersonId = Model.Id }, htmlAttributes: new { data_modal = "", @class = "btn btn-info" })*@
+                    <button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Edit", "JobOrder", new { FID = @ViewBag.MenuID }, null)';return false;">
+                        <span class='glyphicon glyphicon-saved'></span>
+                        <span>Update</span>
+                    </button>
+                    @if (EditLock == 0)
+                    {
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "JobOrder", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                    }
+                    else
+                    {
+                        @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "JobOrder", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.RefNo)
+        @Html.HiddenFor(model => model.CompanyID)
+        @Html.HiddenFor(model => model.InputType)
+        @Html.HiddenFor(model => model.UserID)
+
+        <div class="row">
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.CompanyID, new { @class = "control-label" })
+                @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.CompanyID)
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.ItemID, htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("ItemID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.ItemID)
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.PartyID, htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("PartyID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.PartyID)
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.BrandID, htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("BrandID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.BrandID)
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.BOrder, new { @class = "control-label" })
+                @Html.EditorFor(model => model.BOrder, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                @Html.ValidationMessageFor(model => model.BOrder, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.DQuantity, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(model => model.DQuantity, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @id = "DebitAmount2", @autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.DQuantity, "", new { @class = "text-danger" })
+                @*@Html.HiddenFor(model => model.Quantity)*@
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.QualityID, htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("QualityID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.QualityID)
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.DRefNo, htmlAttributes: new { @class = "control-label" })
+                @*@Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { @readonly = "readonly", @class = "form-control" })*@
+                @Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { disabled = "disabled", @style = "background:#ffffff !important;", @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.DRefNo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.DueDate, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.DueDate, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.DueDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+
+
+        &nbsp;
+    </div>
+}
+
+
+<!-- modal placeholder-->
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+<div id='myModal-Delete' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete'></div>
+        </div>
+    </div>
+</div>
+
+<div id='myModal-Delete2' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete2'></div>
+        </div>
+    </div>
+</div>
+
+<div id='myModal-Delete3' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete3'></div>
+        </div>
+    </div>
+</div>
+
+<div id='myModal2' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent2'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal3' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent3'></div>
+        </div>
+    </div>
+</div>
+@*<div class="row">
+        <div class="col-md-12" id="replacetarget">
+            @{ Html.RenderAction("Index", "JobOrderDetail2", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+        </div>
+    </div>*@
+
+<div>
+
+    <ul class="nav nav-tabs" role="tablist">
+        <li role="presentation" class="active"><a href="#third" aria-controls="third" role="tab" data-toggle="tab">Size Detail</a></li>
+        <li role="presentation"><a href="#second" aria-controls="second" role="tab" data-toggle="tab">Department</a></li>
+        <li role="presentation"><a href="#first" aria-controls="first" role="tab" data-toggle="tab">Material</a></li>
+        
+
+    </ul>
+
+    <!-- Tab panes -->
+    <div class="tab-content">
+
+        <div role="tabpanel" class="tab-pane" id="second">
+                <div class="row">
+                    <div class="col-md-12" id="replacetarget2">
+                        @{ Html.RenderAction("Index", "JobOrderDetail2", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+                    </div>
+                </div>
+            </div>
+        <div role="tabpanel" class="tab-pane active" id="third">
+            <div class="row">
+                <div class="col-md-12" id="replacetarget3">
+                    @{ Html.RenderAction("Index", "JobOrderDetail3", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+
+                </div>
+            </div>
+        </div>
+        <div role="tabpanel" class="tab-pane " id="first">
+            <div class="row">
+                <div class="col-md-12" id="replacetarget">
+
+                    @{ Html.RenderAction("Index", "JobOrderDetail", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+    <script src="~/Scripts/AllDate.js"></script>
+
+
+
+}

@@ -1,0 +1,126 @@
+﻿@model CoreModel.Models.ReceiptD2
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/selectpicker.js"></script>
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Add Transaction</h4>
+    </div>
+
+
+    @using (Html.BeginForm())
+    {
+         
+        <div class="modal-body">
+
+            @Html.AntiForgeryToken()
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.RefID)
+
+                
+                
+    
+
+
+
+          
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.BookCode, new { @class = "control-label" })
+                        @Html.DropDownList("BookCode", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.BookCode)
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Cheque, new { @class = "control-label " })
+                        @Html.EditorFor(model => model.Cheque, new { htmlAttributes = new { @class = "form-control ", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.Cheque, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.ChkDate, new { @class = "control-label " })
+                        <div class="inner-addon right-addon ">
+                            <i class="glyphicon glyphicon-calendar "></i>
+                            @Html.EditorFor(model => model.ChkDate, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                            @Html.ValidationMessageFor(model => model.ChkDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Rate, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @id = "RRate", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Rate, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.SlipNo, new { @class = "control-label hidden" })
+                        @Html.EditorFor(model => model.SlipNo, new { htmlAttributes = new { @class = "form-control hidden", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.SlipNo, "", new { @class = "text-danger" })
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.Quantity, new { @class = "form-control  hidden", @id = "RQuantity", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label hidden" })
+                        @*@Html.TextBoxFor(model => model.Amount, new { @class = "form-control",@type = "number",  @min = "0" , @id="number" })*@
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control hidden", @id = "RAmount", @readonly = "readonly", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.Remarks, new { @class = "control-label " })
+                        @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control ", rows = "3", @id = "Remark" })
+                        @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+            @*        <input class="btn btn-primary" type="submit" value="Save changes" >*@
+
+            <button class="btn btn-success" type="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Save Changes</span>
+            </button>
+        </div>
+    }
+    <script src="~/Scripts/AllDate.js"></script>
+<script>
+    $("#RQuantity, #RRate").bind("propertychange change keyup paste input", function () {
+        var val1 = $("#RQuantity").val(),
+            val2 = $("#RRate").val(),
+
+
+          result = "";
+        if (val1.length > 0) {
+            result = val1 * val2;
+        }
+
+
+        if (val2.length > 0) {
+            result = val1 * val2;
+        }
+        $("#RAmount").val(Math.round(result, 2));
+
+
+    });
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

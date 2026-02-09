@@ -1,0 +1,237 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.RBookM
+@{
+    ViewBag.Title = "Create";
+}
+
+<script src="~/Scripts/selectpicker.js"></script>
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>  
+        <h4 class="modal-title" id="myModalLabel">Create</h4>    
+</div>
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            @Html.ValidationSummary(true)
+            @*   @Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
+            @*@Html.HiddenFor(model => model.MCode, htmlAttributes: new { @Value = @ViewBag.MCode })*@
+            @Html.HiddenFor(model => model.InputType, htmlAttributes: new { @Value = @TempData["cInPutType"] })
+            @*@Html.HiddenFor(model => model.Whperc, new { @class = "form-control", @id = "Whperc", autocomplete = "off" })*@
+
+            <div class="row">
+                <div class="col-md-8">
+                    @Html.LabelFor(model => model.CompanyID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @class = "form-control selectpicker" })                    
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.TypeID, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.DropDownList("TypeID", null, htmlAttributes: new { @class = "form-control selectpicker hidden", @id = "ss" })
+                    @Html.ValidationMessageFor(model => model.TypeID)
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.BookID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("BookID", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "ss" })
+                    @Html.ValidationMessageFor(model => model.BookID)
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.ActCode, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("ActCode", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "ss" })
+                    
+                    @Html.ValidationMessageFor(model => model.ActCode)
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.ChqNo, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.ChqNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.ChqNo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.SlipNo, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.SlipNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.SlipNo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.ChqDate, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.ChqDate, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.ChqDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                @*<div class="col-md-4">
+                    @Html.LabelFor(model => model.ChqDate, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>*@
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.GAmount, htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.GAmount, new { @class = "form-control", @id = "GAmount", autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.GAmount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Whperc, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.Whperc, new { @class = "form-control hidden", @id = "Whperc", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Whperc, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.WAmount, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.WAmount, new { @readonly = "readonly", @class = "form-control hidden", @id = "WAmount", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.WAmount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control hidden", @id = "DebitAmount", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control hidden", rows = "3", @id = "Remark" })
+                        @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+
+            </div>
+        
+    </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+            <button class="btn btn-success" type="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Create</span>
+            </button>
+        </div>
+    
+}
+
+@*<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "BBookD", new { id = @ViewBag.Id}); }
+    </div>
+</div>*@
+  
+@*<script>
+    $(document).ready(function () {
+   
+        //$('#ActCode').change(function () {
+        //    var ActCode = $(this).val();
+        //    alter(ActCode);
+        //    $.ajax({
+        //        type: "post",
+        //        url: "/TemplateVoucher/GetChartData",
+        //        data: { ActCode: ActCode },
+        //        datatype: "json",
+        //        cache: false,                                                                               
+        //        success: function (data) {       
+        //            $.each(data, function (i, d) {                                             
+        //                $('#Whperc').val(d.Whperc);
+        //            });
+
+        //        },
+        //        failure: function (data) {
+        //            alert('error occured');
+        //        }
+
+        //    });
+        //});
+    });
+
+</script>*@
+
+
+
+<script>
+    $(document).ready(function () {
+    $('#ss').change(function () {
+            var ActCode = $(this).val();
+            $.ajax({
+                type: "post",
+                url: "/TemplateVoucher/GetChartData",
+                data: { ActCode: ActCode },
+                datatype: "json",
+                cache: false,                                                                               
+                success: function (data) {       
+                    $.each(data, function (i, d) {                                             
+                        $('#Whperc').val(d.Whperc);
+                    });
+
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+
+    });
+
+
+    });
+    </script>
+<script src="~/Scripts/Formula/AmountFormula.js"></script>
+
+<script src="~/Scripts/AllDate.js"></script>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+ 
+
+    }
+
+
+

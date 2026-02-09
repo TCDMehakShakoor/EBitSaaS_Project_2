@@ -1,0 +1,636 @@
+﻿@model CoreModel.Models.STaxInvD
+
+
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/selectpicker.js"></script>
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e; display:none" >
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Add Transaction</h4>
+    </div>
+<style>
+    #LRate, #SRate {
+        text-align: right;
+    }
+    .dropdown {
+        position: relative;
+        width: 200px;
+    }
+
+        .dropdown select {
+            width: 100%;
+        }
+
+        .dropdown > * {
+            box-sizing: border-box;
+            height: 1.5em;
+        }
+
+        .dropdown input {
+            position: absolute;
+            width: calc(100% - 20px);
+        }
+</style>
+
+
+    @*@using (Html.BeginForm())*@
+@using (@Html.BeginForm("Create", "SaleTaxDetail", System.Web.Mvc.FormMethod.Post, new { id = "signupform" }))
+{
+
+        <div class="modal-body">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.RefID)
+                @Html.HiddenFor(model => model.IRefID)
+                @Html.HiddenFor(model => model.IRefSeq)
+                @Html.HiddenFor(model => model.Unit)
+
+                <div class="row" style="display:none">
+                    <div class="col-md-12">
+                        <div class="checkbox checkbox-success pull-left">
+                            <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true">
+                            <label for="IsActive">Trade Offer Bouns.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    @*<div class="col-md-3">
+                        @Html.LabelFor(model => model.ItemID, new { @class = "control-label" })
+                        @Html.DropDownList("ItemID", null, htmlAttributes: new { @id = "cItemID", @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.ItemID)
+                    </div>*@
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.ItemID, new { @class = "control-label" })
+                        @Html.DropDownList("ItemID", null, htmlAttributes: new { @id = "cUItemID", @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.ItemID)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.LocationID, new { @class = "control-label" })
+                        @Html.DropDownList("LocationID", null, htmlAttributes: new { @id = "cLocationID", @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.LocationID)
+                    </div>
+                    <div class="col-md-1" >
+                        @Html.LabelFor(model => model.UnitID, new { @class = "control-label" })
+                        @Html.DropDownList("UnitID", null, htmlAttributes: new { @id = "cUnitID", @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.UnitID)
+                    </div>
+                    <div class="col-md-1" >
+                        @Html.LabelFor(model => model.Pcs, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Pcs, new { @class = "form-control", @id = "Pcs", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Pcs, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-1" >
+                        @Html.LabelFor(model => model.Rate, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @id = "Rate", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Rate, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-1" >
+                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @id = "Amount", @readonly = "readonly", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-1" >
+                        @Html.LabelFor(model => model.Tax, htmlAttributes: new { @class = "control-label " })
+                        @Html.TextBoxFor(model => model.Tax, new { @class = "form-control ", @id = "Tax", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Tax, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-1" >
+                        @Html.LabelFor(model => model.TaxAmount, htmlAttributes: new { @class = "control-label " })
+                        @Html.TextBoxFor(model => model.TaxAmount, new { @class = "form-control ", @id = "TaxAmount", @readonly = "readonly", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.TaxAmount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-1">
+                        @Html.LabelFor(model => model.NetAmount, htmlAttributes: new { @class = "control-label " })
+                        @Html.TextBoxFor(model => model.NetAmount, new { @class = "form-control ", @id = "NetAmount", @readonly = "readonly", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.NetAmount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-1">
+                        <label class="control-label">Action</label>
+                        <br />
+                        <button class="btn btn-success" type="submit" id="submit">
+                            <span class='glyphicon glyphicon-plus'></span>
+                            <span>Add</span>
+                        </button>
+                    </div>
+                    <div class="col-md-1" style="display:none">
+                        @*<button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Create", "SaleTaxDetail", new { RefID = model.RefID }, null)';return false;">
+                            <span class='glyphicon glyphicon-saved'></span>
+                            <span>Update</span>
+                        </button>*@
+                        @*<button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Create", "SaleTaxDetail", new {  model }, null)';return false;">
+                            <span class='glyphicon glyphicon-saved'></span>
+                            <span>Update</span>
+                        </button>*@
+                        <label></label>
+                        <br />
+                        <button class="btn btn-success pull-right" type="submit" id="submit">
+                            <span class='glyphicon glyphicon-plus'></span>
+                            <span> Add</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-1" style="width: 12.499999995%">
+                        <label class="control-label">Last Purchase Rate</label>
+                        <input class="form-control" disabled="disabled" id="LRate" name="LRate" style="background:#ffffff !Exportant;" type="text" value="0">
+                    </div>
+                    <div class="col-md-1" style="width: 12.499999995%;display:none">
+                        <div class="dropdown">
+                            <input type="text" />
+                            <select onchange="this.previousElementSibling.value=this.value; this.previousElementSibling.focus()">
+                                <option>This is option 1</option>
+                                <option>Option 2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3" >
+                        <label class="control-label">Selling Rate Information</label>
+                        @*<select></select>*@
+
+                        <div class="btn-group bootstrap-select form-control">
+                            @*<button type="button" class="btn dropdown-toggle bs-placeholder btn-default" data-toggle="dropdown" role="button" data-id="SRate" title="Choose one">
+                <span class="filter-option pull-left">Choose one</span>&nbsp;
+                    <span class="bs-caret"><span class="caret"></span></span>
+                </button>*@
+                            <div class="dropdown-menu open" role="combobox">
+                                <div class="bs-searchbox">
+                                    <input type="text" class="form-control" autocomplete="off" role="textbox" aria-label="Search">
+                                </div>
+                                <ul style="text-align:right" class="dropdown-menu inner" role="listbox" aria-expanded="false"></ul>
+                            </div>
+                            @*<input class="form-control" type="text" />*@
+                            <select style="text-align:right" class="form-control selectpicker" id="SRate" name="SRate" tabindex="-98"></select>
+                            <select style="text-align:right" class="form-control selectpicker hidden" id="SRate2" name="SRate2" tabindex="-98"></select>
+                        </div>
+
+                        @*<input class="form-control" disabled="disabled" id="LRate" name="LRate" style="background:#ffffff !Exportant;" type="text" value="0">*@
+                    </div>
+
+                    @*<div class="col-md-1" style="width: 12.499999995%">
+                        <label class="control-label" for="UnitID">Unit</label>
+                        <div class="btn-group bootstrap-select form-control"><button type="button" class="btn dropdown-toggle bs-placeholder btn-default" data-toggle="dropdown" role="button" data-id="UnitID" title="Choose one" aria-expanded="false"><span class="filter-option pull-left">Choose one</span>&nbsp;<span class="bs-caret"><span class="caret"></span></span></button><div class="dropdown-menu open" role="combobox" style="max-height: 171px; overflow: hidden; min-height: 42px;"><div class="bs-searchbox"><input type="text" class="form-control" autocomplete="off" role="textbox" aria-label="Search"></div><ul class="dropdown-menu inner" role="listbox" aria-expanded="false" style="max-height: 119px; overflow-y: auto; min-height: 0px;"></ul></div><select class="form-control    selectpicker" id="UnitID" name="UnitID" tabindex="-98"></select></div>
+                        <span class="field-validation-valid" data-valmsg-for="UnitID" data-valmsg-replace="true"></span>
+                    </div>*@
+
+            
+
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.BrandID, new { @class = "control-label hidden" })
+                        @Html.DropDownList("BrandID", null, htmlAttributes: new { @id = "cBrandID", @class = "form-control    selectpicker hidden" })
+                        @Html.ValidationMessageFor(model => model.BrandID)
+                    </div>
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.QualityID, new { @class = "control-label hidden" })
+                        @Html.DropDownList("QualityID", null, htmlAttributes: new { @id = "cQualityID", @class = "form-control    selectpicker hidden" })
+                        @Html.ValidationMessageFor(model => model.QualityID)
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.SizeID, new { @class = "control-label hidden" })
+                        @Html.DropDownList("SizeID", null, htmlAttributes: new { @id = "cSizeID", @class = "form-control    selectpicker hidden" })
+                        @Html.ValidationMessageFor(model => model.SizeID)
+                    </div>
+
+                </div>
+                @*<div class="row">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.UnitID, new { @class = "control-label" })
+                        @Html.DropDownList("UnitID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.UnitID)
+                    </div>
+                    <div class="col-md-8">
+                        @Html.LabelFor(model => model.LocationID, new { @class = "control-label" })
+                        @Html.DropDownList("LocationID", null, htmlAttributes: new { @id = "cLocationID", @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.LocationID)
+                    </div>
+                </div>*@
+                <div class="row">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Packing, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.Packing, new { @class = "form-control hidden", @id = "SPacking", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Packing, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.Quantity, new { @class = "form-control hidden", @id = "Quantity", @readonly = "readonly", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+
+
+                @*<div class="row">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Pcs, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Pcs, new { @class = "form-control", @id = "Pcs", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Pcs, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Rate, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @id = "Rate", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Rate, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @id = "Amount", @readonly = "readonly", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+                </div>*@
+                <div class="row">
+             
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.FGst, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.FGst, new { @class = "form-control hidden", @id = "FGst", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.FGst, "", new { @class = "text-danger" })
+                    </div>
+               
+                 
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.WHTax, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.WHTax, new { @class = "form-control hidden", @id = "WhTax", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.WHTax, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.WhTaxAmount, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.WhTaxAmount, new { @class = "form-control hidden", @id = "WhTaxAmount", @readonly = "readonly", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.WhTaxAmount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.LessWhAmt, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.LessWhAmt, new { @class = "form-control hidden", @id = "LessWhAmt", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.LessWhAmt, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+                <div class="row">
+                  
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.Remarks, new { @class = "control-label hidden" })
+                        @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control hidden", rows = "3", @id = "Remark", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+        <div class="modal-footer" style="display:none">
+            @*<button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>*@
+            @*        <input class="btn btn-primary" type="submit" value="Save changes" >*@
+            @*<label>aaa</label>
+            <button class="btn btn-success pull-right" type="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Save Changes</span>
+            </button>*@
+
+
+        </div>
+    }
+@*<script>
+    $(document).ready(function () {
+
+        var RefID = $('select#RefID option:selected').val();
+        var CompanyID = $('select#CompanyID option:selected').val();
+
+
+        $.ajax({
+            type: "post",
+            url: "/FifoStockList/GetItemLoad",
+            data: { RefID: RefID, CompanyID: CompanyID },
+            datatype: "json",
+            cache: false,
+            success: function (data) {
+
+                $("#cUItemID").empty();
+                $.each(data, function (i, d) {
+
+                    $("#cUItemID").append("<option value='" + d.ID + "'>" + d.Name + "</option>");
+
+                });
+                $('#IRefID').val(RefID);
+                $("#cUItemID").selectpicker('refresh');
+            },
+            failure: function (data) {
+                alert('error occured');
+            }
+
+        });
+
+    });
+</script>*@
+
+<script>
+    $(document).ready(function () {
+        //$('#abc').delegate('form').submit(function () {
+        //    alert("aa");
+        //    $.ajax({
+        //        url: this.action,
+        //        type: this.method,
+        //        data: $(this).serialize(),
+        //        success: function (result) {
+        //            if (result.success) {
+        //                $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+        //            } else {
+        //                $('#abc').html(result)
+        //            }
+        //        }
+        //    });
+        //    return false;
+        //});
+
+        $("#signupform").submit(function (event) {
+            //alert("detila");
+            //alert($('select#PartyID option:selected').val());
+            //var
+            //if ($('select#PartyID option:selected').val() == 0) { return false; }
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        reset();
+                        $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                        $('#replacetarget3').load("/SaleTax/GTotal/" + $("#Id").val());
+                        //$('#abc').load(result);
+                        //settotal();
+                        //alert($('#IAmount').text());
+                        //$('#BAmount').val($('#IAmount').text());
+                    } else {
+                        $('#abc').html(result)
+                    }
+                }
+            });
+            return false;
+            //event.preventDefault();
+        });
+
+        //$('form').submit(function () {
+        //    alert("detila");
+        //    $.ajax({
+        //        url: this.action,
+        //        type: this.method,
+        //        data: $(this).serialize(),
+        //        success: function (result) {
+        //            if (result.success) {
+        //                $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+        //            } else {
+        //                $('#abc').html(result)
+        //            }
+        //        }
+        //    });
+        //    return false;
+        //});
+
+        //$("#abc").on('click', '#submit', function () {
+        //    //alert("detila");
+        //    $('form').submit(function () {
+        //    alert("detila");
+        //    $.ajax({
+        //        url: this.action,
+        //        type: this.method,
+        //        data: $(this).serialize(),
+        //        success: function (result) {
+        //            if (result.success) {
+        //                $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+        //            } else {
+        //                $('#abc').html(result)
+        //            }
+        //        }
+        //    });
+        //    return false;
+        //    });
+        //    //var wrapper = $('#form-id');
+        //    //$('.form-submit', wrapper).trigger("click");
+        //});
+
+        //$("#abc").click(function () {
+        //    $("#target").submit();
+        //});
+
+        $('#cUItemID').change(function () {
+            var ItemID = $(this).val();
+
+            //$.ajax({
+            //    type: "post",
+            //    url: "/PurchaseInvoiceDetail/GetItemData",
+            //    data: { ItemID: ItemID },
+            //    datatype: "json",
+            //    cache: false,
+            //    success: function (data) {
+
+            //        //$('#LocationID').empty();
+            //        $.each(data, function (i, d) {
+
+            //            //$('#SPacking').val(d.Packing);
+            //            $('#Rate').val(d.PRate);
+
+            //        });
+
+            //    },
+            //    failure: function (data) {
+            //        alert('error occured');
+            //    }
+
+            //});
+
+            $.ajax({
+                type: "post",
+                url: "/SaleTaxDetail/GetItemUnitData",
+                data: { ItemID: ItemID },
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+
+                    $('#cUnitID').empty();
+                    $("#cUnitID").append("<option value=0></option>");
+                    $.each(data, function (i, d) {
+                        $("#cUnitID").append("<option value='" + d.ItemID + "'>" + d.ItemName + "</option>");
+                        //$('#SPacking').val(d.Packing);
+                        //$('#Rate').val(d.Quantity2);
+
+                    });
+                    //$('#UnitID').empty();
+                    $("#cUnitID").selectpicker('refresh');
+                    $('#SPacking').val(1);
+                    $('#Rate').val(0);
+
+                    //$.each(data, function (i, d) {
+                    //    if ($('select#UnitID option:selected').val() == d.ItemID) {
+                    //        //alert("a");
+                    //        $('#SPacking').val(d.Quantity);
+                    //        $('#Rate').val(d.Quantity3);
+                    //        var val1 = $("#Pcs").val() * $('#Rate').val();
+                    //        $("#Amount").val(Math.round(val1, 2));
+                    //    }
+                    //});
+
+                    //alert(JSON.stringify(data));
+                    //alert($('select#UnitID option:selected').val());
+
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+        });
+
+        $('#cUnitID').change(function () {
+            var UnitID = $(this).val();
+            var ItemID = $('select#cUItemID option:selected').val();
+            $.ajax({
+                type: "post",
+                url: "/SaleTaxDetail/GetItemUnitData",
+                data: { ItemID: ItemID },
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                    $('#SPacking').val(1);
+                    $('#Rate').val(0);
+                    $.each(data, function (i, d) {
+                        if ($('select#cUnitID option:selected').val() == d.ItemID) {
+                            //alert("a");
+                            $('#SPacking').val(d.Quantity);
+                            $('#Rate').val(d.Quantity3);
+                            var val1 = $("#Pcs").val() * $('#Rate').val();
+                            $("#Amount").val(Math.round(val1, 2));
+                        }
+                    });
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+        });
+
+        $('#cUItemID, #cUnitID').change(function () {
+            var PartyID = 0;//$('select#PartyID option:selected').val();
+            var ItemID = $('select#cUItemID option:selected').val();
+            var UnitID = $('select#cUnitID option:selected').val();
+
+            $.ajax({
+                type: "post",
+                url: "/SaleTaxDetail/GetLastRate",
+                data: { PartyID: PartyID, ItemID: ItemID, UnitID: UnitID },
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                    //alert(JSON.stringify(data));
+                    $.each(data, function (i, d) {
+                        $('#LRate').val(d.Rate);
+                    });
+
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+
+        });
+        $('#PartyID, #cUItemID, #cUnitID').change(function () {
+            var PartyID = $('select#PartyID option:selected').val();
+            var ItemID = $('select#cUItemID option:selected').val();
+            var UnitID = $('select#cUnitID option:selected').val();
+
+            $.ajax({
+                type: "post",
+                url: "/SaleTaxDetail/GetLastRate2",
+                data: { PartyID: PartyID, ItemID: ItemID, UnitID: UnitID },
+                datatype: "json",
+                cache: false,
+                //success: function (data) {
+                //    //alert(JSON.stringify(data));
+                //    $.each(data, function (i, d) {
+                //        $('#LRate').val(d.Rate);
+                //    });
+
+                //},
+                success: function (data) {
+                    //alert(JSON.stringify(data));
+                    $('#SRate').empty();
+                    $("#SRate").append("<option value=0></option>");
+                    $.each(data, function (i, d) {
+                        $("#SRate").append("<option value='" + d.ID + "'>" + d.Name + "</option>");
+                    });
+                    $("#SRate").selectpicker('refresh');
+
+                    $('#SRate2').empty();
+                    $("#SRate2").append("<option value=0></option>");
+                    $.each(data, function (i, d) {
+                        $("#SRate2").append("<option value='" + d.ID + "'>" + d.Rate + "</option>");
+                    });
+                    $("#SRate2").selectpicker('refresh');
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+
+        });
+        function reset() {
+            //$('input[type=text]').val('');
+            //$('textarea').val('');
+            $('#Cheque').val('');
+            $('#PO').val('');
+            $('#DebitAmount').val(0);
+            $('#CreditAmount').val(0);
+            $('#Quantity').val(0);
+            $('#Whperc').val(0);
+            $('#Rate').val(0);
+            $('#Amount').val(0);
+            $('#Packing').val(0);
+            $('#Pcs').val(0);
+            $("#DepartmentID").selectpicker('refresh');
+            //alert('aa');
+            $('#cUnitID').empty();
+            $("#cUnitID").selectpicker('refresh');
+            $('#cLocationID').empty();
+            $("#cLocationID").selectpicker('refresh');
+        }
+        $('#SRate').change(function () {
+            //alert($(this).val());
+            //$('select#SRate2 option:selected').val() = $(this).val()
+            $("#SRate2").val($(this).val());
+            $('#Rate').val($('select#SRate2 option:selected').text());
+            var val1 = $("#Pcs").val() * $('#Rate').val();
+            $("#Amount").val(Math.round(val1, 2));
+            //alert($('select#SRate2 option:selected').text());
+        });
+    });
+</script>
+
+
+
+    <script src="~/Scripts/AllDate.js"></script>
+<script src="~/Scripts/Forms/SockList.js"></script>
+<script src="~/Scripts/Formula/TaxAmountFormula.js"></script>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

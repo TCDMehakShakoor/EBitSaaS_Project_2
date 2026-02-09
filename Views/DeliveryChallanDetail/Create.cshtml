@@ -1,0 +1,336 @@
+﻿@model CoreModel.Models.DChallanD
+
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/selectpicker.js"></script>
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<script src="~/Scripts/Formula/IssueSideFormula.js"></script>
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e; display: none" >
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Add Transaction</h4>
+</div>
+
+
+@*@using (Html.BeginForm())*@
+@using (@Html.BeginForm("Create", "DeliveryChallanDetail", System.Web.Mvc.FormMethod.Post, new { id = "signupform" }))
+{
+
+    <div class="modal-body">
+
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(model => model.RefID)
+            @Html.HiddenFor(model => model.IRefID)
+            @Html.HiddenFor(model => model.IRefSeq)
+            @Html.HiddenFor(model => model.Unit)
+            @Html.HiddenFor(model => model.cRefID)
+            @Html.HiddenFor(model => model.cRefSeq)
+            @Html.HiddenFor(model => model.JobID)
+            @Html.HiddenFor(model => model.cInputtype)
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.ContractID, new { @class = "control-label hidden" })
+                    @Html.DropDownList("ContractID", null, htmlAttributes: new { @class = "form-control    selectpicker hidden" })
+                    @Html.ValidationMessageFor(model => model.ContractID)
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.ItemID, new { @class = "control-label" })
+                    @Html.DropDownList("ItemID", null, htmlAttributes: new { @id = "cItemID", @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.ItemID)
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.LocationID, new { @class = "control-label" })
+                    @Html.DropDownList("LocationID", null, htmlAttributes: new { @id = "cLocationID", @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.LocationID)
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.TLocationID, new { @class = "control-label" })
+                    @Html.DropDownList("TLocationID", null, htmlAttributes: new { @id = "TLocationID", @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.TLocationID)
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.UnitID, new { @class = "control-label" })
+                    @Html.DropDownList("UnitID", null, htmlAttributes: new { @id = "cUnitID", @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.UnitID)
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.Pcs, htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.Pcs, new { @class = "form-control", @id = "Pcs", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Pcs, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.Rate, htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @id = "Rate", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Rate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-2" hidden>
+                    @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @id = "Amount", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-1">
+                    <label class="control-label">Action</label>
+                    <br />
+                    <button class="btn btn-success" type="submit" id="submit">
+                        <span class='glyphicon glyphicon-plus'></span>
+                        <span>Add</span>
+                    </button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.BrandID, new { @class = "control-label hidden" })
+                    @Html.DropDownList("BrandID", null, htmlAttributes: new { @id = "cBrandID", @class = "form-control    selectpicke hidden" })
+                    @Html.ValidationMessageFor(model => model.BrandID)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.QualityID, new { @class = "control-label hidden" })
+                    @Html.DropDownList("QualityID", null, htmlAttributes: new { @id = "cQualityID", @class = "form-control    selectpicker hidden" })
+                    @Html.ValidationMessageFor(model => model.QualityID)
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.SizeID, new { @class = "control-label hidden" })
+                    @Html.DropDownList("SizeID", null, htmlAttributes: new { @id = "cSizeID", @class = "form-control    selectpicker hidden" })
+                    @Html.ValidationMessageFor(model => model.SizeID)
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Packing, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Packing, new { @class = "form-control hidden", @id = "Packing", @readonly = "readonly", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Packing, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Quantity, new { @class = "form-control hidden", @id = "Quantity", @readonly = "readonly", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+
+            <div class="row" >
+              
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Remarks, new { @class = "control-label hidden" })
+                    @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control hidden", rows = "3", @id = "Remark", @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+    <div class="modal-footer" style="display:none">
+        <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+        @*        <input class="btn btn-primary" type="submit" value="Save changes" >*@
+
+        <button class="btn btn-success" type="submit">
+            <span class='glyphicon glyphicon-saved'></span>
+            <span>Save Changes</span>
+        </button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+
+        $("#signupform").submit(function (event) {
+
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        //alert(result.url);
+                        reset();
+                        $("#cUnitID").empty();
+                        $("#cLocationID").empty();
+                        $("#cItemID").selectpicker('refresh');
+                        $("#cLocationID").selectpicker('refresh');
+                        $("#cUnitID").selectpicker('refresh');
+                        $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                    } else {
+                        $('#abc').html(result)
+                    }
+                }
+            });
+            return false;
+            //event.preventDefault();
+        });
+
+
+        var RefID = $('select#RefID option:selected').val();
+
+        //$('#ContractID').change(function () {
+        //    var ContractID = $(this).val();
+
+        //    $.ajax({
+        //        type: "post",
+        //        url: "/DeliveryChallanDetail/GetJobItemData",
+        //        data: { ContractID: ContractID },
+        //        datatype: "json",
+        //        cache: false,
+        //        success: function (data) {
+        //            $("#cItemID").empty();
+        //            $("#cBrandID").empty();
+        //            $("#cQualityID").empty();
+        //            $("#cSizeID").empty();
+        //            $("#cLocationID").empty();
+        //            $.each(data, function (i, d) {
+        //                $("#cItemID").append('<option value=' + d.ItemID + '>' + d.ItemName + '</option>');
+        //                $("#cBrandID").append('<option value=' + d.BrandID + '>' + d.BrandName + '</option>');
+        //                $("#cQualityID").append('<option value=' + d.QualityID + '>' + d.QualityName + '</option>');
+        //                $("#cSizeID").append('<option value=' + d.SizeID + '>' + d.SizeName + '</option>');
+        //                $("#cLocationID").append('<option value=' + d.LocationID + '>' + d.LocationName + '</option>');
+        //                $("#JobID").val(d.JobID);
+        //                $("#cRefID").val(d.cRefID);
+        //                $("#cRefSeq").val(d.cRefSeq);
+        //                $("#Packing").val(d.Packing);
+        //                $("#Pcs").val(d.Pcs);
+        //                $("#Quantity").val(d.DQuantity);
+        //                $("#cInputtype").val(d.cInputype);
+        //                $("#Rate").val(d.cRate);
+                        
+        //            });
+        //            $("#cItemID").selectpicker('refresh');
+        //            $("#cBrandID").selectpicker('refresh');
+        //            $("#cQualityID").selectpicker('refresh');
+        //            $("#cSizeID").selectpicker('refresh');
+        //            $("#cLocationID").selectpicker('refresh');
+                    
+        //           // $("#cSizeID").selectpicker('refresh');
+        //        },
+        //        failure: function (data) {
+        //            alert('error occured');
+        //        }
+
+        //    });
+        //});
+
+        //('#cLocationID').change(function () {
+        //    alert("aa");
+        //});
+        $('#cItemID').change(function () {
+            var ItemID = $(this).val();
+
+            //$.ajax({
+            //    type: "post",
+            //    url: "/PurchaseInvoiceDetail/GetItemData",
+            //    data: { ItemID: ItemID },
+            //    datatype: "json",
+            //    cache: false,
+            //    success: function (data) {
+
+            //        //$('#LocationID').empty();
+            //        $.each(data, function (i, d) {
+
+            //            //$('#SPacking').val(d.Packing);
+            //            $('#Rate').val(d.PRate);
+
+            //        });
+
+            //    },
+            //    failure: function (data) {
+            //        alert('error occured');
+            //    }
+
+            //});
+
+            $.ajax({
+                type: "post",
+                url: "/SalesInvoiceDetail/GetItemUnitData",
+                data: { ItemID: ItemID },
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+
+                    $('#cUnitID').empty();
+                    $("#cUnitID").append("<option value=0></option>");
+                    $.each(data, function (i, d) {
+                        $("#cUnitID").append("<option value='" + d.ItemID + "'>" + d.ItemName + "</option>");
+                        //$('#SPacking').val(d.Packing);
+                        //$('#Rate').val(d.Quantity2);
+
+                    });
+                    //$('#UnitID').empty();
+                    $("#cUnitID").selectpicker('refresh');
+                    //$('#SPacking').val(1);
+                    //$('#Rate').val(0);
+
+                    //$.each(data, function (i, d) {
+                    //    if ($('select#UnitID option:selected').val() == d.ItemID) {
+                    //        //alert("a");
+                    //        $('#SPacking').val(d.Quantity);
+                    //        $('#Rate').val(d.Quantity3);
+                    //        var val1 = $("#Pcs").val() * $('#Rate').val();
+                    //        $("#Amount").val(Math.round(val1, 2));
+                    //    }
+                    //});
+
+                    //alert(JSON.stringify(data));
+                    //alert($('select#UnitID option:selected').val());
+
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+
+
+
+        //$.ajax({
+        //    type: "post",
+        //    url: "/FifoStockList/GetItemLoad",
+        //    data: { RefID: RefID },
+        //    datatype: "json",
+        //    cache: false,
+        //    success: function (data) {
+        //        if ($('select#cItemID option:selected').val() != 0) {
+
+        //        } else {
+        //            $("#cItemID").empty();
+        //            $.each(data, function (i, d) {
+
+        //                $("#cItemID").append("<option value='" + d.ID + "'>" + d.Name + "</option>");
+
+        //            });
+        //            $('#IRefID').val(RefID);
+        //            $("#cItemID").selectpicker('refresh');
+        //        }
+        //    },
+        //    failure: function (data) {
+        //        alert('error occured');
+        //    }
+
+        });
+
+    });
+</script>
+<script src="~/Scripts/AllDate.js"></script>
+<script src="~/Scripts/Forms/SockList.js"></script>
+
+@*<script src="~/Scripts/Formula/AmountFormula.js"></script>*@
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

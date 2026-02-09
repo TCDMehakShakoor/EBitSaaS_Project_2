@@ -1,0 +1,325 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.PInvoiceM
+
+@{
+    ViewBag.Title = "Edit";
+    
+}
+@{
+
+    int EditLock = ViewBag.EditLock;
+}
+
+
+
+@using (@Html.BeginForm("Edit", "PurchaseInvoice", System.Web.Mvc.FormMethod.Post, new { id = "saleform" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        
+        <div class="row">
+            <div class="col-md-6">
+		<h2 style="color: green" class="Inputhead">@ViewBag.Heading</h2>
+                    <span class="MiniHeading">Purchase Invoice</span>
+
+            </div>
+            <div class="col-md-6">
+                @*<div class="ManualHeader">
+                  
+                    <button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Edit", "PurchaseInvoice", new { FID = @ViewBag.MenuID }, null)';return false;">
+                        <span class='glyphicon glyphicon-saved'></span>
+                        <span>Update</span>
+                    </button>
+                    @if (EditLock == 0)
+                    {
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "PurchaseInvoice", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                    }
+                    else { 
+                    @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "PurchaseInvoice", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                    }
+                </div>*@
+                <div class="ManualHeader">
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span><span> Create Party</span>", "Add", "Create", "Chart", routeValues: new { FID = 1 }, htmlAttributes: new { data_modal = "", @class = "btn btn-success " })
+                    @if (EditLock == 0)
+                    {
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "PurchaseInvoice", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-danger" })
+
+                    }
+                    else
+                    {
+                        @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "PurchaseInvoice", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-primary" })
+                    }
+                </div>
+
+            </div>
+
+        </div>
+        
+
+
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.RefNo)
+        @Html.HiddenFor(model => model.CompanyID)
+        @Html.HiddenFor(model => model.InputType)
+        @Html.HiddenFor(model => model.UserID)
+        @Html.HiddenFor(model => model.CreateDate)
+
+
+        <div class="row">
+            <div class="col-md-6">
+           
+                    @Html.LabelFor(model => model.CompanyID, new { @class = "control-label hidden" })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker hidden" })
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+            </div>
+         @if (EditLock != 0){
+            <div class="col-md-6">         
+                <div class="col-sm-9">
+                    @Html.LabelFor(model => model.RefID, htmlAttributes: new { @class = "control-label hidden" })
+                    <div class="row">
+                        <div class="col-sm-6">
+                            @Html.DropDownList("RefID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker hidden" })
+                            @Html.ValidationMessageFor(model => model.RefID)
+                            @Html.HiddenFor(model => model.RefID)
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-danger pull-left" id="btnUpload" type="button" style="display:none;">
+                                <span class='glyphicon glyphicon-refresh'></span>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>                 
+            </div>          
+         }
+         else
+         {
+               <div class="col-md-6">         
+                <div class="col-sm-9">
+                    @Html.LabelFor(model => model.RefID, htmlAttributes: new { @class = "control-label hidden" })
+                    <div class="row">
+                        <div class="col-sm-6">
+                            @Html.DropDownList("RefID", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                            @Html.ValidationMessageFor(model => model.RefID)
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-danger pull-left " id="btnUpload" type="button" style="display:none;">
+                                <span class='glyphicon glyphicon-refresh'></span>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>                 
+            </div>          
+         }
+        </div>
+
+        
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.PartyID, new { @class = "control-label" })
+                    @Html.DropDownList("PartyID", null, htmlAttributes: new {  @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.PartyID)
+            
+                </div>
+                <div class="col-md-2" hidden>
+                    @Html.LabelFor(model => model.MWHTax, htmlAttributes: new { @class = "control-label" })
+                    @*@Html.TextBoxFor(model => model.MWHTax, new { @class = "form-control", @id = "MWHTax", @autocomplete = "off" })*@
+                    @Html.EditorFor(model => model.MWHTax, new { htmlAttributes = new { @readonly = "readonly", @class = "form-control ", @id = "MWHTax", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.MWHTax, "", new { @class = "text-danger" })
+                    @Html.HiddenFor(model => model.MWHTax)
+                </div>
+            </div>
+
+        <div class="row">
+            <div class="col-md-2">
+                @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control", @id = "VDate" } })
+                    @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                @Html.LabelFor(model => model.DRefNo, htmlAttributes: new { @class = "control-label" })
+                @*@Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { @readonly = "readonly", @class = "form-control" })*@
+                @Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { disabled = "disabled", @style = "background:#ffffff !important;", @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.DRefNo, "", new { @class = "text-danger" })
+           
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(model => model.PRefNo, new { @class = "control-label" })
+                @Html.EditorFor(model => model.PRefNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                @Html.ValidationMessageFor(model => model.PRefNo, "", new { @class = "text-danger" })
+            </div>
+            
+
+
+        </div>
+    
+        <div class="row">
+            <div class="col-md-12">
+                @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+
+                    @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        &nbsp;
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $('#btnUpload').click(function () {
+
+           
+            $.ajax({                
+                url: "/PurchaseInvoice/FireButtonClick",                
+                type: 'POST',
+          
+                data: { 'PartyID': $('select#PartyID option:selected').val(), 'InvoiceID': $('#Id').val(), 'RefID': $('select#RefID option:selected').val() },
+ 
+                cache: false,
+                success: function (result) {
+                   
+                    $('#replacetarget').load("/PurchaseInvoiceDetail/Index/" + $('#Id').val());                    
+                },
+              
+            });
+        });
+    });
+</script>
+<!-- modal placeholder-->
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal-Delete' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete'></div>
+        </div>
+    </div>
+</div>
+
+<div id='myChartModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myChartModalContent'></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $("a[data-modal]").on("click", function (e) {
+        //alert("aa");
+        $('#myChartModalContent').load(this.href, function () {
+            $('#myChartModal').on('shown.bs.modal', function () {
+                $exampleModalClose = $(".modal-header button");
+                document.activeElement.blur();
+                $exampleModalClose.focus();
+            }).modal({
+                /*backdrop: 'static',*/
+                keyboard: true
+            }, 'show');
+            bindFormAdd(this);
+        });
+        return false;
+    });
+    function bindFormAdd(dialog) {
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        //alert();
+                        $('#myChartModal').modal('hide');
+
+                        $.ajax({
+                            type: "post",
+                            url: "/PurchaseInvoice/GetPartyName",
+                            data: { Id: 1 },
+                            datatype: "json",
+                            cache: false,
+                            success: function (data) {
+                                //alert(JSON.stringify(data));
+                                $('#PartyID').empty();
+                                $.each(data, function (i, d) {
+                                    $("#PartyID").append("<option value='" + d.ID + "'>" + d.Name + "</option>");
+                                });
+                                $("#PartyID").selectpicker('refresh');
+                            },
+                            failure: function (data) {
+                                alert('error occured');
+                            }
+
+                        });
+
+
+
+
+                        //$("#GroupID").empty();
+                        //reset();
+                        //myGrid.ajax.reload();
+                    } else {
+                        $('#myChartModalContent').html(result);
+
+                        bindFormAdd(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+</script>
+
+<div class="row">
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "PurchaseInvoiceDetail", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+    </div>
+</div>
+
+<div class="row" >
+    <div class="col-md-10">
+        <h2 style="color: green" class="Inputhead">Payment Information</h2>
+        <br />
+    </div>
+    <div class="col-md-9" id="replacetarget2">
+
+        @{ Html.RenderAction("Index", "PaymentDetail2", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+    </div>
+
+
+    @*<div class="col-md-3">
+            <h2 class="Inputhead">Invoice Total</h2>
+            <br />
+        </div>*@
+    <div class="col-md-3" id="replacetarget3">
+        @{ Html.RenderAction("GTotal", "PurchaseInvoice", new { id = Model.Id }); }
+    </div>
+
+</div>
+
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+
+
+<script src="~/Scripts/AllDate.js"></script>
+
+
+
+}

@@ -1,0 +1,156 @@
+﻿@model CoreModel.Models.User
+
+
+<script src="~/Scripts/selectpicker.js"></script>
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Edit User</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(model => model.UserID)
+            @Html.HiddenFor(model => model.UserName)
+            @Html.HiddenFor(model => model.IsAdmin)
+            @Html.HiddenFor(model => model.AndroidID)
+            @Html.HiddenFor(model => model.AndroidDevice)
+            @Html.HiddenFor(model => model.IsBiometric)
+            @Html.HiddenFor(model => model.IsAutoSignIn)
+            @Html.HiddenFor(model => model.PIN)
+            @Html.HiddenFor(model => model.IsScreenShot)
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="checkbox checkbox-success pull-left">
+                        @if (@ViewBag.IsActive == true)
+                        {
+                            <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true" checked>
+                        }
+                        else
+                        {
+                            <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true">
+                        }
+                        <label for="IsActive">Is Admin User.</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.UserName, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @disabled = "disabled", @readonly = "readonly" } })
+                    @Html.ValidationMessageFor(model => model.UserName)
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Password, new { @class = "control-label" })
+                    @Html.PasswordFor(model => model.Password, new { value = Model.Password, @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Password)
+                </div>
+
+
+            </div>
+
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.UserEmail, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.UserEmail, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.UserEmail)
+                </div>
+                <div class="col-md-6">
+                    @Html.Label("Type", htmlAttributes: new { @class = "control-label " })
+                    @Html.DropDownList("TypeID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.TypeID)
+
+
+                </div>
+
+
+
+                @*<div class="col-md-6">
+                        @Html.LabelFor(model => model.IsActive, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.IsActive, new { htmlAttributes = new { @class = "form-check-input" } })
+                        @Html.ValidationMessageFor(model => model.IsActive)
+                    </div>*@
+
+
+            </div>
+
+
+
+
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    @Html.Label("Location", htmlAttributes: new { @class = "control-label " })
+                    @Html.DropDownList("LocationID", null, htmlAttributes: new { @class = "form-control selectpicker", @disabled = "disabled", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.LocationID)
+                    @Html.HiddenFor(model => model.LocationID)
+
+                </div>  
+                <div class="col-md-6 hidden">
+                    @Html.Label("Sale Person", htmlAttributes: new { @class = "control-label " })
+                    @Html.DropDownList("SPersonID", null, htmlAttributes: new { @class = "form-control selectpicker", @disabled = "disabled", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.SPersonID)
+                    @Html.HiddenFor(model => model.SPersonID)
+
+                </div>
+
+
+
+                @*<div class="col-md-6">
+                @Html.LabelFor(model => model.IsActive, new { @class = "control-label" })
+                @Html.EditorFor(model => model.IsActive, new { htmlAttributes = new { @class = "form-check-input" } })
+                @Html.ValidationMessageFor(model => model.IsActive)
+            </div>*@
+
+
+            </div>
+
+
+            <div class="row hidden">
+
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Phone, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Phone)
+                </div>
+
+                <div class="col-md-6">
+                    @Html.Label("Company", htmlAttributes: new { @class = "control-label hidden " })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+
+
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" type="submit">
+            <span class='glyphicon glyphicon-edit'></span>
+            <span>Edit</span>
+        </button>
+    </div>
+}
+
+

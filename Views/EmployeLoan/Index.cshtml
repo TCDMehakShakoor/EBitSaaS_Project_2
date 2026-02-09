@@ -1,0 +1,204 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.EmployeLoanView>
+
+@{
+    ViewBag.Title = "Index";
+    
+}
+<style>
+    .Descc {
+        font-size: 11px;
+        color: gray;
+    }
+</style>
+
+<script src="~/Scripts/Forms/EmployeLoan.js"></script>                      
+             
+                        <link rel="stylesheet" href="~/Content/style.css" />
+<h2 style="color: #3276b1; font-family:'Times New Roman'; font-weight:200;">Employee Loan</h2>
+
+@if (TempData["msg2"] != null)
+{
+    <div class="alert alert-info" role="alert">
+        <strong>Info!</strong> @TempData["msg2"].ToString()
+
+    </div>
+}
+            
+                      <input style="display:none;" id="cInPutType" type="text" value="@TempData["cInPutType"]" />
+
+
+                      <div id="Searchdiv" class="form-horizontal">
+                     
+
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Employee", htmlAttributes: new { @class = "control-label " })
+                                  @Html.DropDownList("ActCode", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "ActCode" })
+
+                              </div>
+                          </div>
+
+                          <div class="row">
+                              <div class="col-md-3">
+                                  @Html.Label("Form", htmlAttributes: new { @class = "control-label" })
+                                  <div class="inner-addon right-addon">
+                                      <i class="glyphicon glyphicon-calendar"></i>
+                                      @Html.TextBox("FDate", DateTime.Now.ToShortDateString(), new { @class = "form-control", @id = "FDate", autocomplete = "off" })
+                                  </div>
+                              </div>
+                              <div class="col-md-3">
+                                  @Html.Label("To", htmlAttributes: new { @class = "control-label " })
+                                  <div class="inner-addon right-addon">
+                                      <i class="glyphicon glyphicon-calendar"></i>
+                                      @Html.TextBox("TDate", DateTime.Now.ToShortDateString(), new { @class = "form-control", @id = "TDate", autocomplete = "off" })
+                                  </div>
+                                  </div>
+
+                          </div>
+                          @*<div class="row">
+                              <div class="col-md-3">
+                                  <br />
+                                  <button class="btn btn-success" type="button" id="btnSearch">
+                                      <span class='glyphicon glyphicon-filter'></span>
+                                      <span>Filter</span>
+                                  </button>
+                              </div>
+                          </div>*@
+                              <hr />
+                          </div>
+
+   <table id="myGrid" class="table table-hover" width="100%">
+    <thead>
+        <tr>
+            <th>
+
+                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "EmployeLoan", routeValues: new { id = @ViewBag.MenuID }, htmlAttributes: new { data_modal = "", @class = "btn btn-success pull-left" })
+
+            </th>
+            <th>
+                @Html.Label("Date")
+            </th>
+            <th>
+                @Html.Label("Voucher #")
+            </th>
+            <th>
+                @Html.Label("Employee")
+            </th>
+            <th>
+                @Html.Label("Account")
+            </th>
+
+
+            <th id="numberheading">
+                @Html.Label("Loan Amount")
+            </th>
+            <th id="numberheading">
+                @Html.Label("Installment")
+            </th>
+            <th>
+            </th>
+
+        </tr>
+    </thead>
+</table>
+
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function ShowModel(action, controller, id) {
+        $('#myModalContent').load(controller + "/" + action + "?id=" + id, function () {
+            $('#myModal').on('shown.bs.modal', function () {
+                $exampleModalClose = $(".modal-header button");
+                document.activeElement.blur();
+                $exampleModalClose.focus();
+            }).modal({
+                keyboard: true
+            }, 'show');
+            bindForm(this);
+        });
+        return false;
+    };
+    function bindForm(dialog) {
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#myModal').modal('hide');
+
+                        myGrid.ajax.reload();
+                    } else {
+                        $('#myModalContent').html(result);
+                        bindForm(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+    function bindFormAdd(dialog) {
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#myModal').modal('hide');
+                        reset();
+
+                        myGrid.ajax.reload();
+                    } else {
+                        $('#myModalContent').html(result);
+
+                        bindFormAdd(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+    $(function () {
+        $.ajaxSetup({ cache: false });
+        $("a[data-modal]").on("click", function (e) {
+            $('#myModalContent').load(this.href, function () {
+                $('#myModal').on('shown.bs.modal', function () {
+                    $exampleModalClose = $(".modal-header button");
+                    document.activeElement.blur();
+                    $exampleModalClose.focus();
+                }).modal({
+                    keyboard: true
+                }, 'show');
+                bindFormAdd(this);
+            });
+            return false;
+        });
+    });
+    function reset() {
+        $('#DebitAmount').val(0);
+        $('#IntAmount').val(0);
+        $("#ItemID").selectpicker('refresh');
+        $("#DepartmentID").selectpicker('refresh');
+    }
+
+
+
+
+</script>                  
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+
+    <script src="~/Scripts/AllDate.js"></script>
+}

@@ -1,0 +1,89 @@
+﻿@model CoreModel.Models.Default
+
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<script src="~/Scripts/selectpicker.js"></script>
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Update Category</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(model => model.ID)
+
+            <div class="row">
+       
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.PurTaxID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("PurTaxID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.PurTaxID)
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.SaleDiscID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("SaleDiscID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.SaleDiscID)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.WHTaxID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("WHTaxID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.WHTaxID)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.PurWhTaxID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("PurWhTaxID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.PurWhTaxID)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.FSalTaxID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("FSalTaxID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.FSalTaxID)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.SaleDiscID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("SaleDiscID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.SaleDiscID)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.SalTaxID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("SalTaxID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.SalTaxID)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.FreightID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("FreightID", null, htmlAttributes: new { @class = "form-control selectpicker show-menu-arrow" })
+                    @Html.ValidationMessageFor(model => model.FreightID)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Remarks, new { @class = "control-label" })
+                    @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control", rows = "3", @id = "Remark", autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Remarks)
+                </div>
+            </div>
+            &nbsp;
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" data-val="true" type="submit">
+            <span class='glyphicon glyphicon-edit'></span>
+            <span>Update</span>
+        </button>
+    </div>
+}

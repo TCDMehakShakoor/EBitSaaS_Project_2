@@ -1,0 +1,83 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.ProcessD4View>
+
+    <link rel="stylesheet" href="~/Content/style.css" />
+                      <script src="~/Scripts/selectpicker.js"></script>
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Detail Files</h4>
+    <span style="font-style:italic; font-size:14px;">@ViewBag.heading</span>
+</div>
+    <script>
+        $('#cSubmit').click(function () {
+            alert($('select#SizeID option:selected').val());
+            alert($('#Quantity').val());
+        });
+    </script>
+    <style>
+        .Descc {
+            font-size: 11px;
+            color: gray;
+        }
+    </style>
+                      <div class="modal-body">
+                          @Html.ValidationSummary(true)
+                          <button class="btn btn-success" type="submit" id="cSubmit">
+                              <span class='glyphicon glyphicon-edit'></span>
+                              <span>Update Changes</span>
+                          </button>
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Size", htmlAttributes: new { @class = "control-label " })
+                                  @Html.DropDownList("SizeID", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "SizeID" })
+
+                              </div>
+                              <div class="col-md-4">
+                                  @Html.Label("Quantity", htmlAttributes: new { @class = "control-label" })                                  
+                                  @Html.TextBox("Quantity", null, new { style = "text-align:right;", @class = "form-control", @Value = string.Format("{0:#,##0.00}", 0) })
+                                </div>
+
+                              </div>
+                          <div class="panel" id="mySeachDiv">
+
+                              <table class="table table-hover" id="Table3">
+                                  <tr>
+
+                                      <th>
+                                          @Html.Label("Size")
+                                      </th>
+
+                                      <th>
+                                          @Html.Label("Quantity")
+                                      </th>
+
+
+
+                                  </tr>
+
+                                  @foreach (var item in Model)
+                                  {
+                                      <tr>
+                                          <td>
+                                              @Html.DisplayFor(modelItem => item.SizeName)
+                                          </td>
+                                          <td>
+                                              @Html.DisplayFor(modelItem => item.Quantity)
+                                          </td>
+
+                                      </tr>
+                                  }
+                              </table>
+                          </div>
+
+                      </div>
+
+                      <div class="modal-footer">
+                          <button class="btn" type="button" data-dismiss="modal">Close</button>
+                      </div>
+
+
+
+
+
+

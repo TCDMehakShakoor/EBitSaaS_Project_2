@@ -1,0 +1,79 @@
+﻿@model CoreModel.Models.ProcessD2
+
+@{
+
+}
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/selectpicker.js"></script>
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Add Transaction</h4>
+    </div>
+
+
+    @using (Html.BeginForm())
+    {
+         
+        <div class="modal-body">
+
+            @Html.AntiForgeryToken()
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.RefID)
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.DepartmentID, new { @class = "control-label" })
+                        @Html.DropDownList("DepartmentID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.DepartmentID)
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.PartyID, new { @class = "control-label" })
+                        @Html.DropDownList("PartyID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.PartyID)
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Quantity, new { @class = "form-control", @id = "Quantity", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Rate, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Rate, new { @class = "form-control", @id = "Rate", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Rate, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @id = "Amount", @readonly = "readonly", @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+
+            <button class="btn btn-success" type="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Save Changes</span>
+            </button>
+        </div>
+    }
+<script src="~/Scripts/Formula/AmountFormula.js"></script>
+    <script src="~/Scripts/AllDate.js"></script>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

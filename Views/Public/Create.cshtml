@@ -1,0 +1,161 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.PayPublicM
+@{
+    ViewBag.Title = "Create";
+}
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<script src="~/Scripts/selectpicker.js"></script>
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>  
+        <h4 class="modal-title" id="myModalLabel">Create</h4>    
+</div>
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            @Html.ValidationSummary(true)
+            @*   @Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
+            @*@Html.HiddenFor(model => model.MCode, htmlAttributes: new { @Value = @ViewBag.MCode })*@
+            @Html.HiddenFor(model => model.InputType, htmlAttributes: new { @Value = @TempData["cInPutType"] })
+    
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.CompanyID, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.ActCode, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.DropDownList("ActCode", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                    @Html.ValidationMessageFor(model => model.ActCode, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                 
+                </div>
+                <div class="col-md-4">
+
+                </div>
+                <div class="col-md-4">
+                    <div class="checkbox checkbox-success pull-left">
+                        <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true">
+                        <label for="IsActive">Target</label>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.WarDate, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.WarDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.WarDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TDate, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.TDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.TDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                @*<div class="col-md-6">
+                    @Html.LabelFor(model => model.ItemID, new { @class = "control-label" })
+                    @Html.DropDownList("ItemID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.ItemID)
+                </div>*@
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control hidden", @id = "DebitAmount", autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+                    @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control", rows = "3", @id = "Remark" })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+            <div class="row">
+
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.DepartmentID, new { @class = "control-label" })
+                    @Html.DropDownList("DepartmentID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.DepartmentID)
+                </div>
+
+               
+
+            </div>
+
+
+
+         
+
+        </div>
+        
+    </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+            <button class="btn btn-success" type="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Create</span>
+            </button>
+        </div>
+    
+}
+
+@*<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "BBookD", new { id = @ViewBag.Id}); }
+    </div>
+</div>*@
+  
+
+
+<script src="~/Scripts/AllDate.js"></script>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+}

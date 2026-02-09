@@ -1,0 +1,40 @@
+﻿@model CoreModel.Models.GatePassD
+<div class="modal-header" id="Modalheader">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Are you sure to delete this Address?</h4>
+</div>
+
+<div class="modal-body">
+    <div class="row">
+
+        <div class="col-lg-3">
+
+            <img src="~/Images/Delete.PNG" />
+            
+        </div>
+
+        <div class="col-lg-9">
+            <h2>Are you sure to delete this Address?</h2>
+            <h5>If this was the action that you wanted to do, please confirm your choice or cancel and return to back.</h5>
+
+        </div>
+
+    </div>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="modal-footer">
+        <button class="btn btn-danger" type="submit">
+            <span class='glyphicon glyphicon-check'></span>
+            <span>Yes</span>
+        </button>
+        <button class="btn" type="button" data-dismiss="modal">
+            <span class='glyphicon glyphicon-remove'></span>
+            <span>No</span>
+        </button>
+    </div>
+}

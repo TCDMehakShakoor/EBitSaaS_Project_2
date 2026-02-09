@@ -1,0 +1,182 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.BankRecDView>
+
+
+@{
+    decimal TDebit = ViewBag.TDebit;    
+    decimal TCredit =  ViewBag.TCredit ;
+    decimal TOpen = ViewBag.TOpen;
+    decimal TBalance = ViewBag.TBalance;
+}
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/Forms/modal-detail-setting.js"></script>
+
+<style>
+    .Descc {
+        font-size: 11px;
+        color: gray;
+    }
+    .highlite {
+        font-weight: bold;
+        color: #0a9600 !important;
+    }
+ 
+</style>
+                      <div class="row">
+                          <div class="col-md-3">
+                              @Html.Label("+ Deposits in Transit")
+                              @Html.TextBox("TDebit", null, new { style = "text-align:right;", @class = "form-control", @Value = string.Format("{0:#,##0.00}", TDebit) })
+
+                          </div>
+
+                          <div class="col-md-3">
+                              @Html.Label("- Outstanding Checks")
+                              @Html.TextBox("TCredit", null, new { style = "text-align:right;", @class = "form-control", @Value = string.Format("{0:#,##0.00}", TCredit) }  )
+                        
+                          </div>
+                          <div class="col-md-3">
+                              @Html.Label("- GL Ending Balance")
+                              @Html.TextBox("TOpen", null, new { style = "text-align:right;", @class = "form-control", @Value = string.Format("{0:#,##0.00}", TOpen) }  )
+
+                          </div>
+                          <div class="col-md-3">
+                              @Html.Label("= Unreconciled Difference")
+                              @Html.TextBox("TBalance", null, new { style = "text-align:right;", @class = "form-control", @Value = string.Format("{0:#,##0.00}", TBalance) } )
+
+                          </div>
+
+                      </div>
+    <br />
+<div class="panel" id="mySeachDiv">
+
+    <table class="table table-hover" id="myTable">
+        <tr>
+            <th>
+
+            </th>
+            <th>
+                @Html.Label("Cheque Date")
+            </th>
+            <th>
+                @Html.Label("Cheque #")
+              
+            </th>
+            <th>
+                @Html.Label("Voucher Date")
+            </th>
+
+            <th id="numberheading">
+                @Html.Label("Deposit / Bank Debit")
+            </th>
+            <th id="numberheading">
+                @Html.Label("Withdraw / Bank Credit")
+            </th>
+            <th>
+                @Html.Label("Payee / Description")
+            </th>
+         
+            <th style="display:none;">
+
+            </th>
+            <th style="display:none;">
+
+            </th>
+       
+
+        </tr>
+
+        @foreach (var item in Model)
+{
+    <tr>
+        <td >
+                   
+
+            <div class="pull-left">
+                <button class="btn btn-success" id="btnSelected" type="button">
+                    <span class='glyphicon glyphicon-ok'></span>
+                </button>
+            </div>
+
+        </td>
+        <td >
+            @Html.DisplayFor(modelItem => item.ChkDate)
+        </td>
+        <td >
+            @Html.DisplayFor(modelItem => item.Cheque)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.VDate)
+        </td>
+        <td id="number" >
+            @Html.DisplayFor(modelItem => item.Debit)
+        </td>
+        <td id="number">
+            @Html.DisplayFor(modelItem => item.Credit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IRemarks)
+        </td>
+        <td style ="display:none;">
+            @Html.DisplayFor(modelItem => item.Selected, new { @class = "View-checkboxes" })
+        </td>
+        <td style="display:none;">
+            @Html.DisplayFor(modelItem => item.Posted, new { @class = "View-checkboxes" })
+        </td>
+        <td style="display:none;">
+            @Html.DisplayFor(modelItem => item.Id)
+        </td>
+    </tr>
+}
+    </table>
+</div>
+
+
+    <script>
+        $("#myTable").on('click', '#btnSelected', function () {
+            
+            var trValue = $(this).closest('tr').find('td:eq(9)').text();
+            
+            
+            var model = {
+                "id": trValue
+            }
+            $.ajax({
+                type: "post",
+                url: "/BankRecDetail/Selected",
+                data: model,
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                    $('#replacetarget').load(data.url);
+                },
+                error: function (xhr) {
+                    alert('No Valid Data');
+                }
+            });
+        });
+
+        $('#myTable tbody tr').filter(function () {
+            var $td = $(this).find('td');
+           // alert($.trim($td.eq(7).find('input,select').val()));
+            
+            return $.trim($td.eq(7).find('input,select').val()) === "true"
+        }).addClass('cSelected');
+  
+
+        $('#myTable tbody tr').filter(function () {
+            var $td = $(this).find('td');
+            // alert($.trim($td.eq(7).find('input,select').val()));
+
+            return $.trim($td.eq(7).find('input,select').val()) === "false"
+        }).addClass('cDefault');
+
+        //$('#myTable tbody tr').filter(function () {
+        //    var $td = $(this).find('td');
+        //    //alert($.trim($td.eq(6).find('input,select').val()));
+
+        //    return $.trim($td.eq(6).find('input,select').val()) === "true"
+        //}).addClass('cPosted');
+
+    </script>
+                
+

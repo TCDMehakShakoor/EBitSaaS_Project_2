@@ -1,0 +1,414 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.SBookM
+@{
+    ViewBag.Title = "Create";
+}
+
+<style>
+    #NBalance, #BNBalance {
+        text-align: right;
+    }
+</style>
+
+<style>
+    fieldset {
+        /*margin-top: 0.5rem;*/
+        /*margin-bottom: 0.5rem;*/
+        border: none;
+        box-shadow: 0px 0px 2px rgba(0,0,0,1);
+        padding-left: 15px;
+        padding-right: 15px;
+        padding-bottom: 15px;
+        /*background-color: rgb(240,240,240);*/
+    }
+
+    legend {
+        background-color: white;
+        padding: 0.75rem;
+        font-weight: bolder;
+        font-size: 15px;
+        color: #00a65a;
+        margin-bottom: 0px;
+        border-bottom: 0px;
+        width: auto;
+        /*text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+        transform: translateX(-1.1rem);
+        box-shadow: -1px 1px 1px rgba(0,0,0,0.8);*/
+    }
+</style>
+
+<script src="~/Scripts/selectpicker.js"></script>
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>  
+        <h4 class="modal-title" id="myModalLabel">Create</h4>    
+</div>
+
+@using (@Html.BeginForm("Create", "SingleVoucher", System.Web.Mvc.FormMethod.Post, new {  }))
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            @Html.ValidationSummary(true)
+            @*   @Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
+            @*@Html.HiddenFor(model => model.MCode, htmlAttributes: new { @Value = @ViewBag.MCode })*@
+            @Html.HiddenFor(model => model.InputType, htmlAttributes: new { @Value = @TempData["cInPutType"] })
+            @*@Html.HiddenFor(model => model.Whperc, new { @class = "form-control", @id = "Whperc", autocomplete = "off" })*@
+
+            <fieldset>
+                <legend>1. Book Information:</legend>
+                <div class="row">
+                    <div class="col-md-8">
+                        @Html.LabelFor(model => model.CompanyID, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.DropDownList("CompanyID", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                        @Html.ValidationMessageFor(model => model.CompanyID)
+                        @Html.HiddenFor(model => model.CompanyID)
+                    </div>
+                    <div class="col-md-8">
+                        @Html.LabelFor(model => model.BookID, htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownList("BookID", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "cBookID" })
+                        @Html.ValidationMessageFor(model => model.BookID)
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                        <div class="inner-addon right-addon">
+                            <i class="glyphicon glyphicon-calendar"></i>
+                            @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @id = "VDate" } })
+                            @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row">
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.WAmount, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.WAmount, new { @readonly = "readonly", @class = "form-control", @id = "WAmount", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.WAmount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        <label class="control-label">Net Balance</label>
+                        <input class="form-control" disabled="disabled" id="BNBalance" name="BNBalance" style="background:#ffffff !Exportant;" type="text">
+                        @*<br />*@
+                    </div>
+                    <div class="col-md-4">
+                        <label class="control-label hidden" for="Voucher">Ref #</label>
+                        <input class="form-control  hidden valid" id="Voucher" name="Voucher" readonly="readonly" type="text" value="" aria-invalid="false">
+                        <span class="field-validation-valid text-danger" data-valmsg-for="Voucher" data-valmsg-replace="true"></span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <br />
+
+            <fieldset>
+                <legend>2. Account Information:</legend>
+                
+
+                <div class="row">
+                    <div class="col-md-8">
+                        @Html.LabelFor(model => model.ActCode, htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownList("ActCode", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "cActCode" })
+
+                        @Html.ValidationMessageFor(model => model.ActCode)
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Whperc, htmlAttributes: new { @class = "control-label " })
+                        @Html.TextBoxFor(model => model.Whperc, new { @readonly = "readonly", @class = "form-control ", @id = "Whperc", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Whperc, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.ChqDate, htmlAttributes: new { @class = "control-label" })
+                        <div class="inner-addon right-addon">
+                            <i class="glyphicon glyphicon-calendar"></i>
+                            @Html.EditorFor(model => model.ChqDate, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                            @Html.ValidationMessageFor(model => model.ChqDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.ChqNo, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.ChqNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.ChqNo, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4 hidden">
+                        @Html.LabelFor(model => model.SlipNo, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.SlipNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.SlipNo, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.TypeID, htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownList("TypeID", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "TypeID" })
+                        @Html.ValidationMessageFor(model => model.TypeID)
+                    </div>
+                    @*<div class="col-md-4">
+                @Html.LabelFor(model => model.ChqDate, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+                </div>
+
+                <div class="row">
+           
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.GAmount, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.GAmount, new { @class = "form-control", @id = "GAmount", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.GAmount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4">
+                        <label class="control-label">Net Balance</label>
+                        <input class="form-control" disabled="disabled" id="NBalance" name="NBalance" style="background:#ffffff !Exportant;" type="text">
+                        @*<br />*@
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label hidden" })
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control hidden", @id = "DebitAmount", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+            </fieldset>
+
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control", rows = "3", @id = "Remark" })
+                        @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+
+</div>
+        
+    </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+            <button class="btn btn-success" type="submit" value="save" id="btnsave" name="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Save</span>
+            </button>
+            <button formtarget="_blank" class="btn btn-warning" type="submit" value="print" id="btnprint" name="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Save & Print</span>
+            </button>
+        </div>
+    
+}
+
+@*<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "BBookD", new { id = @ViewBag.Id}); }
+    </div>
+</div>*@
+  
+@*<script>
+    $(document).ready(function () {
+   
+        //$('#ActCode').change(function () {
+        //    var ActCode = $(this).val();
+        //    alter(ActCode);
+        //    $.ajax({
+        //        type: "post",
+        //        url: "/TemplateVoucher/GetChartData",
+        //        data: { ActCode: ActCode },
+        //        datatype: "json",
+        //        cache: false,                                                                               
+        //        success: function (data) {       
+        //            $.each(data, function (i, d) {                                             
+        //                $('#Whperc').val(d.Whperc);
+        //            });
+
+        //        },
+        //        failure: function (data) {
+        //            alert('error occured');
+        //        }
+
+        //    });
+        //});
+    });
+
+</script>*@
+
+
+
+<script>
+    $(document).ready(function () {
+
+    function settotal() {
+            var data = $('select#TypeID option:selected').val();
+            //alert(data);
+            if (data == 0) {
+                return;
+            }
+
+            var GAmount = Number($("#GAmount").val()),
+                Whperc = Number($("#Whperc").val()),
+                WAmount = Number($("#WAmount").val()),
+                NBalance = Number(GAmount) + Number(Whperc),
+                BNBalance = Number(WAmount) - Number(GAmount)
+
+            if (data == 1)
+            {
+                NBalance = Number(Whperc) - Number(GAmount);
+                BNBalance = Number(WAmount) + Number(GAmount);
+            }
+
+            //$("#GAmount").val(GAmount.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            //$("#PAmount").val(PAmount.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            //$("#MWHTax2").val(MWHTax2.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            //$("#NAmount").val(NAmount.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            //$("#SubTotal").val(SubTotal.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#NBalance").val(NBalance.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#BNBalance").val(BNBalance.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+        }
+
+    $('#ss').change(function () {
+            var ActCode = $(this).val();
+            $.ajax({
+                type: "post",
+                url: "/TemplateVoucher/GetChartData",
+                data: { ActCode: ActCode },
+                datatype: "json",
+                cache: false,                                                                               
+                success: function (data) {       
+                    $.each(data, function (i, d) {                                             
+                        $('#Whperc').val(d.Whperc);
+                    });
+
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+
+    });
+
+    $('#TypeID').change(function () {
+        settotal();
+    });
+
+    $('#cBookID, #VDate').change(function () {
+        var Id = $('select#cBookID option:selected').val();//$(this).val(); //$('select#BookID option:selected').val();
+        var VoucherNo = "";//$('#DRefNo').val();
+        var Date = $('#VDate').val();
+
+        $.ajax({
+            type: "post",
+            url: "/SingleVoucher/GetPartyBalance",
+            data: { Id: Id, VoucherNo: VoucherNo, Date: Date },
+            datatype: "json",
+            cache: false,
+            success: function (data) {
+                $('#WAmount').val(data);
+                //settotal();
+                //$('#MWHTax2').val(data);
+            },
+            failure: function (data) {
+                alert('error occured');
+            }
+
+        });
+
+        settotal();
+
+    });
+
+    $('#cActCode, #VDate').change(function () {
+        var Id = $('select#cActCode option:selected').val();
+        var VoucherNo = "";//$('#DRefNo').val();
+        var Date = $('#VDate').val();
+
+        $.ajax({
+            type: "post",
+            url: "/SingleVoucher/GetPartyBalance",
+            data: { Id: Id, VoucherNo: VoucherNo, Date: Date },
+            datatype: "json",
+            cache: false,
+            success: function (data) {
+                $('#Whperc').val(data);
+                //settotal();
+                //$('#MWHTax2').val(data);
+            },
+            failure: function (data) {
+                alert('error occured');
+            }
+
+        });
+
+        settotal();
+
+    });
+
+    $("#GAmount").keyup(function (e) {
+
+        var val1 = $("#GAmount").val(),
+            //val2 = $("#Whperc").val(),
+            //val3 = $("#WAmount").val(),
+            final = "",
+            result = "";
+
+
+        //if (val1.length > 0) {
+        //    result = val1 * val2 / 100;
+        //}
+
+        //if (val3.length > 0) {
+        //    result = result;
+        //}
+
+        //$("#WAmount").val(result);
+        final = val1;//(parseInt(val1) - parseInt(result));
+        $("#DebitAmount").val(final);
+
+        settotal();
+
+    });
+
+    });
+    </script>
+
+@*<script src="~/Scripts/Formula/AmountFormula.js"></script>*@
+
+<script src="~/Scripts/AllDate.js"></script>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+ 
+
+    }
+
+
+

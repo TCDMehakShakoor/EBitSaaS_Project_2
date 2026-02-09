@@ -1,0 +1,174 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.CashSlipM
+
+@{
+    ViewBag.Title = "Edit";
+
+}
+@{
+ 
+    int EditLock = ViewBag.EditLock;
+}
+
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        <div class="row">
+            <div class="col-md-6">
+                <h2 class="Inputhead">@ViewBag.Heading</h2>
+                <span class="MiniHeading">Cash Slip</span>
+
+            </div>
+            <div class="col-md-6">
+                <div class="ManualHeader">
+
+                    <button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Edit", "CashSlip", new { FID = @ViewBag.MenuID }, null)';return false;">
+                        <span class='glyphicon glyphicon-saved'></span>
+                        <span>Update</span>
+                    </button>
+                    @if (EditLock == 0)
+                    {
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "CashSlip", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                    }
+                    else
+                    {
+                        @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "CashSlip", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.RefNo)
+        @Html.HiddenFor(model => model.CompanyID)
+        
+        @Html.HiddenFor(model => model.InputType)
+        @Html.HiddenFor(model => model.UserID)
+
+
+        <div class="row">
+            <div class="col-md-6">
+
+                @Html.LabelFor(model => model.CompanyID, new { @class = "control-label" })
+                @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.CompanyID)
+            </div>
+
+ 
+        </div>
+
+
+        <div class="row">
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.PartyID, new { @class = "control-label" })
+                @Html.DropDownList("PartyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.PartyID)
+                @Html.HiddenFor(model => model.PartyID)
+            </div>
+        
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.DRefNo, htmlAttributes: new { @class = "control-label" })
+                @*@Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { @readonly = "readonly", @class = "form-control" })*@
+                @Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { disabled = "disabled", @style = "background:#ffffff !important;", @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.DRefNo, "", new { @class = "text-danger" })
+
+            </div>
+
+         
+
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+
+                @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        &nbsp;
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $('#btnUpload').click(function () {
+
+
+            $.ajax({
+                url: "/CashSlipM/FireButtonClick",
+                type: 'POST',
+
+                data: { 'PartyID': $('select#PartyID option:selected').val(), 'InvoiceID': $('#Id').val(), 'RefID': $('select#RefID option:selected').val() },
+
+                cache: false,
+                success: function (result) {
+
+                    $('#replacetarget').load("/FinishGoodReceiveDetail/Index/" + $('#Id').val());
+                },
+
+            });
+        });
+    });
+</script>
+<!-- modal placeholder-->
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal-Delete' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete'></div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "CashSlipDetail", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+    <script src="~/Scripts/AllDate.js"></script>
+
+
+
+}

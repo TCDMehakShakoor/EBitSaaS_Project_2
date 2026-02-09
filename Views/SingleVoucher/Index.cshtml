@@ -1,0 +1,183 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.SBookView>
+
+@{
+    ViewBag.Title = "Index";
+    
+}
+<style>
+    .Descc {
+        font-size: 11px;
+        color: gray;
+    }
+</style>
+                      
+                      
+                        <link rel="stylesheet" href="~/Content/style.css" />
+<h2 style="color: #3276b1; font-family:'Times New Roman'; font-weight:200;">Single Book</h2>
+
+@if (TempData["msg2"] != null)
+{
+    <div class="alert alert-info" role="alert">
+        <strong>Info!</strong> @TempData["msg2"].ToString()
+
+    </div>
+}
+            
+                      <input style="display:none;" id="cInPutType" type="text" value="@TempData["cInPutType"]" />
+
+
+                      <div id="Searchdiv" class="form-horizontal">
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Company", htmlAttributes: new { @class = "control-label hidden" })
+                                  @Html.DropDownList("CompanyID", null, htmlAttributes: new { @class = "form-control selectpicker hidden", @id = "Company" })
+                              </div>
+                          </div>
+
+
+                        
+
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Account", htmlAttributes: new { @class = "control-label  hidden" })
+                                  @Html.DropDownList("ActCode", null, htmlAttributes: new { @class = "form-control selectpicker hidden", @id = "ActCode" })
+
+                              </div>
+                          </div>
+
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Book", htmlAttributes: new { @class = "control-label  hidden" })
+                                  @Html.DropDownList("BookID", null, htmlAttributes: new { @class = "form-control selectpicker hidden", @id = "BookID" })
+
+                              </div>
+                          </div>
+
+
+                          <div class="row">
+                              <div class="col-md-3">
+                                  @Html.Label("Form", htmlAttributes: new { @class = "control-label" })
+                                  <div class="inner-addon right-addon">
+                                      <i class="glyphicon glyphicon-calendar"></i>
+                                     @* @Html.TextBox("FDate", Convert.ToDateTime(Session["FromDate"].ToString()).Date.ToString("MM/dd/yyyy"), new { @class = "form-control", @id = "FDate", autocomplete = "off" })*@
+                                      @Html.TextBox("FDate", DateTime.Now.ToShortDateString(), new { @class = "form-control", @id = "FDate", autocomplete = "off" })
+                                  </div>
+                              </div>
+                              <div class="col-md-3">
+                                  @Html.Label("To", htmlAttributes: new { @class = "control-label" })
+                                  <div class="inner-addon right-addon">
+                                      <i class="glyphicon glyphicon-calendar"></i>
+                                      @Html.TextBox("TDate", DateTime.Now.ToShortDateString(), new { @class = "form-control", @id = "TDate", autocomplete = "off" })
+                                  </div>
+                                  </div>
+
+                          </div>
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Search", htmlAttributes: new { @class = "control-label" })
+                                  @Html.TextBox("Search", null, htmlAttributes: new { @class = "form-control", autocomplete = "off", @id = "Search" })
+                              </div>
+                              <div class="col-md-6">
+                                  <div class="ManualHeader">
+                                      @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span> <span> Insert Transition</span>", "Add", "Create", "CBookD", routeValues: new { PersonId = Model.Id }, htmlAttributes: new { data_modal = "", @class = "btn btn-info" })*@
+
+                                      <a name="Create Invoice" data-modal="" href="SingleVoucher/Create/@ViewBag.MenuID" class="btn btn-success pull-right"><span class="glyphicon glyphicon-plus"></span><span> Create</span></a>
+
+                                      @*<a class="btn btn-success pull-left" data-modal="" href="/SingleVoucher/Create/5098" title="Add"><span class="glyphicon glyphicon-plus"></span></a>*@
+
+                                      @*<button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Create", "SalesInvoice", new { id = @ViewBag.MenuID })'">
+                    <span class='glyphicon glyphicon-plus'></span>
+                    <span>Create Invoice</span>
+                </button>*@
+                                  </div>
+
+                              </div>
+                          </div>
+                          @*<div class="row">
+                              <div class="col-md-3">
+                                  <br />
+                                  <button class="btn btn-success" type="button" id="btnSearch">
+                                      <span class='glyphicon glyphicon-filter'></span>
+                                      <span>Filter</span>
+                                  </button>
+                              </div>
+                          </div>*@
+                              <hr />
+                          </div>
+
+                      <table id="myGrid" class="table table-hover" width="100%">
+                          <thead>
+                              <tr>
+                                  <th>
+
+                                      @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "SingleVoucher", routeValues: new { id = @ViewBag.MenuID }, htmlAttributes: new { data_modal = "", @class = "btn btn-success pull-left" })*@
+                                  </th>
+                                  @*<th>
+                                      @Html.Label("Date")
+                                  </th>*@
+                                  <th>
+                                      @Html.Label("Book #")
+                                  </th>
+                                  <th>
+                                      @Html.Label("User")
+                                  </th>
+                                  <th>
+                                      @Html.Label("Voucher #")
+                                      <br />
+                                      @Html.Label("Date")
+                                  </th>
+                                  <th>
+                                      @Html.Label("Book")
+                                  </th>
+                                  <th>
+                                      @Html.Label("Account")
+                                  </th>
+                                  <th>
+                                      @Html.Label("Cheque #")
+                                      <br />
+                                      @Html.Label("Date")
+                                  </th>
+                                  @*<th>
+                                      @Html.Label("Slip #")
+                                  </th>*@
+                                  <th>
+                                      @Html.Label("Receipt")
+                                  </th>
+
+                                  <th>
+                                      @Html.Label("#")
+                                  </th>
+                                  <th id="numberheading">
+                                      @Html.Label("Payment")
+                                  </th>
+                                  <th>
+                                  </th>
+
+                              </tr>
+                          </thead>
+                      </table>
+
+                          <div id='myModal' class='modal fade in'>
+                              <div class="modal-dialog">
+                                  <div class="modal-content">
+                                      <div id='myModalContent'></div>
+                                  </div>
+                              </div>
+                          </div>
+                      <div id='myModal-Delete' class='modal fade in' data-backdrop="static">
+                          <div class="modal-dialog">
+                              <div class="modal-content">
+                                  <div id='myModalContent-Delete'></div>
+                              </div>
+                          </div>
+                      </div>
+
+
+                      @section Scripts {
+                          @Scripts.Render("~/bundles/jqueryval")
+
+                      <script src="~/Scripts/Forms/SingleVoucher.js"></script>
+
+                      <script src="~/Scripts/AllDate.js"></script>
+                      }

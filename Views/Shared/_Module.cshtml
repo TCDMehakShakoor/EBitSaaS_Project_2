@@ -1,0 +1,67 @@
+﻿@using TestAjax.BLL
+@using TestAjax
+@using TestAjax.Helpers
+
+<script language="javascript" type="text/javascript">
+
+
+    function removeclass(id) {
+
+
+
+
+        $('.newsub').each(function (index) {
+
+            $(this).removeClass('newsub');
+            $(this).addClass('select_sub');
+
+        });
+
+        var i = '#' + id;
+        $(i).removeClass('select_sub');
+        $(i).addClass('newsub');
+
+    }
+
+
+
+
+</script>
+
+
+    @foreach (TestAjax.BLL.Global.UserModule module in ViewBag.MODULES)
+    {
+
+
+        <li class="treeview">
+            <a href="#">
+                <i class="@module.ModuleLink"></i> <span>@module.ModuleDescription</span>
+                <span  class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+
+            @*<ul class="dropdown-menu">*@
+            <ul class="treeview-menu">
+                @foreach (CoreModel.Models.Menu menu in module.MenuList)
+                {
+                    string s = menu.MenuLink;
+                    @*<li><a href="@Url.Content("~/"+s+"")">@menu.MenuName.Trim()</a></li>*@
+                    
+                    <li> @Html.EncodedActionLink("<i class='"+@menu.IconPath+"'></i> <span>" + menu.MenuName + "</span>", menu.FView, menu.FController, new { FID = menu.FParameter }, null) </li>
+                    @*<li> @Html.NoEncodeActionLink(menu.MenuName, menu.MenuName, menu.FView, menu.FController, new { FID = menu.FParameter }, null) </li>*@
+
+                    @*if (@menu.IconPath.Equals("-"))
+                    {
+                        <li role="separator" class="divider"></li>
+
+                    }*@
+                }
+            </ul>
+
+        </li>
+
+    }
+
+
+     

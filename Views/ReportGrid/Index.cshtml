@@ -1,0 +1,35 @@
+﻿@using TestAjax.Helpers
+@*@model IEnumerable<CoreModel.Models.Role>*@
+
+    @{
+        ViewBag.Title = "Index";
+    }
+                      <link rel="stylesheet" href="~/Content/style.css" />
+                      
+<script src="~/Scripts/Forms/ReportGrid.js"></script>
+    <h2>Index</h2>
+
+  
+                      <table id="myGrid" class="table table-hover">
+                          <thead>
+                              <tr>
+                                  <th>
+                                      
+                                  </th>
+                                  <th>
+                                      @Html.Label("Report Name")
+                                  </th>
+
+                              </tr>
+                          </thead>
+                      </table>
+
+                      <div id='myModal' class='modal fade in'>
+                          <div class="modal-dialog">
+                              <div class="modal-content">
+                                  <div id='myModalContent'></div>
+                              </div>
+                          </div>
+                      </div>
+
+

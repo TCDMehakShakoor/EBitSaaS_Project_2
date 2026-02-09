@@ -1,0 +1,137 @@
+﻿@model CoreModel.Models.PaymentD2
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/selectpicker.js"></script>
+
+@*<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Add Transaction</h4>
+    </div>*@
+
+
+@using (@Html.BeginForm("Create", "PaymentDetail2", System.Web.Mvc.FormMethod.Post, new { id = "Paymentform" }))
+{
+
+        <div class="modal-body">
+
+            @Html.AntiForgeryToken()
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.RefID)
+
+                
+                
+    
+
+
+
+          
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.BookCode, new { @class = "control-label" })
+                        @Html.DropDownList("BookCode", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                        @Html.ValidationMessageFor(model => model.BookCode)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.ChkDate, new { @class = "control-label" })
+                        <div class="inner-addon right-addon">
+                            <i class="glyphicon glyphicon-calendar"></i>
+                            @Html.EditorFor(model => model.ChkDate, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                            @Html.ValidationMessageFor(model => model.ChkDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.Cheque, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.Cheque, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.Cheque, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.SlipNo, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.SlipNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.SlipNo, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label" })
+                        @*@Html.TextBoxFor(model => model.Amount, new { @class = "form-control",@type = "number",  @min = "0" , @id="number" })*@
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @id = "DebitAmount", autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-1">
+                        <label class="control-label">Action</label>
+                        <br />
+                        <button class="btn btn-success" type="submit" id="submit">
+                            <span class='glyphicon glyphicon-plus'></span>
+                            @*<span>Add</span>*@
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Cheque, new { @class = "control-label hidden" })
+                        @Html.EditorFor(model => model.Cheque, new { htmlAttributes = new { @class = "form-control  hidden", autocomplete = "off" } })
+                        @Html.ValidationMessageFor(model => model.Cheque, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.ChkDate, new { @class = "control-label  hidden" })
+                        <div class="inner-addon right-addon">
+                            <i class="glyphicon glyphicon-calendar hidden"></i>
+                            @Html.EditorFor(model => model.ChkDate, new { htmlAttributes = new { @class = "form-control  hidden", @autocomplete = "off" } })
+                            @Html.ValidationMessageFor(model => model.ChkDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        @Html.LabelFor(model => model.Remarks, new { @class = "control-label" })
+                        @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control", rows = "2", @id = "Remarks" })
+                        @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+        <div class="modal-footer" style="display:none">
+            @*<button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>*@
+            @*        <input class="btn btn-primary" type="submit" value="Save changes" >*@
+
+            @*<button class="btn btn-success" type="submit">
+                <span class='glyphicon glyphicon-saved'></span>
+                <span>Save Changes</span>
+            </button>*@
+        </div>
+    }
+    <script src="~/Scripts/AllDate.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#Paymentform").submit(function (event) {
+            //alert("detila");
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#replacetarget2').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                        $('#replacetarget3').load("/PurchaseInvoice/GTotal/" + $("#Id").val());
+                    } else {
+                        $('#xyz').html(result)
+                    }
+                }
+            });
+            return false;
+            //event.preventDefault();
+        });        
+    });
+</script>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

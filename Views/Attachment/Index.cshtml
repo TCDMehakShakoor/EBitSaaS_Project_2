@@ -1,0 +1,143 @@
+﻿@model TestAjax.ViewModel.FileUpoloadModel
+
+<link rel="stylesheet" href="~/Content/style.css" />
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Attachment Files</h4>
+    <span style="font-style:italic; font-size:14px;">@ViewBag.heading</span>
+</div>
+
+@{
+    var standar = ViewBag.mcon;
+}
+<script>
+    $(document).ready(function () {
+        $("#myDoucments").on('click', '#btnDelete', function () {
+            var trValue = $(this).closest('tr').find('td:eq(3)').text();
+            $(this).closest('tr').remove();
+            var model = {
+                "path": trValue
+            }
+            $.ajax({
+                type: "post",
+                url: "/Attachment/Delete",
+                data: model,
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                },
+                error: function (xhr) {
+                    alert('No Valid Data');
+                }
+            });
+        });
+
+        $('#target').click(function () {
+            if (window.FormData !== undefined) {
+                var fileUpload = $("#FileUpload1").get(0);
+                var file = document.getElementById('FileUpload1').files[0];
+                var fPath = document.getElementById('myPath').value;
+                var files = fileUpload.files;
+                var fileData = new FormData();
+               
+                for (var i = 0; i < files.length; i++) {
+                    fileData.append(files[i].name, files[i]);
+                }
+
+                var tabledocumentdetail = $('#tabledocumentdetail');
+
+                $.ajax({
+                    url: '/Attachment/UploadFiles',
+                    type: "POST",
+                    contentType: false,
+                    processData: false,
+                    data: fileData,
+                    success: function (result) {
+                        for (var i = 0; i < files.length; i++) {
+                            var fdpath = "/Files/" + fPath + files[i].name;
+                            tabledocumentdetail.append(
+                                '<tr><td style="width:90px;"><a href="' + fdpath + '" class="btn btn-success" download="' + files[i].name + '"><span class="glyphicon glyphicon-download-alt"></span></a></td>' +
+                                '<td>' + files[i].name + '</td>' +
+                                '<td>     <div class="pull-right"> <button class="btn btn-danger" id="btnDelete" type="button"> <span class="glyphicon glyphicon-trash"></span> </button>    <a href="' + fdpath + '" target="_blank" class="btn btn-default"><span class="glyphicon glyphicon-eye-open"></span></a> </div> </td>' +
+                                '<td id="dpath" style="display: none;">' + fdpath + '</td>' +
+                                '</tr>');
+                        }
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+            else {
+                alert("FormData is not supported.");
+            }
+        });
+
+    });
+</script>
+
+<div class="modal-body">
+    @Html.ValidationSummary(true)
+    <div class="row" style="text-align:center;">
+        <div class="col-md-8">
+            <input type="file" id="FileUpload1" class="btn btn-default" multiple />
+        </div>
+        <div class="col-md-4 pull-right">
+            <button class="btn btn-default" id="target" type="button">
+                <span class='glyphicon glyphicon-file'></span>
+                <span>Upload File(s)</span>
+            </button>
+        </div>
+    </div>
+    
+    <input type="text" id="myPath" value="@ViewBag.mcon" style="display:none;" />
+    &nbsp;
+    <div class="row">
+        <div class="col-md-12" id="replacetarget">
+            <table class="table table-hover table-nomargin table-striped" id="myDoucments">
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th></th>
+                        
+                        <th></th>
+                        <th style="display:none;"></th>
+                    </tr>
+                </thead>
+                <tbody id="tabledocumentdetail">
+                    @if (ViewBag.files.Count > 0)
+                    {
+                        foreach (var item in ViewBag.files)
+                        {
+                            string halfpath = ViewBag.mcon;
+                            var Path = "/Files/" + halfpath + item.Name;
+                            <tr>
+                                <td style="width:90px;">
+                                    <a href="@Path" class="btn btn-success" download="@item.Name"><span class='glyphicon glyphicon-download-alt'></span></a>
+                                </td>
+                             
+                                <td>@item.Name</td>
+                                <td>
+                                    <div class="pull-right">
+                                        <button class="btn btn-danger" id="btnDelete" type="button">
+                                            <span class='glyphicon glyphicon-trash'></span>
+                                        </button>
+                                        <a href="@Path" target="_blank" class="btn btn-primary"><span class='glyphicon glyphicon-eye-open'></span></a>
+                                    </div>
+                                    
+                                </td>
+                                
+                                <td id="dpath" style="display: none;">@Path</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn" type="button" data-dismiss="modal">Close</button>
+</div>

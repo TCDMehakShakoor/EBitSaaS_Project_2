@@ -1,0 +1,100 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.GmultiDView>
+
+<link rel="stylesheet" href="~/Content/style.css" />
+
+<style>
+    .Descc {
+        font-size: 11px;
+        color: gray;
+    }
+</style>
+<div class="panel" id="mySeachDiv">
+
+    <table class="table table-hover" id="myTable">
+        <tr>
+            <th>
+                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "GmultiD", routeValues: new { PersonId = ViewBag.PersonID}, htmlAttributes: new { data_modal = "", @class = "btn btn-success pull-left" })
+            </th>
+
+            <th>
+                @Html.Label("Account")
+            </th>
+            <th>
+                @Html.Label("Description")
+            </th>
+            <th id="numberheading">
+                @Html.Label("Debit")
+            </th>
+            <th id="numberheading">
+                @Html.Label("Credit")
+            </th>
+            <th>
+
+            </th>
+
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "GmultiD", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "DeleteButton", @class = "btn btn-default" })
+                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-paperclip'></span>", "Attachment", "Attachment", "GmultiD", routeValues: new { id = item.Id }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })*@
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Accounts)
+                    @*<br />
+                    <span class="Descc">@Html.DisplayFor(modelItem => item.Remarks)</span>*@
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Remarks)
+                </td>
+                <td id="number">
+                    @Html.DisplayFor(modelItem => item.Debit)
+                </td>
+                <td id="number">
+                    @Html.DisplayFor(modelItem => item.Credit)
+                </td>
+                <td>
+                    <div class="pull-right">
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "GmultiD", routeValues: new { id = item.Id }, htmlAttributes: new { @id = "DeleteButton", @class = "btn btn-danger" })
+                    </div>
+                </td>
+            </tr>
+        }
+        <tfoot>
+            <tr>
+                @*<td colspan="6">
+                    <hr />
+                </td>*@
+            </tr>
+            <tr>
+                <td>
+                    <label>Total :</label>
+                </td>
+                <td></td>
+                <td></td>
+                <td id="number">
+                    <label>@string.Format("{0:#,##0.00}", @ViewBag.TotalAmount)</label>
+                </td>
+                <td id="number">
+                    <label>@string.Format("{0:#,##0.00}", @ViewBag.TotalCredit)</label>
+                </td>
+                <td id="number">
+                    <label>@string.Format("{0:#,##0.00}", @Session["Balance"])</label>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+@* ! @Script.Render is not supported in partials - for extensions see: http://stackoverflow.com/a/13765578/209259
+
+    @Scripts.Render("~/bundles/modalform")
+
+*@
+
+
+
+                      <script src="~/Scripts/Forms/modal-detail-setting.js"></script>

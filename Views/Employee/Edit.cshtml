@@ -1,0 +1,550 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.PayEmployeeM
+@{
+    ViewBag.Title = "Edit";
+
+}
+
+@using (Html.BeginForm())
+{
+    
+        @Html.AntiForgeryToken()
+        <div Class="form-horizontal">
+            <div Class="row">
+                <div Class="col-md-6">
+                    <h2 Class="Inputhead">@ViewBag.Heading</h2>
+                    <span Class="MiniHeading">Employee</span>
+
+                </div>
+
+                <div Class="col-md-6">
+                    <div Class="ManualHeader">
+                        <button Class="btn btn-success">
+                            <span Class='glyphicon glyphicon-saved'></span>
+                            <span>Update</span>
+                        </button>
+                        @Html.EncodedActionLink("<span Class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "Employee", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @Class = "btn btn-default" })
+                    </div>
+
+                </div>
+            </div>
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.ID)
+            @Html.HiddenFor(model => model.EnRollID)
+            @Html.HiddenFor(model => model.MachineSerial)
+            @Html.HiddenFor(model => model.DDate)
+            @Html.HiddenFor(model => model.Age)            
+            
+            @Html.HiddenFor(model => model.DDAmount1)
+            @Html.HiddenFor(model => model.DDAmount2)
+            @Html.HiddenFor(model => model.DDAmount3)
+                <div Class="row">
+                   
+                        <div class="col-md-6">
+                            <div class="checkbox checkbox-success pull-left">
+                                @if (@ViewBag.IsActive == true)
+                                {
+                                    <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true" checked>
+                                }
+                                else
+                                {
+                                    <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true">
+                                }
+                                <label for="IsActive">De Active.</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="checkbox checkbox-success pull-left">
+                                @if (@ViewBag.IsAdmin == true)
+                                {
+                                    <input data-val="true" data-val-required="The IsAdmin field is required." id="IsAdmin" name="IsAdmin" type="checkbox" value="true" checked>
+                                }
+                                else
+{
+                                    <input data-val="true" data-val-required="The IsActive field is required." id="IsAdmin" name="IsAdmin" type="checkbox" value="true">
+                                }
+                                <label for="IsAdmin">Mark as Administrator.</label>
+                            </div>
+                        </div>
+
+                  
+                </div>
+                <div Class="row">
+                    <div class="col-md-2">
+                        @Html.LabelFor(model => model.EnRollID, new { @Class = "control-label" })
+                        @Html.EditorFor(model => model.EnRollID, new { htmlAttributes = new { @Class = "form-control", autocomplete = "off", @disabled = "disabled" } })
+                        @Html.ValidationMessageFor(model => model.EnRollID, "", new { @Class = "text-danger" })
+                    </div>
+                    <div Class="col-md-4">
+                        @Html.LabelFor(model => model.Name, new { @Class = "control-label" })
+                        @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @Class = "form-control", autocomplete = "off", @maxlength = "40" } })
+                        @Html.ValidationMessageFor(model => model.Name, "", new { @Class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.FatherName, new { @Class = "control-label" })
+                        @Html.EditorFor(model => model.FatherName, new { htmlAttributes = new { @Class = "form-control", autocomplete = "off", @maxlength = "40" } })
+                        @Html.ValidationMessageFor(model => model.FatherName, "", new { @Class = "text-danger" })
+                    </div>
+
+                </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.DepartmentID, new { @class = "control-label" })
+                    @Html.DropDownList("DepartmentID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.DepartmentID)
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.PositionID, new { @class = "control-label" })
+                    @Html.DropDownList("PositionID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.PositionID)
+                </div>
+
+             </div>
+            <div class="row">
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.ClassID, new { @class = "control-label" })
+                    @Html.DropDownList("ClassID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.ClassID)
+                </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.LevelID, new { @class = "control-label" })
+                    @Html.DropDownList("LevelID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                    @Html.ValidationMessageFor(model => model.LevelID)
+                </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.RegNo, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.RegNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                        @Html.ValidationMessageFor(model => model.RegNo, "", new { @class = "text-danger" })
+                    </div>
+                
+            </div>
+
+            
+                &nbsp;
+            </div>
+<div>
+
+    <ul Class="nav nav-tabs" role="tablist">
+        <li role="presentation" class="active"><a class="active" href="#first" aria-controls="first" role="tab" data-toggle="tab">User Information</a></li>
+        <li role="presentation"><a  href="#Second" aria-controls="Second" role="tab" data-toggle="tab">HR Information</a></li>
+        <li role="presentation"><a href="#Third" aria-controls="Third" role="tab" data-toggle="tab">Salary / Other Charges</a></li>
+    </ul>
+
+    <!-- Tab panes -->
+    <div Class="tab-content">
+
+        
+        <div role="tabpanel" class="tab-pane" id="Third">
+            <div class="row">
+                <div class="col-md-12" id="replacetarget">
+
+                    <table class="table table-hover" id="myTable">
+                        <tr>
+                            <th class="col-md-2">
+                                @Html.Label("Additions")
+                            </th>
+                            <th class="col-md-2">
+                                @Html.Label("Amount")
+                            </th>
+
+                            <th class="col-md-2">
+                                @Html.Label("Deductions")
+                            </th>
+                            <th class="col-md-2">
+                                @Html.Label("Amount")
+                            </th>
+                            <th class="col-md-2">
+                                @Html.Label("LeaveType")
+                            </th>
+                            <th class="col-md-2">
+                                @Html.Label("Quota")
+                            </th>
+
+
+                        </tr>
+                        <tr id="divAllTextBox">
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount1, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+
+                                @Html.EditorFor(model => model.ADAmount1, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+                            </td>
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount4, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount4, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+
+
+
+                            <td>
+                                @Html.LabelFor(model => model.LLQty1, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.LLQty1, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount3, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount3, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+
+                
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount5, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount5, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+
+
+
+                            <td>
+                                @Html.LabelFor(model => model.LLQty2, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.LLQty2, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount4, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount4, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount6, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount6, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.LLQty3, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.LLQty3, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount5, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount5, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+                            </td>
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount7, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount7, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.LLQty4, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.LLQty4, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount6, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount6, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount8, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount8, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td></td>
+                            <td></td>
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount7, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount7, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount9, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount9, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td></td>
+                            <td></td>
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount8, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount8, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount10, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount10, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td></td>
+                            <td></td>
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount9, htmlAttributes: new { @Class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount9, new { htmlAttributes = new { @class = "form-control", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount11, htmlAttributes: new { @Class = "control-label hidden" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount11, new { htmlAttributes = new { @class = "form-control hidden", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td></td>
+                            <td></td>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADAmount10, htmlAttributes: new { @Class = "control-label hidden" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ADAmount10, new { htmlAttributes = new { @class = "form-control hidden", @id = "DebitAmount2", @autocomplete = "off" } })
+
+
+
+                            </td>
+                            <td>
+                                @Html.LabelFor(model => model.DDAmount12, htmlAttributes: new { @Class = "control-label hidden" })
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.DDAmount12, new { htmlAttributes = new { @class = "form-control hidden", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </td>
+
+                            <td></td>
+                            <td></td>
+
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        
+        <div role="tabpanel" class="tab-pane" id="Second">
+            <div class="form-horizontal">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.JDate, htmlAttributes: new { @class = "control-label" })
+                            <div class="inner-addon right-addon">
+                                <i class="glyphicon glyphicon-calendar"></i>
+                                @Html.EditorFor(model => model.JDate, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.JDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.EOBI, new { @Class = "control-label" })
+                            @Html.EditorFor(model => model.EOBI, new { htmlAttributes = new { @Class = "form-control", autocomplete = "off", @maxlength = "40" } })
+                            @Html.ValidationMessageFor(model => model.EOBI, "", new { @Class = "text-danger" })
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.ServiceP, new { @Class = "control-label hidden" })
+                            @Html.EditorFor(model => model.ServiceP, new { htmlAttributes = new { @Class = "form-control hidden", autocomplete = "off", @maxlength = "100" } })
+                            @Html.ValidationMessageFor(model => model.ServiceP, "", new { @Class = "text-danger" })
+                        </div>
+                    </div>
+                        <div class="col-md-6">
+                            <div class="col-sm-5">
+                                @Html.LabelFor(model => model.Grade, new { @Class = "control-label hidden" })
+                                @Html.EditorFor(model => model.Grade, new { htmlAttributes = new { @Class = "form-control hidden", autocomplete = "off", @maxlength = "40" } })
+                                @Html.ValidationMessageFor(model => model.Grade, "", new { @Class = "text-danger" })
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.LabelFor(model => model.OverTime, htmlAttributes: new { @class = "control-label hidden" })
+                                @Html.EditorFor(model => model.OverTime, new { htmlAttributes = new { @class = "form-control hidden", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </div>
+                            <div class="col-sm-4">
+                                @Html.LabelFor(model => model.OTHour, htmlAttributes: new { @class = "control-label hidden" })
+                                @Html.EditorFor(model => model.OTHour, new { htmlAttributes = new { @class = "form-control hidden", @id = "DebitAmount2", @autocomplete = "off" } })
+                            </div>
+
+                        </div>
+
+                    </div>        
+
+                <div class="row">
+                 
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.SAC, new { @Class = "control-label hidden" })
+                        @Html.EditorFor(model => model.SAC, new { htmlAttributes = new { @Class = "form-control hidden", autocomplete = "off", @maxlength = "40" } })
+                        @Html.ValidationMessageFor(model => model.SAC, "", new { @Class = "text-danger" })
+                    </div>
+
+                  
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="col-md-12">
+                            @Html.LabelFor(model => model.Eduction, new { @class = "control-label" })
+                            @Html.TextAreaFor(model => model.Eduction, htmlAttributes: new { @class = "form-control", rows = "3", @id = "Remark", autocomplete = "off" })
+                            @Html.ValidationMessageFor(model => model.Eduction)
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+         </div>
+
+            <div role="tabpanel" class="tab-pane active" id="first">
+                @*&nbsp;*@
+                <div class="form-horizontal">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="col-md-6">
+                                @Html.LabelFor(model => model.CNIC, new { @Class = "control-label" })
+                                @Html.EditorFor(model => model.CNIC, new { htmlAttributes = new { @Class = "form-control", autocomplete = "off", @maxlength = "40" } })
+                                @Html.ValidationMessageFor(model => model.CNIC, "", new { @Class = "text-danger" })
+                            </div>
+                            <div class="col-md-6">
+                                @Html.LabelFor(model => model.NTN, new { @Class = "control-label" })
+                                @Html.EditorFor(model => model.NTN, new { htmlAttributes = new { @Class = "form-control", autocomplete = "off", @maxlength = "40" } })
+                                @Html.ValidationMessageFor(model => model.NTN, "", new { @Class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="col-sm-5">
+                                @Html.LabelFor(model => model.AccountNo, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.AccountNo, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                            </div>
+                            <div class="col-sm-7">
+                                @Html.LabelFor(model => model.BDescription, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.BDescription, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="col-md-6">
+                                @Html.LabelFor(model => model.Contact, new { @Class = "control-label" })
+                                @Html.EditorFor(model => model.Contact, new { htmlAttributes = new { @Class = "form-control", autocomplete = "off", @maxlength = "40" } })
+                                @Html.ValidationMessageFor(model => model.Contact, "", new { @Class = "text-danger" })
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.GenderID, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownList("GenderID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                      
+                            <div class="col-sm-5">
+                                @Html.LabelFor(model => model.PayTypeID, new { @class = "control-label" })
+                                @Html.DropDownList("PayTypeID", null, htmlAttributes: new { @class = "form-control    selectpicker" })
+                                @Html.ValidationMessageFor(model => model.PayTypeID)
+                            </div>
+                            <div class="col-md-6">
+                                @Html.LabelFor(model => model.BDate, htmlAttributes: new { @class = "control-label" })
+                                <div class="inner-addon right-addon">
+                                    <i class="glyphicon glyphicon-calendar"></i>
+                                    @Html.EditorFor(model => model.BDate, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.BDate, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="col-md-12">
+                                @Html.LabelFor(model => model.Address, new { @class = "control-label" })
+                                @Html.TextAreaFor(model => model.Address, htmlAttributes: new { @class = "form-control", rows = "3", @id = "Remark", autocomplete = "off" })
+                                @Html.ValidationMessageFor(model => model.Address)
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+
+</div>
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+<script src="~/Scripts/AllDate.js"></script>
+
+
+
+}

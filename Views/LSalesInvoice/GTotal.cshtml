@@ -1,0 +1,509 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.InvoiceM
+
+
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+
+<style>
+    #BAmount, #NAmount, #MWHTax2, #SubTotal, #PAmount, #RPAmount, #NBalance, #AdvTax, #AdvTaxAmt, #AdvTax2, #WHTaxAmt, #WHTax, #Cartage2, #EGst2, #CartageAmount2, #Discount2, #SDiscount2, #TradeOffer2, #WWSDiscount2, #TTSDiscount2, #APIPayable2, #FTax2, #STax2, #EPSDiscount2, #AITPayable2, #RentalDiscount2,
+    #TDisHCL2, #ToHCL2, #SDisHFL2, #SDisHCL2, #RDisHCL2, #GST2, #GSTAmt, #ExtraGSTAmt, #WHTax2 {
+        text-align: right;
+    }
+</style>
+
+    <div class="form-horizontal">
+        
+
+    @Html.TextBoxFor(model => model.Id, new { @class = "form-control hidden", @id = "Id", @autocomplete = "off" })
+
+        <div class="row">
+            <div class="col-md-12">
+                <label class="control-label">Bill Amount</label>
+                <input class="form-control text-bold" disabled="disabled" id="BAmount" name="BAmount" style="background:#ffffff !Exportant;" type="text" value="@ViewBag.BillAmount">
+                <br />
+            </div>
+
+
+            @*<div class="col-md-4" style="display:none">
+            <label class="control-label">A.I.T. %</label>
+            <input class="form-control" disabled="disabled" id="AdvTax2" name="AdvTax2" style="background:#ffffff !Exportant;" type="text">
+
+        </div>
+        <div class="col-md-8" style="display:none">
+            <label class="control-label">A.I.T. Amount</label>
+            <input class="form-control" disabled="disabled" id="AdvTaxAmt" name="AdvTaxAmt" style="background:#ffffff !Exportant;" type="text">
+
+            <br />
+        </div>*@
+            @*<div class="col-md-4" style="display:none">
+            <label class="control-label">W.H. %</label>
+            @Html.EditorFor(model => model.Freight, new { htmlAttributes = new { @class = "form-control", @id = "WHTax", @autocomplete = "off" } })
+            @Html.ValidationMessageFor(model => model.Freight, "", new { @class = "text-danger" })
+        </div>*@
+
+            @*<div class="col-md-8" style="display:none">
+            <label class="control-label">W.H. Amount</label>
+            <input class="form-control" disabled="disabled" id="WHTaxAmt" name="WHTaxAmt" style="background:#ffffff !Exportant;" type="text">
+
+            <br />
+        </div>*@
+            <div class="col-md-5">
+                @Html.LabelFor(model => model.Discount, htmlAttributes: new { @class = "control-label " })
+                @*@Html.TextBoxFor(model => model.Discount, new { @class = "form-control", @id = "Discount", @autocomplete = "off" })*@
+                @Html.EditorFor(model => model.Discount, new { htmlAttributes = new { @class = "form-control ", @id = "Discount2", @autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.Discount, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-md-7">
+                <label class="control-label">Dis Amount</label>
+                <input class="form-control" disabled="disabled" id="AdvTaxAmt" name="AdvTaxAmt" style="background:#ffffff !Exportant;" type="text">
+                <br />
+            </div>
+
+
+
+            @*<div class="col-md-12">
+            @Html.LabelFor(model => model.SDiscount, htmlAttributes: new { @class = "control-label " })
+
+            @Html.EditorFor(model => model.SDiscount, new { htmlAttributes = new { @class = "form-control ", @id = "SDiscount2", @autocomplete = "off" } })
+            @Html.ValidationMessageFor(model => model.SDiscount, "", new { @class = "text-danger" })
+            <br />
+        </div>*@
+            <div class="col-md-5">
+                @Html.LabelFor(model => model.Cartage, htmlAttributes: new { @class = "control-label " })
+                @*@Html.TextBoxFor(model => model.Discount, new { @class = "form-control", @id = "Discount", @autocomplete = "off" })*@
+                @Html.EditorFor(model => model.Cartage, new { htmlAttributes = new { @class = "form-control ", @id = "Cartage2", @autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.Cartage, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-md-7">
+                @Html.LabelFor(model => model.CartageAmount, htmlAttributes: new { @class = "control-label " })
+                @*@Html.TextBoxFor(model => model.Discount, new { @class = "form-control", @id = "Discount", @autocomplete = "off" })*@
+                @Html.EditorFor(model => model.CartageAmount, new { htmlAttributes = new { @class = "form-control ", @id = "CartageAmount2", @autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.CartageAmount, "", new { @class = "text-danger" })
+                <br />
+            </div>
+
+
+
+            <div class="col-md-12">
+                <label class="control-label">Net Amount</label>
+                <input class="form-control text-bold" disabled="disabled" id="NAmount" name="NAmount" style="background:#ffffff !Exportant;" type="text">
+                <br />
+            </div>
+            <div class="col-md-5">
+                @Html.LabelFor(model => model.GST, htmlAttributes: new { @class = "control-label " })
+                @*@Html.TextBoxFor(model => model.Discount, new { @class = "form-control", @id = "Discount", @autocomplete = "off" })*@
+                @Html.EditorFor(model => model.GST, new { htmlAttributes = new { @class = "form-control ", @id = "GST2", @autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.GST, "", new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-7">
+                <label class="control-label">GST Amount</label>
+                <input class="form-control" disabled="disabled" id="GSTAmt" name="GSTAmt" style="background:#ffffff !Exportant;" type="text">
+                <br />
+            </div>
+
+            <div class="col-md-5">
+                @Html.LabelFor(model => model.EGst, htmlAttributes: new { @class = "control-label " })
+                @*@Html.TextBoxFor(model => model.Discount, new { @class = "form-control", @id = "Discount", @autocomplete = "off" })*@
+                @Html.EditorFor(model => model.EGst, new { htmlAttributes = new { @class = "form-control ", @id = "EGst2", @autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.EGst, "", new { @class = "text-danger" })
+                <br />
+            </div>
+
+            <div class="col-md-7">
+                <label class="control-label">Extra GST Amount</label>
+                <input class="form-control" disabled="disabled" id="ExtraGSTAmt" name="ExtraGSTAmt" style="background:#ffffff !Exportant;" type="text">
+                <br />
+            </div>
+
+            <div class="col-md-5">
+                <label class="control-label">With Holding %</label>
+                @*@Html.TextBoxFor(model => model.Discount, new { @class = "form-control", @id = "Discount", @autocomplete = "off" })*@
+                @Html.EditorFor(model => model.WHTax, new { htmlAttributes = new { @class = "form-control ", @id = "WHTax2", @autocomplete = "off" } })
+                @Html.ValidationMessageFor(model => model.WHTax, "", new { @class = "text-danger" })
+                <br />
+            </div>
+
+            <div class="col-md-7">
+                <label class="control-label">With Holding Amount</label>
+                <input class="form-control" disabled="disabled" id="WHTaxAmt" name="ExtraGSTAmt" style="background:#ffffff !Exportant;" type="text">
+                <br />
+            </div>
+
+
+            @*<div class="col-md-12">
+            <label class="control-label">Sub Total</label>
+            <input class="form-control" disabled="disabled" id="SubTotal" name="SubTotal" style="background:#ffffff !Exportant;" type="text">
+            <br />
+        </div>*@
+
+            <div class="col-md-12" hidden>
+                <label class="control-label">Paid Amount</label>
+                <input class="form-control" disabled="disabled" id="PAmount" name="PAmount" style="background:#ffffff !Exportant;" type="text" value="@ViewBag.PaidAmount">
+                <br />
+            </div>
+
+            <div class="col-md-12" hidden>
+                <label class="control-label">Return Amount</label>
+                <input class="form-control" disabled="disabled" id="RPAmount" name="RPAmount" style="background:#ffffff !Exportant;" type="text" value="@ViewBag.ReturnPaidAmount">
+                <br />
+            </div>
+
+            <div class="col-md-12">
+                <label class="control-label">Total Bill Amount</label>
+                <input class="form-control text-bold text-danger" disabled="disabled" id="NBalance" name="NBalance" style="background: #ffffff !Exportant; color: red;" type="text">
+                <br />
+            </div>
+
+        </div>
+
+
+
+
+    <div class="row" hidden>
+        <div class="col-md-12">
+            <div class="ManualHeader">
+                @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span> <span> Insert Transition</span>", "Add", "Create", "CBookD", routeValues: new { PersonId = Model.Id }, htmlAttributes: new { data_modal = "", @class = "btn btn-info" })*@
+
+
+                <button type="submit" value="save" id="btnsave" name="submit" class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Edit", "WSalesInvoice", new { FID = @ViewBag.MenuID }, null)';return false;">
+                    <span class='glyphicon glyphicon-saved'></span>
+                    <span>Save</span>
+                </button>
+                <button formtarget="_blank" type="submit" value="print" id="btnprint" name="submit" class="btn btn-warning" onclick="location.href='@Html.EncodedActionLink("", "Edit", "WSalesInvoice", new { FID = @ViewBag.MenuID }, null)';return false;">
+                    <span class='glyphicon glyphicon-print'></span>
+                    <span>Save & Print</span>
+                </button>
+                @*<a name="Create Invoice" href="WSalesInvoice/Create/@ViewBag.MenuID" class="btn btn-success pull-right"><span class="glyphicon glyphicon-plus"></span><span> Create</span></a>*@
+                @*<br />
+                <br />*@
+                <button type="submit" value="Create"  name="submit" class="btn btn-primary" onclick="location.href='@Url.Action("Create", "WSalesInvoice", new { id = @ViewBag.MenuID })';return false;">
+                    <span class='glyphicon glyphicon-plus'></span>
+                    <span>Create</span>
+                </button>
+
+
+                @*<button type="submit" value="print" id="btnprint" name="submit" class="btn btn-warning" onclick="location.href='@Url.Action("Edit", "WSalesInvoice", new { FID = @ViewBag.MenuID })';return false;">Detail</button>*@
+
+                @*@if (EditLock == 0)
+                {
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "WSalesInvoice", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                }
+                else {
+
+                @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "WSalesInvoice", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                }*@
+            </div>
+
+        </div>
+
+    </div>
+
+
+        </div>
+
+
+<script>
+    $(document).ready(function () {
+
+        function settotal() {
+            //alert($("#MWHTax").val());
+            //window.location.reload();
+
+            //$('#BAmount').val($('#IAmount').text());
+            //$('#PAmount').val($('#RAmount').text());
+            //alert($('#RAmount').text());
+
+
+            //alert($('#BAmount').val());
+            var BAmount = Number($("#BAmount").val().replaceAll(",", "")),
+                Discount = Number($("#Discount").val()),
+                GST = Number($("#GST").val()),
+                EGst = Number($("#EGst").val()),
+                WHTax = Number($("#WHTax").val()),
+                Cartage = Number($("#Cartage").val()),
+
+                AdvTaxAmt = (Number(BAmount) * Number(Discount) / 100),
+                CartageAmount2 = Number($("#CartageAmount").val()),
+                NAmount = BAmount - AdvTaxAmt - CartageAmount2,
+                GSTAmt = (Number(NAmount) * Number(GST) / 100),
+                ExtraGSTAmt = (Number(NAmount) * Number(EGst) / 100),
+                WHTaxAmt = ((Number(NAmount) + Number(GSTAmt) + Number(ExtraGSTAmt)) * Number(WHTax) / 100),
+
+
+                SubTotal = Number(NAmount),
+                PAmount = Number($("#PAmount").val().replaceAll(",", "")),
+                RPAmount = Number($("#RPAmount").val().replaceAll(",", "")),
+                NBalance = Number(NAmount) + Number(GSTAmt) + Number(ExtraGSTAmt) + Number(WHTaxAmt)
+            //NBalance = Number(SubTotal) - Number(PAmount)
+
+
+            $("#Discount2").val($("#Discount").val());
+            $("#Cartage2").val($("#Cartage").val());
+            $("#GST2").val($("#GST").val());
+            $("#EGst2").val($("#EGst").val());
+            $("#WHTax2").val($("#WHTax").val());
+
+            $("#BAmount").val(BAmount.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#AdvTaxAmt").val(AdvTaxAmt.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#PAmount").val(PAmount.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#RPAmount").val(RPAmount.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#NAmount").val(NAmount.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+
+            $("#GSTAmt").val(GSTAmt.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#ExtraGSTAmt").val(ExtraGSTAmt.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+
+            $("#WHTaxAmt").val(WHTaxAmt.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#SubTotal").val(SubTotal.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+            $("#NBalance").val(NBalance.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+        }
+        settotal();
+        //$("#IAmount").on('change', function () {
+        //    //name = $(this).html();
+        //    alert($(this).html());
+        //});
+
+        //$('#IAmount').change(function () {
+        //    alert("11");
+        //    //$('#BAmount').val($('#number').val());
+        //});
+
+        //$("form").on("submit", function (event) {
+            //alert($(this).val());
+            //event.preventDefault();
+            //var data = $(this).serialize(); //all input variables
+            //console.log(data); //print data in console
+            //var submit = $("input[type=submit]", this).attr('name');
+            //alert(submit); // name of submit button
+        //});
+
+        //$(document).on("click", ":submit", function (e) {
+        //    alert($(this).val());
+        //});
+
+
+        $("#Cartage2").bind("propertychange change keyup paste input", function () {
+            $("#Cartage").val($("#Cartage2").val());
+            var BAmount = Number($("#BAmount").val().replaceAll(",", "")),
+                CommPerc = Number($("#Cartage").val()),
+                CommAmt = ((Number(BAmount)) * Number(CommPerc) / 100)
+            $("#CartageAmount").val(Math.round(CommAmt, 0));
+            $("#CartageAmount2").val(Math.round(CommAmt, 0));
+            settotal();
+        });
+
+
+
+        $("#Discount2, #EGst2, #WHTax2, #TradeOffer2, #CartageAmount2, #SDiscount2,#GST2, #WHTax, #TTSDiscount2,#TDisHCL2,#SDisHFL2,#ToHCL2,#SDisHCL2, #EPSDiscount2, #WWSDiscount2, #FTax2, #STax2, #AITPayable2, #RentalDiscount2,#RDisHCL2").bind("propertychange change keyup paste input", function () {
+            $("#Discount").val($("#Discount2").val());
+            
+            // $("#Cartage").val($("#Cartage2").val());
+            $("#WHTax").val($("#WHTax2").val());
+            $("#EGst").val($("#EGst2").val());
+            $("#CartageAmount").val($("#CartageAmount2").val());
+            $("#GST").val($("#GST2").val());
+
+            settotal();
+        });
+
+
+        var submit = "";
+        $(document).on("click", ":submit", function (e) {
+        //$(document).on("click", ":button", function (e) {
+            submit = $(this).val();
+            //$('#replacetarget3').load("/WSalesInvoice/GTotal/" + $("#Id").val())
+            //window.location.reload();
+            //settotal();            
+            //alert(clkBtn);
+        });
+
+        $("#btnsave, #btnprint").click(function () {
+            submit = $(this).val();
+
+            //alert($(this).val());
+        //$("#saleform").submit(function (event) {
+            //alert($(this).context.submit.value);
+        //$("saleform").on("submit", function (event) {
+            //event.preventDefault();
+            //var submit = $("input[type=submit]", this).attr('name');
+            //alert(submit); // name of submit button
+
+            var discount = $('#Discount').val();
+            var cartage = $('#Cartage').val();
+            var cartageAmount = $('#CartageAmount').val();
+            var gst = $('#GST').val();
+            var egst = $('#EGst').val();
+
+            var sdiscount = $('#SDiscount').val();
+            var tradeoffer = $('#TradeOffer').val();
+            var ttsdiscount = $('#TTSDiscount').val();
+            var wwsdiscount = $('#WWSDiscount').val();
+            var epsdiscount = $('#EPSDiscount').val();
+            var tdishcl = $('#TDisHCL').val();
+            var tohcl = $('#ToHCL').val();
+            var sdishcl = $('#SDisHCL').val();
+            var sdishfl = $('#SDisHFL').val();
+            var rdishcl = $('#RDisHCL').val();
+
+            var ftax = $('#FTax').val();
+            var stax = $('#STax').val();
+            var aitpayable = $('#AITPayable').val();
+            var RentalDiscount = $('#RentalDiscount').val();
+            var AdvTax = $('#AdvTax').val();
+            var WHTax = $('#WHTax').val();
+            //var data = $('select#PartyID option:selected').val();
+            //if (data == 0) {
+            //    alert("Please Select Party");
+            //    return false;
+            //}
+            var data2 = $('select#SPersonID option:selected').val();
+            if (data2 == 0) {
+                alert("Please Select Order Booker");
+                return false;
+            }
+
+            var data = $('select#PartyID option:selected').val();
+            if (data == 0) {
+                alert("Please Select Sales Man");
+                return false;
+            }
+            data = $('select#SInvTypeID option:selected').val();
+            if (data == 0) {
+                alert("Please Select Sales Type");
+                return false;
+            }
+            data = $('select#SPayTypeID option:selected').val();
+            if (data == 0) {
+                alert("Please Select Payment Type");
+                return false;
+            }
+            var data3 = $('select#RcptAccount option:selected').val();
+            if (data3 == 0 && data == 2) {
+                alert("Please Select Party");
+                return false;
+            }
+            var formdata = $('#saleform').serialize() + "&Discount=" + discount + "&GST=" + gst + "&Cartage=" + cartage  + "&EGst=" + egst + "&submit=" + submit;
+            $.ajax({
+                url: "/LSalesInvoice/Edit",
+                //url: this.action,
+                type: "post",//this.method,
+                data: formdata,
+                success: function (result) {
+                    //alert(result.success);
+                    if (result.success) {
+                        //alert(result.url);
+                        if (submit == "print")
+                        {
+                            window.open(result.url, '_blank');
+                        }
+                        else
+                        {
+                            window.location.href = result.url;
+                        }
+                    }
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+            });
+            return false;
+
+        });
+        $('#PartyID, #VDate, #RcptAccount, #SPayTypeID').change(function () {
+            var Id = $('select#PartyID option:selected').val();
+            var Id2 = $('select#RcptAccount option:selected').val();
+            var Id3 = $('select#SPayTypeID option:selected').val();   
+            if (Id3 == 2) {
+                Id = Id2;
+            }
+            var VoucherNo = $('#DRefNo').val();
+            var Date = $('#VDate').val();
+
+            $.ajax({
+                type: "post",
+                url: "/LSalesInvoice/GetPartyBalance",
+                data: { Id: Id, VoucherNo: VoucherNo, Date: Date },
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                    $('#MWHTax').val(data);
+                    settotal();
+                    //$('#MWHTax2').val(data);
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+
+        });
+
+
+        $('#PartyID').change(function () {
+            var Id = $('select#PartyID option:selected').val();
+
+
+            $.ajax({
+                type: "post",
+                url: "/LSalesInvoice/GetAdvIncomeTax",
+                data: { Id: Id},
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                    $('#AdvTax').val(data.balance);
+                    settotal();
+                    //$('#MWHTax2').val(data);
+                },
+                failure: function (data) {
+                    alert('error occured');
+                }
+
+            });
+
+        });
+    });
+</script>
+
+    @*<script>
+        $("#MWHTax").bind("propertychange change keyup paste input", function () {
+            var x = $("#TotalAmount").val(),
+                y = $("#MWHTax").val(),
+
+
+            result = "";
+            var a = document.getElementById("TotalAmount").value;
+            var b = document.getElementById("MWHTax").value;
+            var c = (a * b);
+            //if (val1.length > 0) {
+            //    result = val1 * val2;
+            //}
+            3
+
+
+            if (y.length > 0) {
+
+                result = y;
+            }
+
+
+
+
+            $("#Discount").val(c);
+
+
+
+        });*@
+
+
+@*<script src="~/Scripts/Forms/modal_stock_detail.js"></script>*@
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/AllDate.js"></script>
+    }

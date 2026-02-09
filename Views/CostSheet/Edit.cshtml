@@ -1,0 +1,387 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.CostSheetM
+
+@{
+    ViewBag.Title = "Edit";
+    
+}
+@{
+
+    int EditLock = ViewBag.EditLock;
+}
+
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        
+        <div class="row">
+            <div class="col-md-6">
+		<h2 class="Inputhead">@ViewBag.Heading</h2>
+                    <span class="MiniHeading">Cost Sheet</span>
+
+            </div>
+            <div class="col-md-6">
+                <div class="ManualHeader">
+                  
+                    <button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Edit", "CostSheet", new { FID = @ViewBag.MenuID }, null)';return false;">
+                        <span class='glyphicon glyphicon-saved'></span>
+                        <span>Update</span>
+                    </button>
+                    @*@if (EditLock == 0)
+                    {
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "CostSheet", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                    }
+                    else {*@ 
+                    @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "CostSheet", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                    @*}*@
+                </div>
+
+            </div>
+
+        </div>
+        
+
+
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.RefNo)
+        @Html.HiddenFor(model => model.CompanyID)
+        @Html.HiddenFor(model => model.InputType)
+        @Html.HiddenFor(model => model.UserID)
+        @Html.HiddenFor(model => model.Approved)
+        @Html.HiddenFor(model => model.Rejected)
+        @*@Html.HiddenFor(model => model.CommID)*@
+
+        <div class="row">
+            <div class="col-md-6">
+           
+                    @Html.LabelFor(model => model.CompanyID, new { @class = "control-label" })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(model => model.BankID, new { @class = "control-label" })
+                @Html.DropDownList("BankID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                @Html.ValidationMessageFor(model => model.BankID)
+            </div>
+
+
+         @if (EditLock != 0){
+            <div class="col-md-6" style="display:none">         
+                <div class="col-sm-9">
+                    @Html.LabelFor(model => model.RefID, htmlAttributes: new { @class = "control-label" })
+                    <div class="row">
+                        <div class="col-sm-6">
+                            @Html.DropDownList("RefID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker" })
+                            @Html.ValidationMessageFor(model => model.RefID)
+                            @Html.HiddenFor(model => model.RefID)
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-danger pull-left" id="btnUpload" type="button" style="display:block;">
+                                <span class='glyphicon glyphicon-refresh'></span>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>                 
+            </div>          
+         }
+         else
+         {
+               <div class="col-md-6" style="display:none"> 
+                <div class="col-sm-9">
+                    @Html.LabelFor(model => model.RefID, htmlAttributes: new { @class = "control-label" })
+                    <div class="row">
+                        <div class="col-sm-6">
+                            @Html.DropDownList("RefID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            @Html.ValidationMessageFor(model => model.RefID)
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="btn btn-danger pull-left " id="btnUpload" type="button" style="display: block;">
+                                <span class='glyphicon glyphicon-refresh'></span>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>                 
+            </div>          
+         }
+        </div>
+
+        
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.PartyID, new { @class = "control-label" })
+                    @Html.DropDownList("PartyID", null, htmlAttributes: new {  @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.PartyID)
+            
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.ExporterID, new { @class = "control-label" })
+                    @Html.DropDownList("ExporterID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.ExporterID)
+                </div>
+                <div class="col-md-2" style="display:none">
+                    @Html.LabelFor(model => model.CrDays, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.CrDays, new { htmlAttributes = new { @class = "form-control", @id = "CrDays", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.CrDays, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.AdvanceBal, htmlAttributes: new { @class = "control-label hidden" })
+                    @*@Html.TextBoxFor(model => model.MWHTax, new { @class = "form-control", @id = "MWHTax", @autocomplete = "off" })*@
+                    @*@Html.EditorFor(model => model.AdvanceBal, new { htmlAttributes = new { @class = "form-control ", @id = "MWHTax", @autocomplete = "off" } })*@
+                    @Html.EditorFor(model => model.AdvanceBal, new { htmlAttributes = new { @class = "form-control hidden", @disabled = "disabled", @id = "MWHTax", @autocomplete = "off" } }) 
+                    @Html.ValidationMessageFor(model => model.AdvanceBal, "", new { @class = "text-danger" })
+                    @Html.HiddenFor(model => model.AdvanceBal)
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.AdvancePaid, htmlAttributes: new { @class = "control-label hidden" })
+                    @*@Html.TextBoxFor(model => model.MWHTax, new { @class = "form-control", @id = "MWHTax", @autocomplete = "off" })*@
+                    @Html.EditorFor(model => model.AdvancePaid, new { htmlAttributes = new { @class = "form-control hidden", @id = "MWHTax", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.AdvancePaid, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        <div class="row">
+
+
+        </div>
+            <div class="row">
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.DRefNo, htmlAttributes: new { @class = "control-label" })
+                    @*@Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { @readonly = "readonly", @class = "form-control" })*@
+                    @Html.TextBoxFor(model => model.DRefNo, htmlAttributes: new { disabled = "disabled", @style = "background:#ffffff !important;", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.DRefNo, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.PRefNo, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.PRefNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                    @Html.ValidationMessageFor(model => model.PRefNo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.BEDate, htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.EditorFor(model => model.BEDate, new { htmlAttributes = new { @class = "form-control", @id = "VDate" } })
+                        @Html.ValidationMessageFor(model => model.BEDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(model => model.ExRate, htmlAttributes: new { @class = "control-label" })
+                      @Html.EditorFor(model => model.ExRate, new { htmlAttributes = new { @class = "form-control", @id = "ExRate", @autocomplete = "off" } })
+                    @*@Html.EditorFor(model => model.ExRate, new { htmlAttributes = new { @class = "form-control", @id = "ExRate", @autocomplete = "off", @disabled = "disabled" } })*@
+                    @Html.ValidationMessageFor(model => model.ExRate, "", new { @class = "text-danger" })
+                    @*@Html.HiddenFor(model => model.ExRate)*@
+                </div>
+                <div class="col-md-1">
+                    <br />
+                    <button class="btn btn-danger pull-left" id="btnUpload2" type="button">
+                        @*<span>Generate D.O. # </span>*@
+                        <span class='glyphicon glyphicon-refresh'></span>
+                    </button>
+                </div>
+                <div class="col-md-2" style="display:none">
+                    @Html.LabelFor(model => model.SCommPerc, htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.SCommPerc, new { htmlAttributes = new { @class = "form-control ", @id = "SCommPerc", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.SCommPerc, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-2" style="display:none">
+                    @Html.LabelFor(model => model.SCommAmt, htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.SCommAmt, new { htmlAttributes = new { @class = "form-control ", @id = "SCommAmt", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.SCommAmt, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6" style="display:none">
+                    @Html.LabelFor(model => model.CommID, new { @class = "control-label" })
+                    @Html.DropDownList("CommID", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "CommID" })
+                    @Html.ValidationMessageFor(model => model.CommID)
+                </div>
+                <div class="col-md-2" style="display:none">
+                    @Html.LabelFor(model => model.CommPerc, htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.CommPerc, new { htmlAttributes = new { @class = "form-control ", @id = "CommPerc", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.CommPerc, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4" style="display:none">
+                    @Html.LabelFor(model => model.CommAmt, htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.CommAmt, new { htmlAttributes = new { @class = "form-control ", @id = "CommAmt", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.CommAmt, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4" style="display:none">
+                    @Html.LabelFor(model => model.OCharges, htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.OCharges, new { htmlAttributes = new { @class = "form-control ", @id = "OCharges", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.OCharges, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+
+                    @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            &nbsp;
+        </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $('#btnUpload').click(function () {
+
+           
+            $.ajax({                
+                url: "/CostSheet/FireButtonClick",                
+                type: 'POST',
+          
+                data: { 'PartyID': $('select#PartyID option:selected').val(), 'InvoiceID': $('#Id').val(), 'RefID': $('select#RefID option:selected').val() },
+ 
+                cache: false,
+                success: function (result) {
+                   
+                    $('#replacetarget').load("/CostSheetDetail/Index/" + $('#Id').val());                    
+                },
+              
+            });
+        });
+    });
+</script>
+<!-- modal placeholder-->
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal-Delete' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal2' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent2'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal-Delete2' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete2'></div>
+        </div>
+    </div>
+</div>
+@*<div class="row">
+    <div class="col-md-12">
+        <h2 class="Inputhead">Item Information</h2>
+        <br />
+    </div>
+    <br />
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "CostSheetDetail", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="Inputhead">L/C Charges</h2>
+        <br />
+    </div>
+    <div class="col-md-12" id="replacetarget2">
+
+        @{ Html.RenderAction("Index", "CostSheetDetail2", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+    </div>
+</div>*@
+
+<div>
+
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        <li role="presentation" class="active"><a href="#first" aria-controls="first" role="tab" data-toggle="tab">Item Information</a></li>
+        <li role="presentation"><a href="#second" aria-controls="second" role="tab" data-toggle="tab">L/C Charges</a></li>
+    </ul>
+
+    <!-- Tab panes -->
+    <div class="tab-content">
+        <div role="tabpanel" class="tab-pane active" id="first">
+            <div class="row">
+                <div class="col-md-12" id="replacetarget">
+                   @{ Html.RenderAction("Index", "CostSheetDetail", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+                </div>
+            </div>
+        </div>
+        <div role="tabpanel" class="tab-pane " id="second">
+            <div class="row">
+                <div class="col-md-12" id="replacetarget2">
+                    @{ Html.RenderAction("Index", "CostSheetDetail2", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+        <div class="col-md-6" id="replacetarget22">
+         </div>
+        <div class="col-md-12" id="replacetarget3">
+            @{ Html.RenderAction("GTotal", "CostSheet", new { id = Model.Id }); }
+        </div>
+
+</div>
+
+<script>
+    $('#btnUpload2').click(function () {
+        //var DDONo = $('#DDONo').val();
+        //if (DDONo != "") {
+        //    alert("D.O. # already posted.");
+        //    return false;
+        //}
+        $.ajax({
+            type: "post",
+            url: "/CostSheet/UpdateExRate",
+            data: { 'Id': $('#Id').val(), 'ExRate': $('#ExRate').val() },
+            datatype: "json",
+            cache: false,
+            success: function (data) {
+                $('#replacetarget').load("/CostSheetDetail/Index/" + $("#Id").val());
+                $('#replacetarget2').load("/CostSheetDetail2/Index/" + $("#Id").val());
+                $('#replacetarget3').load("/CostSheet/GTotal/" + $("#Id").val());
+            },
+            failure: function (data) {
+                alert('error occured');
+            }
+        });
+    });
+</script>
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+
+
+<script src="~/Scripts/AllDate.js"></script>
+
+
+
+}

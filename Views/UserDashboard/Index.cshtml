@@ -1,0 +1,947 @@
+﻿@using TestAjax.Helpers
+
+
+<script src="~/Scripts/Chart.js"></script>
+<script src="~/Scripts/chartjs-plugin-colorschemes.js"></script>
+<script src="~/Scripts/jquery-2.1.1.js"></script>
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.8.0/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.0.0/chartjs-plugin-datalabels.js"></script>*@
+
+
+<style>
+    /*span {
+        font-size: x-large;
+        background-color: #3c8dbc;
+    }
+    .btn dropdown-toggle btn-default {
+        background-color: #3c8dbc;
+    }*/
+</style>
+
+<div class="row">
+    <div class="col-md-4">
+        <h3 class="box-title" style="font-size: 35px; font-weight: bold">Company:</h3>
+
+    </div>
+    <div class="col-md-3">
+        <h3 class="box-title" style="font-size: 35px; font-weight: bold">@ViewBag.CompanyID</h3>
+    </div>
+    <div class="col-md-5">
+        <h3 class="box-title" style="font-size: 35px; font-weight: bold" id="todaydate"></h3>
+        @*<h3 class="box-title" style="font-size: 35px; font-weight: bold">Current Date: @string.Format("{0:dd-MMM-yyyy}", @ViewBag.CurrentDateTime)</h3>*@
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h4 class="box-title" style="font-size: 25px; font-weight: bold">Software Running From:</h4>
+    </div>
+    <div class="col-md-3">
+        <h4 class="box-title" style="font-size: 25px; font-weight: bold">@string.Format("{0:dd-MMM-yyyy}", @ViewBag.PeriodFrom)</h4>
+        <h4 class="box-title" style="font-size: 25px; font-weight: bold">@*@string.Format("{0:dd-MMM-yyyy}", @ViewBag.PeriodFrom), Current Date: @string.Format("{0:dd-MMM-yyyy}", @ViewBag.CurrentDateTime), Time: @string.Format("{0:hh:mm tt}", @ViewBag.CurrentDateTime)*@</h4>
+    </div>
+    <div class="col-md-2">
+        <h4 class="box-title" style="font-size: 25px; font-weight: bold" id="dayname"></h4>
+    </div>
+    <div class="col-md-3">
+        <h4 class="box-title" style="font-size: 25px; font-weight: bold" id="daytime"></h4>
+    </div>
+    @*<h3>Company</h3>*@
+    @*@Html.DropDownList("CompanyID", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "Company" })*@
+    @*@Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker", @id = "Company" })*@
+    @*<button class="btn btn-danger" id="btnUpload" type="button">
+            <span class='glyphicon glyphicon-refresh'></span>
+            <span>Update</span>
+        </button>*@
+
+</div>
+
+<script>
+    var date, TimeType, hour, minutes, seconds, fullTime;
+    date = new Date();
+    let day = date.toLocaleString('en-us', { weekday: 'long' });
+
+    hour = date.getHours();
+
+    if (hour <= 11) {
+        TimeType = 'AM';
+    }
+    else {
+        TimeType = 'PM';
+
+    }
+    if (hour > 12) {
+        hour = hour - 12;
+    }
+    if (hour == 0) {
+        hour = 12;
+    }
+    minutes = date.getMinutes();
+    if (minutes < 10) {
+        minutes = '0' + minutes.toString();
+    }
+    seconds = date.getSeconds();
+    if (seconds < 10) {
+        seconds = '0' + seconds.toString();
+    }
+    fullTime = hour.toString() + ':' + minutes.toString() + ':' + seconds.toString() + ' ' + TimeType.toString();
+
+    var today = new Date().toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+    }).split(' ').join('-');
+
+    document.getElementById("dayname").innerHTML = "Day: " + day;
+    document.getElementById("daytime").innerHTML = "Time: " + date.toLocaleTimeString();
+    document.getElementById("todaydate").innerHTML = "Current Date: " + today;
+
+</script>
+<div class="row">
+    <div class="col-md-4">
+        @Html.Label("Accounts", htmlAttributes: new { @class = "control-label" })
+        @Html.DropDownList("BookID", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "BookID" })
+
+    </div>
+    <div class="col-md-2">
+        <label class="control-label">Ledger Balance</label>
+        <input class="form-control" disabled="disabled" id="NBalance" name="NBalance" style="background:#ffffff !Exportant;" type="text">
+        @*<br />*@
+    </div>
+</div>
+<br />
+
+<div id="AccountDashboard">
+    @{ Html.RenderAction("Index", "AccountDashboard", new { id = 0 }); }
+</div>
+
+<div id="InventoryDashboard">
+    @{ Html.RenderAction("Index", "InventoryDashboard", new { id = 0 }); }
+</div>
+
+<div class="row">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Purchase / Sales Chart</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+                <canvas id="barcanvas2" width="6" height="4"></canvas>
+            </div>
+        </div>
+    </section>
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Income / Expenses Chart</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+                <canvas id="barcanvas" width="6" height="4"></canvas>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+<div class="row" style="display:none">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Sales Person Progress</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+                <canvas id="horizontalbarcanvas" width="6" height="2"></canvas>
+            </div>
+        </div>
+    </section>
+</div>
+<style>
+    #NBalance {
+        text-align: right;
+    }
+</style>
+<script>
+    jQuery.extend({
+        getValues: function (url) {
+            var result = null;
+            $.ajax({
+                url: url,
+                type: 'get',
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                async: false,
+                success: function (data) {
+                    result = data;
+                }
+            });
+            return result;
+        }
+
+    });
+</script>
+<script>
+    $('#BookID').change(function () {
+        var Id = $('select#BookID option:selected').val();//$(this).val(); //$('select#BookID option:selected').val();
+       
+
+        $.ajax({
+            type: "post",
+            url: "/UserDashboard/GetPartyBalance",
+            data: { Id: Id },
+            datatype: "json",
+            cache: false,
+            success: function (data) {
+                //$('#NBalance').val(data);
+
+                var  NBalance = Number(data)
+                     
+
+
+
+
+                $("#NBalance").val(NBalance.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+                
+
+                //settotal();
+                //$('#MWHTax2').val(data);
+            },
+            failure: function (data) {
+                alert('error occured');
+            }
+
+        });
+
+
+
+    });
+</script>
+
+<script>
+
+    var tData = $.getValues("/UserDashboard/GetIncomeExpenseChart/0");
+    var tData3 = $.getValues("/UserDashboard/MultiBarChartDataEF/1");
+    var tData2 = $.getValues("/UserDashboard/GetSPersonProgressChart");
+    //alert(JSON.stringify(tData2));
+    var areaChartData = {
+        labels: tData.labels,
+        datasets: tData.datasets,
+    }
+
+    var areaChartData11 = {
+        labels: tData3.labels,
+        datasets: tData3.datasets,
+    }
+
+
+    window.onload = function () {
+        var ctx1 = document.getElementById("barcanvas").getContext("2d");
+        var ctx11 = document.getElementById("barcanvas2").getContext("2d");
+
+        //Chart.defaults.set('plugins.datalabels', {
+        //    color: '#000',
+        //    font: {
+        //        weight: 'bold'
+        //    },
+        //    formatter: function (value, context) {
+        //        return value;
+        //        //var formatted = value.ToString("#,##0.00");
+        //        //return value;//value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") //(value * 100) + '%';
+        //    },
+            //formatter: Math.round,
+            //anchor: 'start',
+            //align: 'top',
+            //rotation: 360
+        //});
+
+        window.myBar = new Chart(ctx1,
+            {
+                type: 'bar',
+                data: areaChartData, //tdata,
+                //plugins: [ChartDataLabels],
+                options:
+                    {  
+                        tooltips: {
+                            callbacks:{
+                                label: function (tooltipItem, data) {
+                                    var label = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (parseInt(tooltipItem.yLabel) >= 1000) {
+                                            label += tooltipItem.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            label += tooltipItem.yLabel;
+                                        }
+                                    //label += Math.round(tooltipItem.yLabel * 100) / 100;
+                                    return label;
+                                    //let label = context.dataset.label || '';
+                                    //alert(data.datasets[tooltipItem.datasetIndex].label);
+                                    //var abc = JSON.stringify(data);
+                                    //window.alert(data.datasets[tooltipItem.index].data[tooltipItem.index]);
+                                    //alert(abc);
+                                    //var myJSON = JSON.stringify(data);
+                                    //alert(data.toString());
+                                    //alert(data.datasets[0]);
+                                    //alert(tooltipItem.index);
+                                    //data.datasets.forEach(function (dataset, i) {
+                                        //alert(dataset);
+                                        //var value = dataset.data[tooltipItem.index];
+                                        //alert(value);
+                                        //if (parseInt(value) >= 1000) {
+                                        //        return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        //    } else {
+                                        //        return value;
+                                        //    }
+                                    //});
+                                }
+                            }
+                            //callbacks: {
+                                //label: function (tooltipItem, data) {
+                                //    var value = data.datasets[0].data[tooltipItem.index];
+                                //    if (parseInt(value) >= 1000) {
+                                //        return '$' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                //    } else {
+                                //        return '$' + value;
+                                //    }
+                                //}
+                            //} // end callbacks:
+                        }, //end tooltips
+                        hover: {
+                            animationDuration: 0
+                        },
+                        animation: {
+                            duration: 2000,
+                            //tension: {
+                            //    duration: 1000,
+                            //    easing: 'linear',
+                            //    from: 1,
+                            //    to: 0,
+                            //    loop: true
+                            //},
+                            onComplete: function () {
+                                var chartInstance = this.chart,
+                                    ctx1 = chartInstance.ctx;
+                                ctx1.textAlign = 'center';
+                                ctx1.font = Chart.helpers.fontString(12, 'bold', Chart.defaults.global.defaultFontFamily);
+                                ctx1.fillStyle = "#000";
+                                ctx1.textBaseline = 'bottom';
+                                // Loop through each data in the datasets
+                                this.data.datasets.forEach(function (dataset, i) {
+                                    var meta = chartInstance.controller.getDatasetMeta(i);
+                                    meta.data.forEach(function (bar, index) {
+                                        //var data = dataset.label + ' (' + dataset.data[index] + '%)';
+                                        //var data = dataset.data[index] + ' M';
+                                        var data = dataset.data[index];
+                                        if (parseInt(data) >= 1000) {
+                                            data = data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            data = data;
+                                        }
+                                        if (parseInt(data) != 0)
+                                        {
+                                            ctx1.fillText(data, bar._model.x, bar._model.y - 20);
+                                        }
+                                    });
+                                });
+                            }
+                        },
+                        title:
+                        {
+                            display: false,
+                            text: "ProductWise Sales Count"
+                        },
+                        //data: {
+                        //    datasets: [{
+                        //        // Change options only for labels of THIS DATASET
+                        //        datalabels: {
+                        //            color: 'red'
+                        //        }
+                        //    }]
+                        //},
+                        plugins: {
+                            colorschemes: {
+                                scheme: 'tableau.SuperfishelStone10'
+                            },
+                            //datalabels: {
+                            //    color: '#36A2EB',
+                            //    display: true
+                            //}
+                            //datalabels: {
+                            //    anchor: 'start',
+                            //    align: 'top',
+                            //    formatter: Math.round,
+                            //    font: {
+                            //        weight: 'bold'
+                            //    }
+                            //},
+
+                        },
+                        scales: {
+                            yAxes: [{
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Value',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                },
+                                ticks: {
+                                    beginAtZero: true,
+                                    callback: function (value, index, values) {
+                                        if (parseInt(value) >= 1000) {
+                                            return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            return value;
+                                        }
+                                    }
+                                }
+                            }],
+                            xAxes: [{
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Last Six Months',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                }
+                            }],
+                            //yAxes: [{
+                            //    ticks: {
+                            //        beginAtZero: true,
+                            //        //max: 10000
+                            //    }
+                            //}]
+
+                        },
+                        legend: {
+                            //display: false,
+                            position: 'right',
+                            //align: 'start'
+                        },
+                        layout: {
+                            //padding: 50
+                            padding: {
+                                left: 0,
+                                right: 0,
+                                top: 30,
+                                bottom: 0
+                            },
+                        },
+                        responsive: true,
+                        maintainAspectRatio: true
+                    }
+            });
+
+        window.myBar11 = new Chart(ctx11,
+            {
+                type: 'bar',
+                data: areaChartData11, //tdata,
+                //plugins: [ChartDataLabels],
+                options:
+                    {
+                        tooltips: {
+                            callbacks: {
+                                label: function (tooltipItem, data) {
+                                    var label = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (parseInt(tooltipItem.yLabel) >= 1000) {
+                                        label += tooltipItem.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                    } else {
+                                        label += tooltipItem.yLabel;
+                                    }
+                                    //label += Math.round(tooltipItem.yLabel * 100) / 100;
+                                    return label;
+                                    //let label = context.dataset.label || '';
+                                    //alert(data.datasets[tooltipItem.datasetIndex].label);
+                                    //var abc = JSON.stringify(data);
+                                    //window.alert(data.datasets[tooltipItem.index].data[tooltipItem.index]);
+                                    //alert(abc);
+                                    //var myJSON = JSON.stringify(data);
+                                    //alert(data.toString());
+                                    //alert(data.datasets[0]);
+                                    //alert(tooltipItem.index);
+                                    //data.datasets.forEach(function (dataset, i) {
+                                    //alert(dataset);
+                                    //var value = dataset.data[tooltipItem.index];
+                                    //alert(value);
+                                    //if (parseInt(value) >= 1000) {
+                                    //        return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                    //    } else {
+                                    //        return value;
+                                    //    }
+                                    //});
+                                }
+                            }
+                            //callbacks: {
+                            //label: function (tooltipItem, data) {
+                            //    var value = data.datasets[0].data[tooltipItem.index];
+                            //    if (parseInt(value) >= 1000) {
+                            //        return '$' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            //    } else {
+                            //        return '$' + value;
+                            //    }
+                            //}
+                            //} // end callbacks:
+                        }, //end tooltips
+                        hover: {
+                            animationDuration: 0
+                        },
+                        animation: {
+                            duration: 2000,
+                            //tension: {
+                            //    duration: 1000,
+                            //    easing: 'linear',
+                            //    from: 1,
+                            //    to: 0,
+                            //    loop: true
+                            //},
+                            onComplete: function () {
+                                var chartInstance = this.chart,
+                                    ctx1 = chartInstance.ctx;
+                                ctx1.textAlign = 'center';
+                                ctx1.font = Chart.helpers.fontString(12, 'bold', Chart.defaults.global.defaultFontFamily);
+                                ctx1.fillStyle = "#000";
+                                ctx1.textBaseline = 'bottom';
+                                // Loop through each data in the datasets
+                                this.data.datasets.forEach(function (dataset, i) {
+                                    var meta = chartInstance.controller.getDatasetMeta(i);
+                                    meta.data.forEach(function (bar, index) {
+                                        //var data = dataset.label + ' (' + dataset.data[index] + '%)';
+                                        //var data = dataset.data[index] + ' M';
+                                        var data = dataset.data[index];
+                                        if (parseInt(data) >= 1000) {
+                                            data = data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            data = data;
+                                        }
+
+                                        if (parseInt(data) != 0) {
+                                            ctx1.fillText(data, bar._model.x, bar._model.y - 20);
+                                        }
+
+                                    });
+                                });
+                            }
+                        },
+                        title:
+                        {
+                            display: false,
+                            text: "ProductWise Sales Count"
+                        },
+                        //data: {
+                        //    datasets: [{
+                        //        // Change options only for labels of THIS DATASET
+                        //        datalabels: {
+                        //            color: 'red'
+                        //        }
+                        //    }]
+                        //},
+                        plugins: {
+                            colorschemes: {
+                                scheme: 'tableau.SuperfishelStone10'
+                            },
+                            //datalabels: {
+                            //    color: '#36A2EB',
+                            //    display: true
+                            //}
+                            //datalabels: {
+                            //    anchor: 'start',
+                            //    align: 'top',
+                            //    formatter: Math.round,
+                            //    font: {
+                            //        weight: 'bold'
+                            //    }
+                            //},
+
+                        },
+                        scales: {
+                            yAxes: [{
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Value',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                },
+                                ticks: {
+                                    beginAtZero: true,
+                                    callback: function (value, index, values) {
+                                        if (parseInt(value) >= 1000) {
+                                            return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            return value;
+                                        }
+                                    }
+                                }
+                            }],
+                            xAxes: [{
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Last Six Months',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                }
+                            }],
+                            //yAxes: [{
+                            //    ticks: {
+                            //        beginAtZero: true,
+                            //        //max: 10000
+                            //    }
+                            //}]
+
+                        },
+                        legend: {
+                            //display: false,
+                            position: 'right',
+                            //align: 'start'
+                        },
+                        layout: {
+                            //padding: 50
+                            padding: {
+                                left: 0,
+                                right: 0,
+                                top: 30,
+                                bottom: 0
+                            },
+                        },
+                        responsive: true,
+                        maintainAspectRatio: true
+                    }
+            });
+
+
+        var areaChartData2 = {
+            labels: tData2.labels,
+            datasets: tData2.datasets,
+            //labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augest', 'September', 'October', 'November', 'December'],
+            //datasets: [
+            //  {
+            //      label: 'WAQAR',
+            //      //backgroundColor: 'rgba(60,141,188,0.9)',
+            //      //backgroundColor: '#E9711D',
+            //      //borderColor: 'rgba(60,141,188,0.8)',
+            //      //borderColor: '#E9711D',
+            //      pointRadius: true,
+            //      pointColor: '#3b8bba',
+            //      pointStrokeColor: 'rgba(60,141,188,1)',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(60,141,188,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //      //barPercentage: 0.5,
+            //      //barThickness: 6,
+            //      //maxBarThickness: 8,
+            //      //minBarLength: 2
+            //  },
+            //  {
+            //      label: 'IMRAN',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: '#FFC405',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: '#FFC405',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+            //  {
+            //      label: 'REHAN',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: 'red',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: 'red',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+            //  {
+            //      label: 'ABSAR',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: 'blue',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: 'blue',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+            //  {
+            //      label: 'AUSAF',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: 'green',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: 'green',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+
+            //]
+        }
+
+        var ctx3 = document.getElementById("horizontalbarcanvas").getContext("2d");
+        window.myBar3 = new Chart(ctx3,
+            {
+
+                type: 'bar',
+                data: areaChartData2,
+                //plugins: [ChartDataLabels],
+                options:
+                    {
+                        //indexAxis: 'y',
+                        tooltips: {
+                            //enabled: false
+                        },
+                        hover: {
+                            //enabled: false,
+                            //duration: 0,
+                            animationDuration: 0
+                        },
+                        animation: {
+                            duration: 2000,
+                            onComplete: function () {
+                                var chartInstance = this.chart,
+                                    ctx1 = chartInstance.ctx;
+                                ctx1.textAlign = 'center';
+                                ctx1.font = Chart.helpers.fontString(12, 'bold', Chart.defaults.global.defaultFontFamily);
+                                ctx1.fillStyle = "#000";
+                                //ctx1.fillStyle = "#666666";
+                                ctx1.textBaseline = 'bottom';
+                                // Loop through each data in the datasets
+                                this.data.datasets.forEach(function (dataset, i) {
+                                    var meta = chartInstance.controller.getDatasetMeta(i);
+                                    meta.data.forEach(function (bar, index) {
+                                        //var data = dataset.label + ' (' + dataset.data[index] + '%)';
+                                        //var data = dataset.data[index] + ' M';
+                                        var data = dataset.data[index];
+                                        var data2 = parseInt(500) - parseInt(data);
+                                        if (parseInt(data) >= 1000) {
+                                            data = data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            data = data;
+                                        }
+                                        //data = data + ' %';
+                                        //alert(bar._model.y)
+                                        if (parseInt(data) != 0) {
+
+                                            ctx1.fillText(data, bar._model.x, bar._model.y + 20);
+                                        }
+                                    });
+                                });
+                            }
+                        },
+                        //animation: {
+                        //    //duration: 0,
+                        //    onComplete: function () {
+                        //        var chartInstance = this.chart,
+                        //            ctx3 = chartInstance.ctx;
+                        //        ctx3.textAlign = 'center';
+                        //        ctx3.font = Chart.helpers.fontString(10, 'bold', Chart.defaults.global.defaultFontFamily);
+                        //        //ctx.verticalAlign = 'middle';
+                        //        ctx3.fillStyle = "#000";
+                        //        //ctx3.textBaseline = 'top';
+                        //        ctx3.textBaseline = 'bottom';
+                        //        // Loop through each data in the datasets
+                        //        this.data.datasets.forEach(function (dataset, i) {
+                        //            var meta = chartInstance.controller.getDatasetMeta(i);
+                        //            meta.data.forEach(function (bar, index) {
+                        //                //var data = dataset.label + ' (' + dataset.data[index] + '%)';
+                        //                var data = dataset.data[index] + '%';
+                        //                ctx3.fillText(data, bar._model.x, bar._model.y - 0);
+                        //                //ctx3.fillText(data, bar._model.x, bar._model.y + 3);
+                        //            });
+                        //        });
+                        //    }
+                        //},
+                        //animation: {
+                        //    duration: 500,
+                        //    easing: "easeOutQuart",
+                        //    onComplete: function () {
+                        //        var ctx = this.chart.ctx;
+                        //        ctx.font = Chart.helpers.fontString(Chart.defaults.global.defaultFontFamily, 'bold', Chart.defaults.global.defaultFontFamily);
+                        //        ctx.textAlign = 'center';
+                        //        ctx.textBaseline = 'bottom';
+
+                        //        this.data.datasets.forEach(function (dataset) {
+                        //            for (var i = 0; i < dataset.data.length; i++) {
+                        //                var model = dataset._meta[Object.keys(dataset._meta)[0]].data[i]._model,
+                        //                    scale_max = dataset._meta[Object.keys(dataset._meta)[0]].data[i]._yScale.maxHeight;
+                        //                ctx.fillStyle = '#444';
+                        //                var y_pos = model.y - 5;
+                        //                // Make sure data value does not get overflown and hidden
+                        //                // when the bar's value is too close to max value of scale
+                        //                // Note: The y value is reverse, it counts from top down
+                        //                if ((scale_max - model.y) / scale_max >= 0.93)
+                        //                    y_pos = model.y + 20;
+                        //                ctx.fillText(dataset.data[i], model.x, y_pos);
+                        //            }
+                        //        });
+                        //    }
+                        //},
+                        layout: {
+                            padding: {
+                                left: 0,
+                                right: 0,
+                                top: 0,
+                                bottom: 0
+                            },
+
+                        },
+
+                        title:
+                        {
+                            display: false,
+                            text: "Distribution Chart"
+                        },
+                        scales: {
+                            yAxes: [{
+                                stacked: true,
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Sale Progress of Qty in %',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                },
+                                ticks: {
+                                    beginAtZero: true,
+                                    max: 100,
+                                    callback: function (value, index, values) {
+                                        if (parseInt(value) >= 1000) {
+                                            return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            return value;
+                                        }
+                                    }
+                                }
+                            }],
+                            xAxes: [{
+                                stacked: true,
+                                scaleLabel: {                                    
+                                    display: true,
+                                    labelString: 'Months of the Current Year',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                }
+                            }],
+
+                        //scales: {
+                        //    //x: {
+                        //    //    stacked: true
+                        //    //},
+                        //    //y: {
+                        //    //    stacked: true
+                        //    //}
+                        //    xAxes: [{
+                        //        stacked: true,
+                        //    }],
+                        //    yAxes: [{
+                        //        stacked: true,
+                        //        beginAtZero: true,
+                        //        //max: 500
+                        //    }],
+
+                            //y: {
+                            //    beginAtZero: true,
+                            //    max: 1000
+                            //}
+                        },
+                        plugins: {
+
+                            colorschemes: {
+
+                                scheme: 'tableau.SuperfishelStone10'
+
+                            },
+                            //datalabels: {
+                            //    anchor: 'start',
+                            //    align: 'top',
+                            //    formatter: Math.round,
+                            //    font: {
+                            //        weight: 'bold',
+                            //        size: 16
+                            //    }
+                            //}
+
+                            //datalabels: {
+                            //    anchor: 'end',
+                            //    align: 'top',
+                            //    formatter: Math.round,
+                            //    font: {
+                            //        weight: 'bold',
+                            //        size: 16
+                            //    }
+                            //}
+                        },
+                        ////legend: {
+                        ////    display: true
+                        ////},
+                        //scales: {
+                        //    xAxes: [{
+                        //        gridLines: {
+                        //            offsetGridLines: false
+                        //        }
+                        //    }]
+                        //},
+                        legend: {
+                            //display: false,
+                            position: 'right',
+                            //align: 'start'
+                        },
+                        layout: {
+                            //padding: 50
+                            padding: {
+                                left: 0,
+                                right: 0,
+                                top: 30,
+                                bottom: 0
+                            },
+                        },
+
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        //                        animation: false
+                    }
+
+            });
+
+    }
+
+
+
+</script>
+
+@*<script src="~/Scripts/AdminLTE/dist/js/pages/dashboard.js"></script>*@

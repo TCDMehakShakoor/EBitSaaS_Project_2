@@ -1,0 +1,57 @@
+﻿@using TestAjax.Helpers
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<h2>Employee</h2>
+
+<div id="Searchdiv" Class="form-horizontal">
+    <div Class="row">
+        <div Class="col-md-4">
+            @Html.Label("Search", htmlAttributes: new { @Class = "control-label" })
+            @Html.TextBox("Search", null, htmlAttributes: new { @Class = "form-control", autocomplete = "off", @id = "Search" })
+        </div>
+    </div>
+    &nbsp;
+</div>
+<table id="myGrid" Class="table table-hover" width="100%">
+    <thead>
+        <tr>
+            <th>
+                @*@Html.NoEncodeActionLink("<span Class='glyphicon glyphicon-plus'></span>", "Add", "Create", "Employee", routeValues: null, htmlAttributes: new { data_modal = "", @Class = "btn btn-success pull-left" })*@
+            </th>
+           
+            <th>
+                @Html.Label("EnRoll :: Name")
+            </th>
+            <th>
+                @Html.Label("Department")
+            </th>
+            <th>
+            </th>
+        </tr>
+    </thead>
+</table>
+<div id='myModal' Class='modal fade in'>
+    <div Class="modal-dialog">
+        <div Class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal-Delete' Class='modal fade in' data-backdrop="static">
+    <div Class="modal-dialog">
+        <div Class="modal-content">
+            <div id='myModalContent-Delete'></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script src="~/Scripts/Forms/Employee.js"></script>
+    <script src="~/Scripts/Forms/modal-setting.js"></script>
+
+}

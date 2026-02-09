@@ -1,0 +1,326 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.PayClassM
+@{
+    ViewBag.Title = "Edit";
+
+}
+
+@using (Html.BeginForm())
+{
+    
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2 class="Inputhead">@ViewBag.Heading</h2>
+                    <span class="MiniHeading">Class</span>
+
+                </div>
+
+                <div class="col-md-6">
+                    <div class="ManualHeader">
+                        <button class="btn btn-success">
+                            <span class='glyphicon glyphicon-saved'></span>
+                            <span>Update</span>
+                        </button>
+                        @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "Class", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                    </div>
+
+                </div>
+            </div>
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.ID)
+                @Html.HiddenFor(model => model.DDID3)
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="checkbox checkbox-success pull-left">
+                            @if (@ViewBag.IsActive == true)
+                        {
+                                <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true" checked>
+                        }
+                        else
+                        {
+                                <input data-val="true" data-val-required="The IsActive field is required." id="IsActive" name="IsActive" type="checkbox" value="true">
+                        }
+                            <label for="IsActive">Mark a saving without any activity.</label>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    @*  @Html.LabelFor(model => model.CompanyID, "Company", new { @class = "control-label" })*@
+                    @Html.LabelFor(model => model.CompanyID, new { @class = "control-label" })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+                    @Html.HiddenFor(model => model.CompanyID)
+                </div>
+            </div>      
+                <div class="row">
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Name, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "40" } })
+                        @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label" })
+
+                    @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                </div>
+            </div>
+                &nbsp;
+            </div>
+<div>
+
+    <ul class="nav nav-tabs" role="tablist">
+        <li role="presentation"><a class="active" href="#first" aria-controls="first" role="tab" data-toggle="tab">Material</a></li>
+       
+    </ul>
+
+    <!-- Tab panes -->
+    <div class="tab-content">
+
+        
+        <div role="tabpanel" class="tab-pane active" id="first">
+            <div class="row">
+                <div class="col-md-12" id="replacetarget">
+
+                    <table class="table table-hover" id="myTable">
+                        <tr>
+                            <th class="col-md-2">
+                                @Html.Label("Additions")
+                            </th>
+                            <th class="col-md-4">
+                                @Html.Label("Accounts")
+                            </th>
+
+                            <th class="col-md-2">
+                                @Html.Label("Deductions")
+                            </th>
+                            <th class="col-md-4">
+                                @Html.Label("Accounts")
+                            </th>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID1, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID1", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID1, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID1", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID2, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID2", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID2, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID2", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID3, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID3", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID4, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID4", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID4, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID4", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID5, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID5", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID5, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID5", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID6, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID6", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID6, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID6", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID7, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID7", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID7, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID7", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID8, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID8", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID8, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID8", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID9, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID9", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID9, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID9", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID10, htmlAttributes: new { @class = "control-label" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID10", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                @Html.LabelFor(model => model.ADID10, htmlAttributes: new { @class = "control-label hidden" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("ADID10", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID11, htmlAttributes: new { @class = "control-label " })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID11", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                            </td>
+
+
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                               
+                            </td>
+                            <td>
+                               
+                            </td>
+
+                            <td>
+                                @Html.LabelFor(model => model.DDID12, htmlAttributes: new { @class = "control-label hidden" })
+                            </td>
+                            <td>
+                                @Html.DropDownList("DDID12", null, htmlAttributes: new { @class = "form-control selectpicker hidden" })
+                            </td>
+
+
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+
+
+
+}

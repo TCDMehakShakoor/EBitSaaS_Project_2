@@ -1,0 +1,133 @@
+﻿@using TestAjax.Helpers
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/Forms/Defaults.js"></script>
+<script src="~/Scripts/Forms/modal-master-setting.js"></script>
+<script src="~/Scripts/Forms/modal-normal-setting.js"></script>
+<h2>Default</h2>
+
+@*<style>
+        .modal.modal-wide .modal-dialog {
+            width: 90%;
+        }
+    <a href="~/Views/Defaults/Index.cshtml">~/Views/Defaults/Index.cshtml</a>
+        .modal-wide .modal-body {
+            overflow-y: auto;
+        }
+
+        #tallModal .modal-body p {
+            margin-bottom: 900px;
+        }
+    </style>
+
+
+    <script type="text/javascript">
+
+
+        $(".modal-wide").on("show.bs.modal", function () {
+            var height = $(window).height() + 200;
+            $(this).find(".modal-body").css("max-height", height);
+        });
+    </script>
+
+    <a data-toggle="modal" href="#normalModal" class="btn btn-default">Normal</a>
+
+    <a data-toggle="modal" href="#tallModal" class="btn btn-primary">Wide, Tall Content</a>
+
+    <a data-toggle="modal" href="#shortModal" class="btn btn-primary">Wide, Short Content</a>
+
+    <div id="normalModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Modal title</h4>
+                </div>
+                <div class="modal-body">
+                    <p>One fine body&hellip;</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <div id="tallModal" class="modal modal-wide fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Modal title</h4>
+                </div>
+                <div class="modal-body">
+                    <p>One fine body&hellip;</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <div id="shortModal" class="modal modal-wide fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Modal title</h4>
+                </div>
+                <div class="modal-body">
+                    <p>One fine body&hellip;</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->*@
+<div id="Searchdiv" class="form-horizontal">
+    <div class="row">
+        <div class="col-md-4">
+            @Html.Label("Search", htmlAttributes: new { @class = "control-label" })
+            @Html.TextBox("Search", null, htmlAttributes: new { @class = "form-control", autocomplete = "off", @id = "Search" })
+        </div>
+    </div>
+    &nbsp;
+</div>
+<table id="myGrid" class="table table-hover" width="100%">
+    <thead>
+        <tr>
+            <th></th>
+            <th>#</th>
+           
+            <th>
+                @Html.Label("Remarks")
+            </th>
+          
+            <th>
+            </th>
+        </tr>
+    </thead>
+</table>
+<div id="myModal" class="modal fade in" >
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+<div id="myModal-Normal" class="modal fade in" >
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Normal'></div>
+        </div>
+    </div>
+</div>

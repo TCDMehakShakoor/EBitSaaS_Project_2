@@ -1,0 +1,198 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.ChequeM
+
+@{
+    ViewBag.Title = "Edit";
+  
+}
+@{
+
+    int EditLock = ViewBag.EditLock;
+}
+
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.MCode)
+        @Html.HiddenFor(model => model.CompanyID)
+        @Html.HiddenFor(model => model.InputType)
+        @Html.HiddenFor(model => model.UserID)
+        <div class="row">
+            <div class="col-md-6">
+		<h2 class="Inputhead">@ViewBag.Heading</h2>
+  
+                    <span class="MiniHeading">Cheque Requisition</span>
+           
+
+            </div>
+            <div class="col-md-6">
+                <div class="ManualHeader">
+                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span> <span> Insert Transition</span>", "Add", "Create", "ChequeDetail", routeValues: new { RefID = Model.Id }, htmlAttributes: new { data_modal = "", @class = "btn btn-info" })*@
+                    <a href='@Url.Action("Print", "ChequeRequisition", new { id = Model.Id, InputType = Model.InputType })' class="btn btn-info"  target="_blank" ><span class="glyphicon glyphicon-print"></span><span> Print</span></a>
+                       
+                        <button class="btn btn-danger" id="btnUpload" type="button">
+                            <span class='glyphicon glyphicon-refresh'></span>
+                            <span>Refresh</span>
+                        </button>
+                        <button class="btn btn-success">
+                            <span class='glyphicon glyphicon-saved'></span>
+                            <span>Update</span>
+                        </button>
+                    @if (EditLock == 0)
+                    {
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "ChequeRequisition", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                    } else { 
+                        @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "ChequeRequisition", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                    }
+            </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="row">
+            <div class="col-md-6">
+              @*  @Html.LabelFor(model => model.CompanyID, "Company", new { @class = "control-label" })*@
+                @Html.LabelFor(model => model.CompanyID, new { @class = "control-label" })
+                    @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CompanyID)
+            </div>
+            </div>      
+
+        <div class="row">
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                </div>
+                </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.Voucher, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.Voucher, htmlAttributes: new { @readonly = "readonly", @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Voucher, "", new { @class = "text-danger" })
+            </div>
+
+        </div>
+    
+        <div class="row">
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.FDate, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.FDate, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.TDate, htmlAttributes: new { @class = "control-label" })
+                <div class="inner-addon right-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                    @Html.EditorFor(model => model.TDate, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.TDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="row">
+            <div class="col-md-12">
+                @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+
+                    @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+
+
+        &nbsp;
+    </div>
+}
+
+
+<!-- modal placeholder-->
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal-Delete' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete'></div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "ChequeDetail", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('#btnUpload').click(function () {
+
+            
+            $.ajax({
+                url: "/ChequeRequisition/FireButtonClick",
+                type: 'POST',
+
+                data: { 'CompanyID': $('select#CompanyID option:selected').val(), 'FDate': $('#FDate').val(), 'TDate': $('#TDate').val(), 'RefID': $('#Id').val() },
+
+                cache: false,
+                success: function (result) {
+
+                    $('#replacetarget').load("/ChequeDetail/Index/" + $('#Id').val());
+                },
+
+            });
+        });
+        $('#btnprint').click(function () {
+
+
+            $.ajax({
+                url: "/ChequeRequisition/Print",
+                type: 'POST',
+
+                data: { 'id': $('#Id').val(), 'InputType': $('#InputType').val() },
+
+                cache: false,
+              
+
+            });
+        });
+    });
+</script>
+
+
+
+
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+
+
+<script src="~/Scripts/AllDate.js"></script>
+
+
+
+}

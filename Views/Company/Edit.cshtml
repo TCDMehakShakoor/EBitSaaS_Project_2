@@ -1,0 +1,98 @@
+﻿@model CoreModel.Models.Company
+
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+<script src="~/Scripts/selectpicker.js"></script>
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Update Company</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(model => model.Code)
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Name, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.Prefix, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Prefix, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "10" } })
+                    @Html.ValidationMessageFor(model => model.Prefix, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.LabelFor(model => model.Address, new { @class = "control-label" })
+                    @Html.TextAreaFor(model => model.Address, htmlAttributes: new { @class = "form-control", rows = "3", @id = "Remark", autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Address)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Phone, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                    @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.STaxAccountID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("STaxAccountID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.STaxAccountID)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.NTNNo, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.NTNNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                    @Html.ValidationMessageFor(model => model.NTNNo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.WGTaxAccountID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("WGTaxAccountID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.WGTaxAccountID)
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.GSTNo, new { @class = "control-label" })
+                    @Html.EditorFor(model => model.GSTNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off", @maxlength = "50" } })
+                    @Html.ValidationMessageFor(model => model.GSTNo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.WTaxAccountID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("WTaxAccountID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.WTaxAccountID)
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.RLoan, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("RLoan", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.RLoan)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.PLoan, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("PLoan", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.PLoan)
+                </div>
+            </div>
+
+            &nbsp;
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" data-val="true" type="submit">
+            <span class='glyphicon glyphicon-edit'></span>
+            <span>Update</span>
+        </button>
+    </div>
+}

@@ -1,0 +1,824 @@
+﻿@using TestAjax.Helpers
+
+<script src="~/Scripts/jquery-2.1.1.js"></script>
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+
+<style>
+
+
+   
+
+        .small-box .icon > i.ion {
+            font-size: 70px;
+            top: 20px;
+        }
+
+        .small-box .icon > i {
+            font-size: 70px;
+            position: absolute;
+            right: 5px;
+            top: 25px;
+            transition: -webkit-transform .3s linear;
+            transition: transform .3s linear;
+            transition: transform .3s linear,-webkit-transform .3s linear;
+            
+        }
+
+        .content {
+            background-color: #f4f6f9;
+        }
+
+        .card {
+            position: relative;
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            min-width: 0;
+            word-wrap: break-word;
+            background-color: #fff;
+            background-clip: border-box;
+            border: 0 solid rgba(0,0,0,.125);
+            border-radius: .25rem;
+        }
+
+        .card-body {
+            -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+            min-height: 1px;
+            padding: 1.25rem;
+        }
+
+        .row.equal-cols {
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-flex-wrap: wrap;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+        }
+
+            .row.equal-cols:before,
+            .row.equal-cols:after {
+                display: block;
+            }
+
+            .row.equal-cols > [class*='col-'] {
+                display: -webkit-flex;
+                display: -ms-flexbox;
+                display: flex;
+                -webkit-flex-direction: column;
+                -ms-flex-direction: column;
+                flex-direction: column;
+            }
+
+                .row.equal-cols > [class*='col-'] > * {
+                    -webkit-flex: 1 1 auto;
+                    -ms-flex: 1 1 auto;
+                    flex: 1 1 auto;
+                }
+</style>
+
+@*<div class="row">
+    <div class="col-md-12">
+        <div class="panel">
+            <table class="table table-bordered" id="myTable1" border="1">
+                <tr>
+
+                    <th>
+                        @Html.Label("Stock In")
+                    </th>
+                    <th>
+                        @Html.Label("Stock Out")
+                    </th>
+                    <th>
+                        @Html.Label("Current Balance")
+                    </th>
+                </tr>
+                @foreach (var item in ViewBag.BankGroupName4)
+                {
+                    <tr>
+                        <td>
+                            @item.label
+                        </td>
+                        <td>
+                            @item.data
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+    </div>
+</div>*@
+
+<div class="row">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Financial</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+
+
+                <div class="container-fluid">
+
+                    <div class="row ">
+
+                        <!-- small box -->
+                        <!-- ./col -->
+
+
+                        <div class="col-lg-12 col-12">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: #dc3545; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="icon" >
+                                    <i class="fa fa-money" ></i>
+
+                                </div>
+                                @*<div class="">
+                                    <i class="fa-fa-money" style="margin-top: 5px; padding-left: 5px; font-size: 10px; width: 120px; background-color: #dc3545;" />
+                                </div>*@
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    @foreach (var item in ViewBag.CashGroups)
+                                    {
+                                        <div class="col-lg-12">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    @*@if (item.Balance == 0)
+                                                    {
+                                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">Zero</h2>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h2>
+                                                    }*@
+                                                    <br />
+                                                    <br />
+                                                    <br />
+                                                    <p style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; color: #fff;  font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; text-decoration: underline; font-style: italic; ">@item.GroupName</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="">
+
+                                                <div class="col-lg-12">
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4" style="border: 0px solid #fff;  ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid;  font-size: 18px; font-weight: bold; ">Description</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid;  font-size: 18px; font-weight: bold; ">Opening</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid;  font-size: 18px; font-weight: bold; ">Debit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid;  font-size: 18px; font-weight: bold; ">Credit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid;  font-size: 18px; font-weight: bold; ">Balance</h5>
+                                                        </div>
+                                                    </div>
+                                                        @foreach (var item2 in ViewBag.CashDetails)
+                                                    {
+                                                        if (item2.GroupName == item.GroupName)
+                                                        {
+                                                            <div class=" row">
+                                                                <div class="col-sm-4" style="border: 0px solid #fff;  ">
+                                                                    <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;  margin-bottom: 0px; ">@item2.AccountName</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;  ">@string.Format("{0:#,##0;(#,##0);}", @item2.Opening)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px; ">@string.Format("{0:#,##0;(#,##0);}", @item2.Debit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px; ">@string.Format("{0:#,##0;(#,##0);}", @item2.Credit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px; ">@string.Format("{0:#,##0;(#,##0);}", @item2.Balance)</h5>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4" style="border: 0px solid #fff;">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; overflow: hidden; font-size: 18px; "> TOTAL</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold; ">@string.Format("{0:#,##0;(#,##0);}", @item.Opening)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold; ">@string.Format("{0:#,##0;(#,##0);}", @item.Debit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold; ">@string.Format("{0:#,##0;(#,##0);}", @item.Credit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold; ">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                    </div>
+                                                    <br />
+                                                        @*<div class="row">
+                <div class="col-sm-8">
+                    <h5 style="margin-bottom: 0px;">CASH IN HAND KORANGI</h5>
+                </div>
+                <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                    <h4>300K</h4>
+                </div>
+            </div>*@
+
+                                                    </div>
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+
+
+
+
+
+                                </div>
+
+
+
+
+                                @*<a href="#" class="small-box-footer" style="font-size: 25px">Period to date</a>*@
+
+                                @*<div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Period to date</p>
+                                </div>*@
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-12">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: darkcyan; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="icon">
+                                    <i class="fa fa-credit-card"></i>
+
+                                </div>
+                                @*<div class="">
+                <i class="fa-fa-money" style="margin-top: 5px; padding-left: 5px; font-size: 10px; width: 120px; background-color: #dc3545;" />
+            </div>*@
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    @foreach (var item in ViewBag.BankGroups)
+                                    {
+                                        <div class="col-lg-12">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    @*@if (item.Balance == 0)
+                                {
+                                    <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">Zero</h2>
+                                }
+                                else
+                                {
+                                    <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h2>
+                                }*@
+                                                    <br />
+                                                    <br />
+                                                    <br />
+                                                    <p style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; text-decoration: underline; font-style: italic; ">@item.GroupName</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="">
+
+                                                <div class="col-lg-12">
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4" style="border: 0px solid #fff;  ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold; ">Description</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold; ">Opening</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold; ">Debit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold; ">Credit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px;; font-weight: bold; ">Balance</h5>
+                                                        </div>
+                                                    </div>
+                                                    @foreach (var item2 in ViewBag.BankDetails)
+                                                    {
+                                                        if (item2.GroupName == item.GroupName)
+                                                        {
+                                                            <div class=" row">
+                                                                <div class="col-sm-4" style="border: 0px solid #fff;  ">
+                                                                    <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px; ">@item2.AccountName</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;  ">@string.Format("{0:#,##0;(#,##0);}", @item2.Opening)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px; ">@string.Format("{0:#,##0;(#,##0);}", @item2.Debit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px; ">@string.Format("{0:#,##0;(#,##0);}", @item2.Credit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="border: 0px solid #fff; font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px; ">@string.Format("{0:#,##0;(#,##0);}", @item2.Balance)</h5>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4" style="border: 0px solid #fff;">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; overflow: hidden; font-size: 18px; overflow: hidden; "> TOTAL</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Opening)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Debit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Credit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style="border: 0px solid #fff;  font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                    </div>
+                                                    <br />
+                                                    @*<div class="row">
+                                    <div class="col-sm-8">
+                                        <h5 style="margin-bottom: 0px;">CASH IN HAND KORANGI</h5>
+                                    </div>
+                                    <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                        <h4>300K</h4>
+                                    </div>
+                                </div>*@
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+
+
+
+
+
+                                </div>
+
+
+
+
+                                @*<a href="#" class="small-box-footer" style="font-size: 25px">Period to date</a>*@
+
+                                @*<div class="small-box-footer">
+                <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Period to date</p>
+            </div>*@
+
+                            </div>
+                        </div>
+
+                       
+
+                        <div class="col-lg-6 col-6" style="display:none">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: darkcyan; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    @foreach (var item in ViewBag.BankGroups)
+                                    {
+                                        <div class="col-lg-6">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    @if (item.Balance == 0)
+                                                    {
+                                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">Nil</h2>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h2>
+                                                    }
+                                                    <br />
+                                                    <p style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; text-decoration: underline; font-style: italic; ">@item.GroupName</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="border-top: 1px solid #fff; padding-top: 10px; padding-bottom: 10px;">
+
+                                                <div class="col-lg-12">
+
+                                                    @foreach (var item2 in ViewBag.BankDetails)
+                                                    {
+                                                        if (item2.GroupName == item.GroupName)
+                                                        {
+                                                            <div class=" row">
+                                                                <div class="col-sm-7">
+                                                                    <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">@item2.AccountName</h5>
+                                                                </div>
+                                                                <div class="col-sm-5" style="font-style: normal; text-align: right; ">
+                                                                    @if (item2.Balance == 0)
+                                                                    {
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">Nil</h5>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Balance)</h5>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+                                </div>
+                                <div class="icon">
+                                    <i class="fa fa-credit-card"></i>
+
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Period to date</p>
+                                </div>
+                                @*<a href="#" class="small-box-footer" style="font-size: 25px">Today</a>*@
+
+                            </div>
+                        </div>
+                      
+
+                        <div class="col-lg-12 col-12">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: #17a2b8; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    @foreach (var item in ViewBag.RecGroups)
+                                    {
+                                        <div class="col-lg-12">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    @*@if (item.Balance == 0)
+                                {
+                                    <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">Zero</h2>
+                                }
+                                else
+                                {
+                                    <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h2>
+                                }*@
+                                                    <br />
+                                                    <br />
+                                                    <br />
+                                                    <p style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-size: 18px; font-weight: bold; text-decoration: underline; font-style: italic; ">@item.GroupName</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="">
+
+                                                <div class="col-lg-12">
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold; ">Description</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Opening</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Debit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Credit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Balance</h5>
+                                                        </div>
+                                                    </div>
+                                                    @foreach (var item2 in ViewBag.RecDetails)
+                                                    {
+                                                        if (item2.GroupName == item.GroupName)
+                                                        {
+                                                            <div class=" row">
+                                                                <div class="col-sm-4" >
+                                                                    <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;  margin-bottom: 0px;">@item2.AccountName</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;  margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Opening)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;  margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Debit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Credit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Balance)</h5>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; overflow: hidden; font-size: 18px; ">TOTAL</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Opening)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Debit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Credit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                    </div>
+                                                    <br />
+                                                    @*<div class="row">
+                                    <div class="col-sm-8">
+                                        <h5 style="margin-bottom: 0px;">CASH IN HAND KORANGI</h5>
+                                    </div>
+                                    <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                        <h4>300K</h4>
+                                    </div>
+                                </div>*@
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+
+
+
+
+
+                                </div>
+
+
+
+                                <div class="icon">
+                                    <i class="fa fa-handshake-o"></i>
+
+                                </div>
+                                @*<a href="#" class="small-box-footer" style="font-size: 25px">Period to date</a>*@
+
+                                @*<div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Period to date</p>
+                                </div>*@
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-12">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: brown; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    @foreach (var item in ViewBag.InvGroups)
+                                    {
+                                        <div class="col-lg-12">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    @*@if (item.Balance == 0)
+                                    {
+                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">Zero</h2>
+                                    }
+                                    else
+                                    {
+                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h2>
+                                    }*@
+                                                    <br />
+                                                    <br />
+                                                    <br />
+                                                    <p style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-size: 18px; font-weight: bold; text-decoration: underline; font-style: italic; ">@item.GroupName</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="">
+
+                                                <div class="col-lg-12">
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold; ">Description</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Opening</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Debit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Credit</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-bottom: 15px; padding-top: 15px; border-bottom: 1px #fff solid; font-size: 18px; font-weight: bold">Balance</h5>
+                                                        </div>
+                                                    </div>
+                                                    @foreach (var item2 in ViewBag.InvDetails)
+                                                    {
+                                                        if (item2.GroupName == item.GroupName)
+                                                        {
+                                                            <div class=" row">
+                                                                <div class="col-sm-4">
+                                                                    <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;  margin-bottom: 0px;">@item2.AccountName</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;  margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Opening)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;  margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Debit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Credit)</h5>
+                                                                </div>
+                                                                <div class="col-sm-2" style="font-style: normal; text-align: right; ">
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden;margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Balance)</h5>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                    <div class=" row" style="">
+                                                        <div class="col-sm-4">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; overflow: hidden; font-size: 18px; ">TOTAL</h5>
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Opening)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Debit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Credit)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                        <div class="col-sm-2" style=" font-style: normal; text-align: right; ">
+                                                            <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-top: 15px; border-bottom: 1px #fff solid; border-top: 1px #fff solid; font-size: 18px; margin-bottom: 0px; color: #fff; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h5>
+                                                            @*<h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">0</h5>*@
+                                                        </div>
+                                                    </div>
+                                                    <br />
+                                                    @*<div class="row">
+                                        <div class="col-sm-8">
+                                            <h5 style="margin-bottom: 0px;">CASH IN HAND KORANGI</h5>
+                                        </div>
+                                        <div class="col-lg-4" style="font-style: normal; text-align: right; ">
+                                            <h4>300K</h4>
+                                        </div>
+                                    </div>*@
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+
+
+
+
+
+                                </div>
+
+
+
+                                <div class="icon">
+                                    <i class="ion-ios-pulse-strong"></i>
+
+                                </div>
+                                @*<a href="#" class="small-box-footer" style="font-size: 25px">Period to date</a>*@
+
+                                @*<div class="small-box-footer">
+                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Period to date</p>
+                </div>*@
+
+                            </div>
+                        </div>
+
+
+                        
+
+
+
+                        <div class="col-lg-6 col-6" style="display:none">
+
+                            <div class="small-box bg-info" style="color: #fff; padding: 0px; font-family: Tahoma; background-color: #28a745; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner row" style="padding-bottom: 0px">
+
+
+                                    @foreach (var item in ViewBag.PayGroups)
+                                    {
+                                        <div class="col-lg-12">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    @if (item.Balance == 0)
+                                                    {
+                                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">Zero</h2>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h2 style="color: #fff; font-family: Tahoma; font-weight: bold">@string.Format("{0:#,##0;(#,##0);}", @item.Balance)</h2>
+                                                    }
+                                                    <br />
+                                                    <p style="white-space:nowrap;text-overflow: ellipsis; overflow: hidden; color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">@item.GroupName</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="border-top: 1px solid #fff; padding-top: 10px; padding-bottom: 10px;">
+
+                                                <div class="col-lg-12">
+
+                                                    @foreach (var item2 in ViewBag.PayDetails)
+                                                    {
+                                                        if (item2.GroupName == item.GroupName)
+                                                        {
+                                                            <div class=" row">
+                                                                <div class="col-sm-7">
+                                                                    <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">@item2.AccountName</h5>
+                                                                </div>
+                                                                <div class="col-sm-5" style="font-style: normal; text-align: right; ">
+                                                                    @if (item2.Balance == 0)
+                                                                    {
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">Nil</h5>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <h5 style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0px;">@string.Format("{0:#,##0;(#,##0);}", @item2.Balance)</h5>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+                                </div>
+                                <div class="icon">
+                                    <i class="fa fa-address-book-o"></i>
+
+                                </div>
+                                @*<a href="#" class="small-box-footer" style="font-size: 25px">Today</a>*@
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Period to date</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <!-- ./col -->
+                        <!-- ./col -->
+                    </div>
+                </div>
+
+
+                @*<canvas id="barcanvas" width="6" height="1"></canvas>*@
+            </div>
+        </div>
+    </section>
+</div>

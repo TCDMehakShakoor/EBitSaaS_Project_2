@@ -1,0 +1,106 @@
+﻿@using System.Web.Mvc
+@using TestAjax.Helpers
+
+@model List<CoreModel.Models.LoadReportFilter_Result>
+
+    <link rel="stylesheet" href="~/Content/style.css" />
+    @using (@Html.BeginForm("Index", "ReportShooter", System.Web.Mvc.FormMethod.Post))
+    {
+        <br />
+        <div class="row">
+
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <h3 style="font-weight:700;font-size:2em;">@ViewBag.WebFromName</h3>
+                    
+                </div>
+                @Html.TextBox("MySessionID", @Session["MenuID"], new { style = "display:none;" })
+                <div class="col-md-3">
+                    @Html.Label("From", htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @*@Html.TextBox("FDate", DateTime.Now.ToString("MM/dd/yyyy"), new { @class = "form-control", @id = "FDate", autocomplete = "off" })*@
+                        @Html.TextBox("FDate", Convert.ToDateTime(Session["FromDate"].ToString()).Date.ToString("MM/dd/yyyy"), new { @class = "form-control", @id = "FDate", autocomplete = "off" })
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    @Html.Label("To", htmlAttributes: new { @class = "control-label" })
+                    <div class="inner-addon right-addon">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                        @Html.TextBox("TDate", DateTime.Now.ToString("MM/dd/yyyy"), new { @class = "form-control", @id = "TDate", autocomplete = "off" })
+                    </div>
+                </div>
+                <div class="col-md-2" style="padding-top:24px; text-align:right;">
+                    @Html.EncodedActionLink("<span class='glyphicon glyphicon-arrow-left'></span> <span>Back</span>", "Index", "ReportGrid", new { FID = 16 }, htmlAttributes: new { @class = "btn btn-default" })
+                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-arrow-left'></span> <span>Back</span>", "Back", "Index", "ReportGrid", new { FID = 16 }, htmlAttributes: new { @class = "btn btn-default" })*@
+                </div>
+            </div>
+            </div>
+        <br />
+
+        <br />
+
+        <div class="panel panel-default" id="mySeachDiv">
+
+            <table class="table table-hover" id="myTable">
+                <tr>
+                    <th>
+                        @Html.Label("Filter")
+                    </th>
+                    <th>
+                        @Html.Label("From")
+                    </th>
+                    @*<th>
+                        @Html.Label("To")
+                    </th>*@
+                    @*<th>
+                            @Html.Label("From")
+                        </th>
+                        <th>
+                            @Html.Label("To")
+                        </th>
+
+                        <th>
+
+                        </th>*@
+
+                </tr>
+                @if (Model != null)
+                {
+
+                    for (int i = 0; i < Model.Count(); i++)
+                    {
+
+                        <tr>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].Name)
+
+                            </td>
+
+                            <td>
+                                @Html.DropDownList(Model[i].Name.Replace(" ", "") + "from", (SelectList)ViewData[Model[i].Passing], htmlAttributes: new { @class = "form-control selectpicker" })
+                               @* @Html.DropDownList(Model[i].Passing, null, htmlAttributes: new { @class = "form-control selectpicker" })*@
+                            </td>
+                            @*<td>
+                                @Html.DropDownList(Model[i].Name.Replace(" ", "") + "to", (SelectList)ViewData[Model[i].Passing2], htmlAttributes: new { @class = "form-control selectpicker", @name = Model[i].Passing2 + "to" })
+                               
+                            </td>*@
+                        </tr>
+                    }
+                }
+            </table>
+
+        </div>
+         @*<input type="submit" id="submit" class="btn btn-primary" formtarget="_blank" value="Preview">*@
+        <input type="submit" id="submit" name="submit"  class="btn btn-primary" formtarget="_blank" value="Preview">
+        <input type="submit" id="export" name="submit" class="btn btn-success" value="Export In Excel Data">
+        <input type="submit" id="export" name="submit" class="btn btn-success" value="Export In Excel">
+
+    }
+
+
+
+    @section Scripts {
+        <script src="~/Scripts/AllDate.js"></script>
+    }

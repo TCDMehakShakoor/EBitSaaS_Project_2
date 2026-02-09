@@ -1,0 +1,444 @@
+﻿.modal-open{overflow:auto;padding-right:0 !important;}
+#myGrid th {
+    color: #fff;
+    background-color: #3276b1;
+    border-color: #285e8e;
+    vertical-align: bottom;
+
+}
+#myTable th {
+    color: #fff;
+    background-color: #3276b1;
+    border-color: #285e8e;
+    vertical-align: bottom;
+
+}
+#TableR th {
+    color: #fff;
+    background-color: #3276b1;
+    border-color: #285e8e;
+    vertical-align: bottom;
+
+}
+#Table3 th {
+    color: #fff;
+    background-color: #3276b1;
+    border-color: #285e8e;
+    vertical-align: bottom;
+
+}
+
+.Amountright { text-align: right; }
+.SeqCenter { text-align:center;}
+#Masterheading{
+
+    color:#3276b1;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+    /*font-weight: bold;
+    font-size: 17px;*/
+}
+
+h2 {
+    color: #3276b1;
+    font-family: 'Times New Roman';
+    font-weight: 200;
+    
+}
+
+#mySeachDiv
+{
+
+    /*border-color: #285e8e;*/
+}
+#Remark{
+    height:102px;
+}
+#numberheading{
+   text-align:right;
+}
+textarea#Remark
+{
+resize:none;
+}
+#Descc{
+font-size: 11px;
+color: gray;
+}
+
+.MiniHeading{
+font-size: 12px;
+color: black;
+font-weight:700;
+}
+.Inputhead{
+    color: #3276b1; font-family:'Times New Roman'; font-weight:200;
+    margin-bottom:-4px;
+}
+
+#number{
+    text-align:right;
+    
+}
+.DeleteButton{
+    text-align:right;
+}
+.Spansize{
+    font-size:12px;
+}
+#DebitAmount{
+    text-align:right;
+    
+}
+#IntAmount{
+    text-align:right;
+    
+}
+
+#Aperc{
+    text-align:right;
+    
+}
+
+#DQuantity{
+    text-align:right;
+    
+}
+#DebitAmount2{
+    text-align:right;
+    
+}
+
+#InvoiceAmt{
+    text-align:right;
+    
+}
+#SRate{
+    text-align:right;
+    
+}
+#NetBalanceAmt{
+    text-align:right;
+}
+#Quantity{
+    text-align:right;
+}
+#Quantity2{
+    text-align:right;
+}
+#Quantity3{
+    text-align:right;
+}
+#Whperc{
+    text-align:right;
+}
+#GAmount{
+    text-align:right;
+}
+#WAmount{
+    text-align:right;
+}
+#Freight{
+    text-align:right;
+}
+#Discount{
+    text-align:right;
+}
+#MWHTax{
+
+    text-align:right;
+}
+
+ #EditGstPerc {
+    text-align: right;
+}
+#EditComPerc {
+    text-align: right;
+}
+#EditCommAmt {
+    text-align: right;
+}
+#GstPerc {
+    text-align: right;
+}
+
+#CommAmt {
+    text-align: right;
+}
+#ComPerc {
+    text-align: right;
+}
+#EditNetAmount {
+    text-align: right;
+}
+
+#RejectQty {
+    text-align: right;
+}
+#FGst{
+    text-align:right;
+}
+#EditFGst{
+    text-align:right;
+}
+#Rate{
+    text-align:right;
+}
+#Packing{
+    text-align:right;
+}
+#Pcs{
+    text-align:right;
+}
+#Amount{
+    text-align:right;
+}
+#Dep{
+    text-align:right;
+}
+#CreditAmount{
+    text-align:right;
+    
+}
+
+#Tax{
+    text-align:right;
+}
+#TaxAmount{
+    text-align:right;
+}
+#WhTax{
+    text-align:right;
+}
+#WhTaxAmount{
+    text-align:right;
+}
+#EditWhTax{
+    text-align:right;
+}
+#EditWhTaxAmount{
+    text-align:right;
+}
+#LessWhAmt{
+    text-align:right;
+}
+#EditLessWhAmt{
+    text-align:right;
+}
+#NetAmount{
+    text-align:right;
+}
+
+#EditTax{
+    text-align:right;
+}
+#EditTaxAmount{
+    text-align:right;
+}
+#EditNetAmount{
+    text-align:right;
+}
+
+
+.ManualHeader{
+    text-align:right; padding-top:19px;
+}
+#Modalheader{
+    color: #fff; background-color: #3276b1; border-color: #285e8e;
+}
+
+
+.inner-addon {
+    position: relative;
+}
+
+    /* style icon */
+    .inner-addon .glyphicon {
+        position: absolute;
+        padding: 10px;
+        pointer-events: none;
+    }
+
+/* align icon */
+.left-addon .glyphicon {
+    left: 0px;
+}
+
+.right-addon .glyphicon {
+    right: 0px;
+}
+
+td.details-control {
+    background: url("../Content/DataTables/images/details_open.png") no-repeat center center;
+    cursor: pointer;
+}
+
+tr.shown td.details-control {
+    background: url("../Content/DataTables/images/details_close.png") no-repeat center center;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  padding: 8px;
+  line-height: 1.42857143;
+  vertical-align: middle;
+  border-top: 1px solid #ddd;
+}
+ .cSelected {
+      
+            color:#00a65a;
+            /*color:#f39c12;*/
+            /*color:#269abc;*/
+            font-weight:600;
+        }
+ .cDefault{
+            color:black;
+            font-weight:300;
+ }
+  .cLock{
+            color:brown;
+            font-weight:600;
+            /*text-decoration: line-through;*/
+
+ }
+
+.cPosted {
+      color: #e22f3e;
+      font-weight:600;                   /*background-color: #e22f3e;*/
+    }
+
+#Name{
+    text-transform:uppercase;
+}
+#Title{
+    text-transform:uppercase;
+}
+#Remarks{
+    text-transform:uppercase;
+}
+
+#Remark{
+  text-transform:uppercase;
+}
+#EditRate{
+    text-align:right;
+}
+#EditPacking{
+    text-align:right;
+}
+#EditPcs{
+    text-align:right;
+}
+#EditAmount{
+    text-align:right;
+}
+#EditQuantity{
+    text-align:right;
+}
+#Deductions{
+    text-align:right;
+    
+}
+#Allowances{
+    text-align:right;
+    
+}
+#ADAmount7{
+    text-align:right;
+    
+}
+#ADAmount8{
+    text-align:right;
+    
+}
+#ADAmount9{
+    text-align:right;
+    
+}
+
+#ADAmoun10{
+    text-align:right;
+    
+}
+
+#ADAmount6{
+    text-align:right;
+    
+}
+#ADAmount5{
+    text-align:right;
+    
+}
+#ADAmount4{
+    text-align:right;
+    
+}
+#ADAmount3{
+    text-align:right;
+    
+}
+#ADAmount2{
+    text-align:right;
+    
+}
+#ADAmount1{
+    text-align:right;
+    
+}
+#DDAmount4{
+    text-align:right;
+    
+}
+#DDAmount3{
+    text-align:right;
+    
+}
+#DDAmount2{
+    text-align:right;
+    
+}
+#DDAmount1{
+    text-align:right;
+    
+}
+#DDAmount7{
+    text-align:right;
+    
+}
+#DDAmount8{
+    text-align:right;
+    
+}
+#DDAmount9{
+    text-align:right;
+    
+}
+#DDAmount10{
+    text-align:right;
+    
+}
+#DDAmount11{
+    text-align:right;
+    
+}
+#DDAmount12{
+    text-align:right;
+    
+}
+#Loan{
+    text-align:right;
+    
+}
+#Advance{
+    text-align:right;
+    
+}
+
+

@@ -1,0 +1,268 @@
+﻿@model CoreModel.Models.Chart
+
+<link rel="stylesheet" href="~/Content/style.css" />
+
+<script src="~/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+
+<script src="~/Scripts/selectpicker.js"></script>
+
+
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Add new Accounnt</h4>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+
+            @*@if (TempData["msg2"] != null)
+                {
+                    <div class="alert alert-info" role="alert">
+                        <strong>Info!</strong> @TempData["msg2"].ToString()
+
+                    </div>
+                }
+                else {*@
+
+
+            @Html.ValidationSummary(true)
+
+            @Html.HiddenFor(model => model.Name2)
+
+            @*@Html.HiddenFor(model => model.Fax)
+
+            @Html.HiddenFor(model => model.GSTNo)*@
+
+
+            <div class="row">
+
+                <div class="col-md-12">
+
+                    @Html.Label("Nature")
+                    @Html.DropDownList("NatureID", null, htmlAttributes: new {   @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.NatureID)
+                </div>
+
+
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.Label("Name", htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new {@class = "form-control", autocomplete = "off", @maxlength = "100" } })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.Label("Description", htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.Descript, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Descript, "", new { @class = "text-danger" })
+
+
+                </div>
+            </div>
+
+
+
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.Label("Sub of", htmlAttributes: new { @class = "control-label " })
+                    @*@Html.DropDownList("GroupID", null, htmlAttributes: new { @class = "form-control selectpicker" })*@
+                    @Html.DropDownList("GroupID", new SelectList(Enumerable.Empty<SelectListItem>()), htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.GroupID)
+                    
+              
+
+                    
+
+                </div>
+
+                <div class="col-md-6">
+                    @Html.Label("Type", htmlAttributes: new { @class = "control-label " })
+                    @Html.DropDownList("TypeID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.TypeID)
+
+
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.Label("Address", htmlAttributes: new { @class = "control-label " })
+                    @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Address)
+
+                </div>
+
+                <div class="col-md-6">
+                    @Html.Label("Phone:", htmlAttributes: new { @class = "control-label " })
+
+                    @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Phone)
+
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.Label("Email:", htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Email)
+
+
+                </div>
+
+                <div class="col-md-6">
+                    @Html.Label("NTN #:", htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.NTNNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.NTNNo)
+
+
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.Label("NIC:", htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Fax, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.Fax)
+
+
+                </div>
+
+                <div class="col-md-6">
+                    @Html.Label("GST #:", htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.GSTNo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.GSTNo)
+
+
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+
+                    @Html.LabelFor(model => model.SPersonID, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("SPersonID", null, htmlAttributes: new { @class = "form-control selectpicker" })
+                    @Html.ValidationMessageFor(model => model.SPersonID)
+
+
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Whperc, htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.Whperc, new { @class = "form-control", @id = "Whperc", autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Whperc, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Discount, htmlAttributes: new { @class = "control-label hidden" })
+                    @Html.TextBoxFor(model => model.Discount, new { @class = "form-control hidden", @id = "Discount", autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.Discount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+
+
+
+            @*   }*@
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+        @*        <input class="btn btn-primary" type="submit" value="Save changes" >*@
+
+        <button class="btn btn-success" type="submit">
+            <span class='glyphicon glyphicon-saved'></span>
+            <span>Save Changes</span>
+        </button>
+    </div>
+}
+
+@*<script>
+    $(document).ready(function () {
+
+        alert("sss");
+
+
+        $.ajax({
+            type: "post",
+            url: "/Chart/GetGroupAct",
+          
+            datatype: "json",
+            cache: false,
+            success: function (data) {
+                if ($('select#GroupID option:selected').val() != 0) {
+                    alter("ok")
+                } else {
+                    alter("ss")
+                    $("#GroupID").empty();
+                    $.each(data, function (i, d) {
+
+                        $("#GroupID").append("<option value='" + d.ID + "'>" + d.Name + "</option>");
+
+                    });
+
+                    $("#GroupID").selectpicker('refresh');
+                }
+            },
+            failure: function (data) {
+                alert('error occured');
+            }
+
+        });
+
+    });
+</script>*@
+<script>
+    $(document).ready(function () {
+      
+        $.ajax({
+            url: "/Chart/ReturnJSONDataToAJax",
+            type: "GET",
+            contentType: "application/json; charset=utf-8",
+            datatype: JSON,
+            success: function (result) {
+                $('#GroupID').empty();
+                $(result).each(function () {
+                    $("#GroupID").append($("<option></option>").val(this.ID).html(this.Name));
+                });
+                $("#GroupID").selectpicker("refresh");
+            },
+            error: function (data) { }
+        });
+    });
+
+</script>
+
+
+  
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+}
+
+
+
+
+
+
+
+

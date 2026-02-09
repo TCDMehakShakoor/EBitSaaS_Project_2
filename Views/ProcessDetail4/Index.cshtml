@@ -1,0 +1,157 @@
+﻿@model CoreModel.Models.ProcessD4
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/selectpicker.js"></script>
+<div class="modal-header" style=" color: #fff; background-color: #3276b1; border-color: #285e8e;">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Detail Files</h4>
+    <span style="font-style:italic; font-size:14px;">@ViewBag.Message</span>
+</div>
+
+
+<style>
+    #myDoucments th {
+        color: #fff;
+        background-color: #3276b1;
+        border-color: #285e8e;
+        vertical-align: bottom;
+    }
+</style>
+@using (Html.BeginForm())
+{
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+        <h4>Order Quantity</h4> <h4 style="color:red;"> @string.Format("{0:#,##0.00}", @ViewBag.Qnty)</h4>   
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.Label("Size", new { @class = "control-label" })
+                    @Html.DropDownList("SizeID", null, htmlAttributes: new { @class = "form-control    selectpicker", @id = "SizeID" })
+
+
+                </div>
+                <div class="col-md-4">
+                    @Html.Label("Quantity", htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBox("Quantity", null, new { style = "text-align:right;", @class = "form-control", @Value = string.Format("{0:#,##0.00}", 0) })
+                    
+                </div>
+                <div class="col-md-2 pull-right">
+                   <br />
+                    <button class="btn btn-default" id="target" type="button">
+                        <span>Add</span>
+                    </button>
+                </div>
+            </div>
+          
+        
+    </div>
+        &nbsp;
+        
+        <div class="row">
+            <div class="col-md-12" id="replacetarget">
+                <table class="table table-hover table-nomargin table-striped" id="myDoucments">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Quantity</th>
+                            <th></th>
+
+
+                            <th style="display:none;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabledocumentdetail">
+
+                        @if (ViewBag.files.Count > 0)
+                        {
+                            foreach (var item in ViewBag.files)
+                            {
+                                <tr>
+                                    @*<td style="width:90px;">
+                                            <a href="@Path" class="btn btn-success" download="@item.Name"><span class='glyphicon glyphicon-download-alt'></span></a>
+                                        </td>*@
+
+                                    <td>@item.SizeName</td>
+                                    <td>@string.Format("{0:#,##0.00}", @item.Quantity)</td>
+                                    <td>
+                                        <div class="pull-right">
+                                            <button class="btn btn-danger" id="btnDelete" type="button">
+                                                <span class='glyphicon glyphicon-trash'></span>
+                                            </button>
+                                        </div>
+
+                                    </td>
+
+                                    <td id="dpath" style="display: none;">@item.Id</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+<div class="modal-footer">
+    <button class="btn" type="button" data-dismiss="modal">Close</button>
+</div>
+}
+<script>
+    $(document).ready(function () {
+        $("#myDoucments").on('click', '#btnDelete', function () {
+            var trValue = $(this).closest('tr').find('td:eq(3)').text();
+            $(this).closest('tr').remove();
+            //alert($(this).closest('tr').find('td:eq(3)').text())
+            //$(this).closest('tr').remove();
+            ////var model = {
+            ////    "path": trValue
+            ////}
+            $.ajax({
+                type: "post",
+                url: "/ProcessDetail4/Delete",
+                data: { Id: trValue },
+                datatype: "json",
+                cache: false,
+                success: function (data) {
+                },
+                error: function (xhr) {
+                    alert('No Valid Data');
+                }
+            });
+        });
+
+        $('#target').click(function () {
+            var cQunatity = $('#Quantity').val();
+            var cSizeID = $('select#SizeID option:selected').val();
+            var cSizeName = $('select#SizeID option:selected').text();
+            var tabledocumentdetail = $('#tabledocumentdetail');
+
+            $.ajax({
+                url: '/ProcessDetail4/UploadFiles',
+                type: "POST",
+                datatype: "json",
+                data: { SizeID: cSizeID, Quantity: parseFloat(cQunatity) },
+
+                success: function (result) {
+            
+                    tabledocumentdetail.append(
+                         '<tr>' +
+                         '<td>' + cSizeName + '</td>' +
+                         '<td>' + cQunatity + '</td>' +
+                         '<td>      </td>' +
+                         '<td id="dpath"  style="display: none;" ">' + 1 + '</td>' +
+                         '</tr>');
+            
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+            
+        });
+
+    });
+</script>
+

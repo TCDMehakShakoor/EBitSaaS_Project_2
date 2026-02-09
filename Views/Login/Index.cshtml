@@ -1,0 +1,141 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.User
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_DashBoard.cshtml";
+}
+
+<div class="container">
+    <link href="~/Content/Login.css" rel="stylesheet" />
+    @*<script src="~/Scripts/Forms/Alter.js"></script>*@
+    <div class="logocontainer">
+        <img class="qblogo" alt="CloudBook" src="images/cloudbooklogo.png" style="margin-bottom: 5px;" />
+    </div>
+
+    <div class="bodycontainer">
+
+
+        <table>
+            <tbody>
+                <tr>
+
+                    <td class="hidden-xs hidden-sm comingsooncontainer">
+                        <div>
+                            <div id="defaultComingSoon" style="display: block;">
+                                <div class="dtPromo">
+                                    <div class="dtHeaderContent">Catch your mind</div>
+                                    <div class="dtSubheadingContent">Introduction ERP for small and medium scal business.</div>
+                                    <div>
+                                        <a class="dtFreeDownloadLinkA" target="_blank" href="#">
+                                            <img class="dtImage" src="images/cloudbookimage.png" />
+                                        </a>
+                                    </div>
+                                    <div class="dtSubheadingContent2" style="margin-top:-30px;">
+                                        • Seamless integration of all the information flowing through a company.<br />
+                                        • Integrated, secure, self-service process for business<br />
+                                        • Improve productivity and gain control over the business<br />
+                                        • To support business goal<br />
+                                        • Empower Employees.
+                                        <br />
+                                        • Lower costs
+                                        <br />
+                                        <br />
+                                        and many more
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </td>
+                    <td class="sfLogininside">
+                        @if (TempData["msg2"] != null)
+                        {
+                            <div class="alert alert-dismissible alert-info" role="alert">
+                                @TempData["msg2"].ToString()
+                            </div>
+                        }
+
+                        <span class="ius-header">Sign in</span>
+                        @using (Html.BeginForm("Index", "Login"))
+                        {
+
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <label for="firstname">User name</label>
+                                    @*<div class="inner-addon left-addon">
+                                        <i class="glyphicon glyphicon-user"></i>*@
+                                        <input type="text" name="username"  autocomplete="off" class="form-control">
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <label for="lastname">Password</label>
+                                    @*<div class="inner-addon left-addon">
+                                        <i class="glyphicon glyphicon-lock"></i>*@
+                                        <input type="password" name="password"  class="form-control">
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                            @*<label class="custom-control custom-checkbox mb-2 mr-sm-2 mb-sm-0">
+                                <input type="checkbox" class="custom-control-input">
+                                <span class="custom-control-indicator"></span>
+                                <span class="custom-control-description">Remember my preference</span>
+                            </label>*@
+
+                           
+                            <input type="submit" id="submit" class="btn btn-primary" value="Login">
+                        }
+
+                        <br />
+                        <div style="float: left; line-height: 1.5; font-family: 'Helvetica Neue',Helvetica,Arial,san serif; text-align: left; font-size: 12px; ">
+                            <span>
+                                By clicking Sign In, you agree to our License Agreement.
+                            </span>
+                            <br />
+                            <br />
+
+                        </div>
+                        <br />
+                        <div style="float: left; line-height: 1.5; font-family: 'Helvetica Neue',Helvetica,Arial,san serif; text-align: left; font-size: 12px;">
+
+                            <span>
+                                @Html.EncodedActionLink("<span class='glyphicon glyphicon-question-sign'></span> <span>I forgot my user ID or Password</span>", "ForgetPassword", "Login", null, htmlAttributes: new { @class = "btn btn-default" })
+                                
+                                @*<a class="glyphicon glyphicon-" href="frmForgetPassword"><span style="font-size:15px;">I forgot my user ID or Password</span></a>*@
+                            </span>
+                        </div>
+
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#submit_fourth').click(function () {
+        //alert('data sent');
+        $.ajax({
+            url: "/Role/RightsRoles",
+            type: 'POST',
+            success: function (result) {
+                //do the necessary updations
+            },
+            error: function (result) {
+            }
+        });
+    });
+</script>

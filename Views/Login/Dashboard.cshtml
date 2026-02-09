@@ -1,0 +1,112 @@
+﻿@using TestAjax.Helpers
+@{
+    ViewBag.Title = "Dashboard";
+    var vbagdatapoint = @ViewBag.DataPoints;
+}
+
+@*<h1>@Session["FromDate"]</h1>
+<h1>@Session["ToDate"]</h1>
+
+@Html.EncodedActionLink("<span class='glyphicon glyphicon-plus'></span>", "Index", "CBookM", new { FID = 2 }, null)
+@Html.EncodedActionLink("Checking2", "Index", "Users", new { FID = 0 }, null)*@
+
+<link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-2.1.1.js"></script>
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<script src="~/Scripts/Forms/dragndropjavascript.js"></script>
+<script src="~/Scripts/code/highcharts.js"></script>
+
+
+<link href="~/Content/dragndrop.css" rel="stylesheet" />
+<script >
+
+
+    $(document).ready(function () {
+
+        $.getJSON('@Url.Action("GetData", "Login")', function (data) {
+            var dataForChart = data;
+                    var jsondatat = [];
+                    for (var i in dataForChart) {
+                        // var serie = new Array(json[i].Projects, json[i].Bugs);
+                        jsondatat.push([dataForChart[i].Name, dataForChart[i].y]);
+                    }
+            var options = {
+                chart: {
+                    renderTo: 'container',
+                    type: 'pie'
+                },
+                        series: [{
+                            data: jsondatat
+                        }]
+            };
+
+            var chart = new Highcharts.Chart(options);
+        });
+    });
+    //$(document).ready(function () {
+
+    //    var val = "ss";
+    //    alert(val);
+    //    //$.getJSON("/Login/GetData", function (data) {
+
+    //    //    var json = data;
+    //    //    var jsondata = [];
+    //    //    for (var i in json) {
+    //    //        // var serie = new Array(json[i].Projects, json[i].Bugs);
+    //    //        jsondata.push([json[i].Name, json[i].y]);
+    //    //    }
+
+    //    Highcharts.chart('container', {
+    //        chart: {
+    //            plotBackgroundColor: null,
+    //            plotBorderWidth: null,
+    //            plotShadow: false,
+    //            type: 'pie'
+    //        },
+    //        title: {
+    //            text: 'Income statement Montly Report'
+    //        },
+
+    //        plotOptions: {
+    //            pie: {
+    //                showInLegend: true,
+    //                animation: false,
+    //                allowPointSelect: true,
+    //                cursor: 'pointer'
+    //            }
+    //        },
+    //        legend: {
+    //            enabled: true
+    //        },
+    //        series: [{
+    //            type: 'pie',
+    //            data: dataPoints
+    //        }]
+    //    });
+    //    //});
+    //});
+</script>
+
+<div class="column">
+    <div class="portlet">
+        <div class="portlet-header">Income Statement Chart</div>
+        <div class="portlet-content"><div id="container" style="min-width: 50%; height: 300px; max-width: 500px; margin: 0 auto"></div></div>
+    </div>
+    <div class="portlet">
+        <div class="portlet-header">b</div>
+        <div class="portlet-content">B</div>
+    </div>
+</div>
+<div class="column">
+    <div class="portlet">
+        <div class="portlet-header">C</div>
+        <div class="portlet-content">C</div>
+    </div>
+    <div class="portlet">
+        <div class="portlet-header">D</div>
+        <div class="portlet-content">D</div>
+    </div>
+</div>
+
+
+@*<div id="container" style="min-width: 310px; height: 400px; max-width: 600px; margin: 0 auto"></div>*@

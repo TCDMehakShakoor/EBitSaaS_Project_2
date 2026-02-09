@@ -1,0 +1,1253 @@
+﻿@using TestAjax.Helpers
+
+
+@*<script src="~/Scripts/Chart.js"></script>*@
+
+@*<script src="~/Scripts/Chart.js"></script>*@
+<script src="~/Scripts/chartjs-plugin-colorschemes.js"></script>
+<script src="~/Scripts/jquery-2.1.1.js"></script>
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.8.0/chart.js"></script>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.0.0/chartjs-plugin-datalabels.js"></script>
+
+
+@*<script src="~/Scripts/chartjs-plugin-datalabels.js"></script>*@
+
+@*<script src="~/Scripts/Chart.min.js"></script>*@
+
+@*<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>*@
+@*<script src="https://cdn.jsdelivr.net/npm/chart.js@3.5.0/dist/chart.min.js"></script>*@
+
+@*<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0/dist/chartjs-plugin-datalabels.min.js"></script>*@
+@*<script src="https://cdn.jsdelivr.net/npm/chart.js@3.0.0/dist/chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>*@
+
+
+
+
+<style>
+    .small-box .icon > i.ion {
+        font-size: 70px;
+        top: 20px;
+    }
+
+    .small-box .icon > i {
+        font-size: 70px;
+        position: absolute;
+        right: 5px;
+        top: 25px;
+        transition: -webkit-transform .3s linear;
+        transition: transform .3s linear;
+        transition: transform .3s linear,-webkit-transform .3s linear;
+    }
+
+    .content {
+        background-color: #f4f6f9;
+    }
+
+    .card {
+        position: relative;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 0 solid rgba(0,0,0,.125);
+        border-radius: .25rem;
+    }
+
+    .card-body {
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        min-height: 1px;
+        padding: 1.25rem;
+    }
+</style>
+
+
+
+<script>
+    jQuery.extend({
+    getValues: function (url) {
+        var result = null;
+        $.ajax({
+            url: url,
+            type: 'get',
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            async: false,
+            success: function (data) {
+                result = data;
+            }
+        });
+        return result;
+    }
+
+});
+</script>
+
+@*<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0/dist/chartjs-plugin-datalabels.min.js"></script>*@
+
+@*<script src="https://cdn.jsdelivr.net/npm/chart.js@3.0.0/dist/chart.min.js"></script>*@
+@*<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>*@
+
+
+<script>
+
+    var tData = $.getValues("/Dashboard/MultiBarChartDataEF");
+    var tData2 = $.getValues("/Dashboard/GetSPersonProgressChart");
+    //alert(JSON.stringify(tData2));
+    var areaChartData = {
+        labels: tData.labels,
+        datasets: tData.datasets,
+    }
+
+
+
+    window.onload = function () {
+        var ctx1 = document.getElementById("barcanvas").getContext("2d");
+
+        Chart.defaults.set('plugins.datalabels', {
+            color: '#000',
+            font: {
+                weight: 'bold'
+            },
+            formatter: function (value, context) {
+                return value;
+                //var formatted = value.ToString("#,##0.00");
+                //return value;//value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") //(value * 100) + '%';
+            },
+            //formatter: Math.round,
+            //anchor: 'start',
+            //align: 'top',
+            //rotation: 360
+        });
+
+        window.myBar = new Chart(ctx1,
+            {
+                type: 'bar',
+                data: areaChartData, //tdata,
+                plugins: [ChartDataLabels],
+                options:
+                    {
+                        //tooltips: {
+                        //    callbacks: {
+                        //        label: function (tooltipItem, data) {
+                        //            var value = data.datasets[0].data[tooltipItem.index];
+                        //            if (parseInt(value) >= 1000) {
+                        //                return '$' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                        //            } else {
+                        //                return '$' + value;
+                        //            }
+                        //        }
+                        //    } // end callbacks:
+                        //}, //end tooltips     
+                        //animation: {
+                        //    duration: 0,
+                        //    onComplete: function () {
+                        //        var chartInstance = this.chart,
+                        //            ctx1 = chartInstance.ctx;
+                        //        ctx1.textAlign = 'center';
+                        //        ctx1.font = Chart.helpers.fontString(15, 'bold', Chart.defaults.global.defaultFontFamily);
+                        //        ctx1.fillStyle = "#000";
+                        //        ctx1.textBaseline = 'bottom';
+                        //        // Loop through each data in the datasets
+                        //        this.data.datasets.forEach(function (dataset, i) {
+                        //            var meta = chartInstance.controller.getDatasetMeta(i);
+                        //            meta.data.forEach(function (bar, index) {
+                        //                //var data = dataset.label + ' (' + dataset.data[index] + '%)';
+                        //                var data = dataset.data[index] + ' M';
+                        //                ctx1.fillText(data, bar._model.x, bar._model.y - 20);
+                        //            });
+                        //        });
+                        //    }
+                        //},
+                        title:
+                        {
+                            display: false,
+                            text: "ProductWise Sales Count"
+                        },
+                        //data: {
+                        //    datasets: [{
+                        //        // Change options only for labels of THIS DATASET
+                        //        datalabels: {
+                        //            color: 'red'
+                        //        }
+                        //    }]
+                        //},
+                        plugins: {
+                            colorschemes: {
+                                scheme: 'tableau.SuperfishelStone10'
+                            },
+                            //datalabels: {
+                            //    color: '#36A2EB',
+                            //    display: true
+                            //}
+                            //datalabels: {
+                            //    anchor: 'start',
+                            //    align: 'top',
+                            //    formatter: Math.round,
+                            //    font: {
+                            //        weight: 'bold'
+                            //    }
+                            //},
+
+                        },
+                        scales: {
+                            yAxes: [{
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Total Sales',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                },
+                                ticks: {
+                                    beginAtZero: true,
+                                    callback: function (value, index, values) {
+                                        if (parseInt(value) >= 1000) {
+                                            return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        } else {
+                                            return value;
+                                        }
+                                    }
+                                }
+                            }],
+                            xAxes: [{
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: 'Months of the Year',
+                                    fontStyle: 'bold',
+                                    fontSize: 20
+                                }
+                            }],
+                            //yAxes: [{
+                            //    ticks: {
+                            //        beginAtZero: true,
+                            //        //max: 10000
+                            //    }
+                            //}]
+                        },
+
+                        responsive: true,
+                        maintainAspectRatio: true
+                    }
+            });
+
+        var areaChartData2 = {
+            labels: tData2.labels,
+            datasets: tData2.datasets,
+            //labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augest', 'September', 'October', 'November', 'December'],
+            //datasets: [
+            //  {
+            //      label: 'WAQAR',
+            //      //backgroundColor: 'rgba(60,141,188,0.9)',
+            //      //backgroundColor: '#E9711D',
+            //      //borderColor: 'rgba(60,141,188,0.8)',
+            //      //borderColor: '#E9711D',
+            //      pointRadius: true,
+            //      pointColor: '#3b8bba',
+            //      pointStrokeColor: 'rgba(60,141,188,1)',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(60,141,188,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //      //barPercentage: 0.5,
+            //      //barThickness: 6,
+            //      //maxBarThickness: 8,
+            //      //minBarLength: 2
+            //  },
+            //  {
+            //      label: 'IMRAN',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: '#FFC405',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: '#FFC405',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+            //  {
+            //      label: 'REHAN',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: 'red',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: 'red',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+            //  {
+            //      label: 'ABSAR',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: 'blue',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: 'blue',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+            //  {
+            //      label: 'AUSAF',
+            //      //backgroundColor: 'rgba(210, 214, 222, 1)',
+            //      //backgroundColor: 'green',
+            //      //borderColor: 'rgba(210, 214, 222, 1)',
+            //      //borderColor: 'green',
+            //      pointRadius: false,
+            //      pointColor: 'rgba(210, 214, 222, 1)',
+            //      pointStrokeColor: '#c1c7d1',
+            //      pointHighlightFill: '#fff',
+            //      pointHighlightStroke: 'rgba(220,220,220,1)',
+            //      data: [20, 20, 20, 20, 20, 20, 20],
+            //  },
+
+            //]
+        }
+
+        var ctx3 = document.getElementById("horizontalbarcanvas").getContext("2d");
+        window.myBar3 = new Chart(ctx3,
+            {
+
+                type: 'bar',
+                data: areaChartData2,
+                plugins: [ChartDataLabels],
+                options:
+                    {
+                        //indexAxis: 'y',
+                        tooltips: {
+                            //enabled: false
+                        },
+                        hover: {
+                            //enabled: false,
+                            //duration: 0,
+                            //animationDuration: 0
+                        },
+                        //animation: {
+                        //    //duration: 0,
+                        //    onComplete: function () {
+                        //        var chartInstance = this.chart,
+                        //            ctx3 = chartInstance.ctx;
+                        //        ctx3.textAlign = 'center';
+                        //        ctx3.font = Chart.helpers.fontString(10, 'bold', Chart.defaults.global.defaultFontFamily);
+                        //        //ctx.verticalAlign = 'middle';
+                        //        ctx3.fillStyle = "#000";
+                        //        //ctx3.textBaseline = 'top';
+                        //        ctx3.textBaseline = 'bottom';
+                        //        // Loop through each data in the datasets
+                        //        this.data.datasets.forEach(function (dataset, i) {
+                        //            var meta = chartInstance.controller.getDatasetMeta(i);
+                        //            meta.data.forEach(function (bar, index) {
+                        //                //var data = dataset.label + ' (' + dataset.data[index] + '%)';
+                        //                var data = dataset.data[index] + '%';
+                        //                ctx3.fillText(data, bar._model.x, bar._model.y - 0);
+                        //                //ctx3.fillText(data, bar._model.x, bar._model.y + 3);
+                        //            });
+                        //        });
+                        //    }
+                        //},
+                        //animation: {
+                        //    duration: 500,
+                        //    easing: "easeOutQuart",
+                        //    onComplete: function () {
+                        //        var ctx = this.chart.ctx;
+                        //        ctx.font = Chart.helpers.fontString(Chart.defaults.global.defaultFontFamily, 'bold', Chart.defaults.global.defaultFontFamily);
+                        //        ctx.textAlign = 'center';
+                        //        ctx.textBaseline = 'bottom';
+
+                        //        this.data.datasets.forEach(function (dataset) {
+                        //            for (var i = 0; i < dataset.data.length; i++) {
+                        //                var model = dataset._meta[Object.keys(dataset._meta)[0]].data[i]._model,
+                        //                    scale_max = dataset._meta[Object.keys(dataset._meta)[0]].data[i]._yScale.maxHeight;
+                        //                ctx.fillStyle = '#444';
+                        //                var y_pos = model.y - 5;
+                        //                // Make sure data value does not get overflown and hidden
+                        //                // when the bar's value is too close to max value of scale
+                        //                // Note: The y value is reverse, it counts from top down
+                        //                if ((scale_max - model.y) / scale_max >= 0.93)
+                        //                    y_pos = model.y + 20;
+                        //                ctx.fillText(dataset.data[i], model.x, y_pos);
+                        //            }
+                        //        });
+                        //    }
+                        //},
+                        layout: {
+                            padding: {
+                                left: 0,
+                                right: 0,
+                                top: 0,
+                                bottom: 0
+                            },
+
+                        },
+
+                        title:
+                        {
+                            display: false,
+                            text: "Distribution Chart"
+                        },
+                        scales: {
+                            x: {
+                                stacked: true
+                            },
+                            y: {
+                                stacked: true
+                            }
+                            //xAxes: [{
+                            //    stacked: true,
+                            //}],
+                            //yAxes: [{
+                            //    stacked: true,
+                            //    beginAtZero: true,
+                            //    //max: 500
+                            //}],
+                            //y: {
+                            //    beginAtZero: true,
+                            //    max: 1000
+                            //}
+                        },
+                        plugins: {
+
+                            colorschemes: {
+
+                                scheme: 'tableau.SuperfishelStone10'
+
+                            },
+                            //datalabels: {
+                            //    anchor: 'start',
+                            //    align: 'top',
+                            //    formatter: Math.round,
+                            //    font: {
+                            //        weight: 'bold',
+                            //        size: 16
+                            //    }
+                            //}
+
+                            //datalabels: {
+                            //    anchor: 'end',
+                            //    align: 'top',
+                            //    formatter: Math.round,
+                            //    font: {
+                            //        weight: 'bold',
+                            //        size: 16
+                            //    }
+                            //}
+                        },
+                        ////legend: {
+                        ////    display: true
+                        ////},
+                        //scales: {
+                        //    xAxes: [{
+                        //        gridLines: {
+                        //            offsetGridLines: false
+                        //        }
+                        //    }]
+                        //},
+                        responsive: true,
+                        maintainAspectRatio: true,
+//                        animation: false
+                    }
+
+            });
+
+    }
+
+
+
+</script>
+
+
+
+<!-- Page specific script -->
+<script>
+    $(function () {
+        /* ChartJS
+         * -------
+         * Here we will create a few charts using ChartJS
+         */
+
+        //--------------
+        //- AREA CHART -
+        //--------------
+
+        // Get context with jQuery - using jQuery's .get() method.
+        var areaChartCanvas = $('#areaChart').get(0).getContext('2d')
+
+        var areaChartData = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+            datasets: [
+              {
+                  label: 'Digital Goods',
+                  backgroundColor: 'rgba(60,141,188,0.9)',
+                  borderColor: 'rgba(60,141,188,0.8)',
+                  pointRadius: false,
+                  pointColor: '#3b8bba',
+                  pointStrokeColor: 'rgba(60,141,188,1)',
+                  pointHighlightFill: '#fff',
+                  pointHighlightStroke: 'rgba(60,141,188,1)',
+                  data: [28, 48, 40, 19, 86, 27, 90]
+              },
+              {
+                  label: 'Electronics',
+                  backgroundColor: 'rgba(210, 214, 222, 1)',
+                  borderColor: 'rgba(210, 214, 222, 1)',
+                  pointRadius: false,
+                  pointColor: 'rgba(210, 214, 222, 1)',
+                  pointStrokeColor: '#c1c7d1',
+                  pointHighlightFill: '#fff',
+                  pointHighlightStroke: 'rgba(220,220,220,1)',
+                  data: [65, 59, 80, 81, 56, 55, 40]
+              },
+            ]
+        }
+
+        var areaChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            legend: {
+                display: false
+            },
+            scales: {
+                xAxes: [{
+                    gridLines: {
+                        display: false,
+                    }
+                }],
+                yAxes: [{
+                    gridLines: {
+                        display: false,
+                    }
+                }]
+            }
+        }
+
+        // This will get the first returned node in the jQuery collection.
+        new Chart(areaChartCanvas, {
+            type: 'line',
+            data: areaChartData,
+            options: areaChartOptions
+        })
+
+        //-------------
+        //- LINE CHART -
+        //--------------
+        var lineChartCanvas = $('#lineChart').get(0).getContext('2d')
+        var lineChartOptions = $.extend(true, {}, areaChartOptions)
+        var lineChartData = $.extend(true, {}, areaChartData)
+        lineChartData.datasets[0].fill = false;
+        lineChartData.datasets[1].fill = false;
+        lineChartOptions.datasetFill = false
+
+        var lineChart = new Chart(lineChartCanvas, {
+            type: 'line',
+            data: lineChartData,
+            options: lineChartOptions
+        })
+
+        //-------------
+        //- DONUT CHART -
+        //-------------
+        // Get context with jQuery - using jQuery's .get() method.
+        var donutChartCanvas = $('#donutChart').get(0).getContext('2d')
+        var donutData = {
+            labels: [
+                'Chrome',
+                'IE',
+                'FireFox',
+                'Safari',
+                'Opera',
+                'Navigator',
+            ],
+            datasets: [
+              {
+                  data: [700, 500, 400, 600, 300, 100],
+                  backgroundColor: ['#f56954', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc', '#d2d6de'],
+              }
+            ]
+        }
+        var donutOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+        }
+        //Create pie or douhnut chart
+        // You can switch between pie and douhnut using the method below.
+        new Chart(donutChartCanvas, {
+            type: 'doughnut',
+            data: donutData,
+            options: donutOptions
+        })
+
+        //-------------
+        //- PIE CHART -
+        //-------------
+        // Get context with jQuery - using jQuery's .get() method.
+        var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
+        var pieData = donutData;
+        var pieOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+        }
+        //Create pie or douhnut chart
+        // You can switch between pie and douhnut using the method below.
+        new Chart(pieChartCanvas, {
+            type: 'pie',
+            data: pieData,
+            options: pieOptions
+        })
+
+        //-------------
+        //- BAR CHART -
+        //-------------
+        var barChartCanvas = $('#barChart').get(0).getContext('2d')
+        var barChartData = $.extend(true, {}, areaChartData)
+        var temp0 = areaChartData.datasets[0]
+        var temp1 = areaChartData.datasets[1]
+        barChartData.datasets[0] = temp1
+        barChartData.datasets[1] = temp0
+
+        var barChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            datasetFill: false
+        }
+
+        new Chart(barChartCanvas, {
+            type: 'bar',
+            data: barChartData,
+            options: barChartOptions
+        })
+
+        window.onload = function () {
+            var ctx1 = document.getElementById("barChart").getContext("2d");
+            window.myBar = new Chart(ctx1,
+                {
+                    type: 'bar',
+                    data: barChartData,
+                    options:
+                        {
+                            title:
+                            {
+                                display: true,
+                                text: "ProductWise Sales Count"
+                            },
+                            responsive: true,
+                            maintainAspectRatio: true
+                        }
+                });
+        }
+
+        //---------------------
+        //- STACKED BAR CHART -
+        //---------------------
+        var stackedBarChartCanvas = $('#stackedBarChart').get(0).getContext('2d')
+        var stackedBarChartData = $.extend(true, {}, barChartData)
+
+        var stackedBarChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                xAxes: [{
+                    stacked: true,
+                }],
+                yAxes: [{
+                    stacked: true
+                }]
+            }
+        }
+
+        new Chart(stackedBarChartCanvas, {
+            type: 'bar',
+            data: stackedBarChartData,
+            options: stackedBarChartOptions
+        })
+    })
+</script>
+
+
+
+<div class="content-header" style="display:none">
+    <div class="row">
+
+        <div class="col-sm-6">
+            <h1 style="" class="m-0">Inventory</h1>
+        </div>
+        @*<div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">Dashboard v1</li>
+                </ol>
+            </div>*@
+
+    </div>
+
+</div>
+
+<section class="content" style="display:none">
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- small box -->
+            <!-- ./col -->
+
+
+            <div class="col-lg-4 col-6" style="">
+                <!-- small box -->
+                <div class="small-box bg-success" style="background-color: darkcyan; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                    <div class="inner">
+
+                        <h3 style="color: #fff; font-family: Tahoma">106828K <sup style="font-size: 22px">Value</sup></h3>
+                        <h2 style="color: #fff; font-family: Tahoma">24899.6 <sup style="font-size: 18px">M</sup></h2>
+                        @*<p style="color: #fff; font-size: 18px; font-family: Tahoma; font-weight: normal;">Inventory</p>*@
+                    </div>
+                    <div class="icon">
+                        <i class="ion-ios-pulse-strong"></i>
+                    </div>
+                    <div class="small-box-footer">
+                        <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Inventory</p>
+                    </div>
+                    @*<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>*@
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-6" style="">
+                <!-- small box -->
+                <div class="small-box bg-success" style="background-color: #28a745; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                    <div class="inner">
+
+                        <h3 style="color: #fff; font-family: Tahoma">106828K <sup style="font-size: 22px">Value</sup></h3>
+                        <h2 style="color: #fff; font-family: Tahoma">24899.6 <sup style="font-size: 18px">M</sup></h2>
+                        @*<p style="color: #fff; font-size: 18px; font-family: Tahoma; font-weight: normal;">Inventory</p>*@
+                    </div>
+                    <div class="icon">
+                        <i class="ion-ios-cart"></i>
+                    </div>
+                    <div class="small-box-footer">
+                        <p style=" color: #fff; font-size: 25px; font-family: Tahoma; font-weight: normal;">Purchase</p>
+                    </div>
+                    @*<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>*@
+                </div>
+            </div>
+
+
+            <div class="col-lg-4 col-6" style="">
+                <!-- small box -->
+                <div class="small-box bg-success" style="background-color: #17a2b8; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                    <div class="inner">
+
+                        <h3 style="color: #fff; font-family: Tahoma">106828K <sup style="font-size: 22px">Value</sup></h3>
+                        <h2 style="color: #fff; font-family: Tahoma">24899.6 <sup style="font-size: 18px">M</sup></h2>
+                        @*<p style="color: #fff; font-size: 18px; font-family: Tahoma; font-weight: normal;">Inventory</p>*@
+                    </div>
+                    <div class="icon">
+                        <i class="ion-bag"></i>
+                    </div>
+                    <div class="small-box-footer">
+                        <p style=" color: #fff; font-size: 25px; font-family: Tahoma; font-weight: normal;">Sale</p>
+                    </div>
+                    @*<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>*@
+                </div>
+            </div>
+
+
+
+            <!-- ./col -->
+            <!-- ./col -->
+        </div>
+    </div>
+</section>
+
+
+<div class="content-header" style="display:none">
+    <div class="row">
+
+        <div class="col-sm-6">
+            <h1 style="" class="m-0">Acccount</h1>
+        </div>
+        @*<div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">Dashboard v1</li>
+                </ol>
+            </div>*@
+
+    </div>
+
+</div>
+
+<section class="content" style="display:none">
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- small box -->
+            <!-- ./col -->
+            @*<div class="col-lg-3 col-6" style="">
+                    <div class="small-box bg-success" style="background-color: coral; border: 1px solid coral; border-radius: 10px; ">
+                        <div class="inner">
+
+                            <h3 style="color: #fff; font-family: Tahoma">1,50,000 <sup style="font-size: 20px"> Pkr</sup></h3>
+                        </div>
+                        <div class="small-box-footer">
+
+                            <p style=" color: #fff; font-size: 25px; font-family: Tahoma; font-weight: normal;"><i style="vertical-align: text-bottom; font-size: 30px;" class="ion ion-android-cart"></i> CASH IN HAND</p>
+                        </div>
+
+                    </div>
+                </div>*@
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info" style="background-color: #dc3545; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                    <div class="inner">
+                        <h3 style="color: #fff; font-family: Tahoma">708K</h3>
+                        <br />
+                        <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic ">CASH BALANCES</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-money"></i>
+                    </div>
+                    <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info" style="background-color: darkcyan; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                    <div class="inner">
+                        <h3 style="color: #fff; font-family: Tahoma">708K</h3>
+                        <br />
+                        <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">BANK BALANCES</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-credit-card"></i>
+
+                    </div>
+                    <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info" style="background-color: #17a2b8; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                    <div class="inner">
+                        <h3 style="color: #fff; font-family: Tahoma">708K</h3>
+                        <br />
+                        <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">ACCOUNTS RECEIVABLE</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-handshake-o"></i>
+
+                    </div>
+                    <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info" style="background-color: #28a745; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                    <div class="inner">
+                        <h3 style="color: #fff; font-family: Tahoma">708K</h3>
+                        <br />
+                        <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic;">ACCOUNTS PAYABLE</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-address-book-o"></i>
+
+                    </div>
+                    <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <!-- ./col -->
+            <!-- ./col -->
+        </div>
+    </div>
+</section>
+
+
+<!-- -------------------chart start---------------------- -->
+@*<section class="content">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h3 class="card-title">Bar Chart</h3>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body" style="display: block;">
+                            <div class="chart">
+                                <div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
+                                <canvas id="barChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%; display: block; width: 660px;" class="chartjs-render-monitor" width="825" height="312"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>*@
+<!-- -------------------chart end---------------------- -->
+@*<div class="row">
+        <div class="col-lg-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-green">
+                <div class="inner">
+                    <h3 style="font-size: 33px; font-weight: bold; ">Home Page </h3>
+                    <p>Currently your Home Page is set to show no information,<br /> you can customize this page please hit customize content to layout link.</p>
+                </div>
+                <div class="icon">
+                    <i class="ion ion-pie-graph"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-info">
+                <div class="inner">
+                    <h3 style="font-size: 33px; font-weight: bold; ">Home Page </h3>
+                    <p>Currently your Home Page is set to show no information,<br /> you can customize this page please hit customize content to layout link.</p>
+                </div>
+                <div class="icon">
+                    <i class="ion ion-pie-graph"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-danger">
+                <div class="inner">
+                    <h3 style="font-size: 33px; font-weight: bold; ">Home Page </h3>
+                    <p>Currently your Home Page is set to show no information,<br /> you can customize this page please hit customize content to layout link.</p>
+                </div>
+                <div class="icon">
+                    <i class="ion ion-pie-graph"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-primary">
+                <div class="inner">
+                    <h3 style="font-size: 33px; font-weight: bold; ">Home Page </h3>
+                    <p>Currently your Home Page is set to show no information,<br /> you can customize this page please hit customize content to layout link.</p>
+                </div>
+                <div class="icon">
+                    <i class="ion ion-pie-graph"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <!-- ./col -->
+        <!-- ./col -->
+        <!-- ./col -->
+
+    </div>*@
+<!-- ./col -->
+@*Mid Body*@
+
+
+<div class="row">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Account</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+
+
+                <div class="container-fluid">
+
+                    <div class="row">
+
+                        <!-- small box -->
+                        <!-- ./col -->
+
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-info" style="background-color: #dc3545; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner">
+                                    <h3 style="color: #fff; font-family: Tahoma">3,917K</h3>
+                                    <br />
+                                    <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic ">CASH BALANCE</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fa fa-money"></i>
+                                </div>
+                                <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-info" style="background-color: darkcyan; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner">
+                                    <h3 style="color: #fff; font-family: Tahoma">41,676K</h3>
+                                    <br />
+                                    <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">BANK BALANCE</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fa fa-credit-card"></i>
+
+                                </div>
+                                <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-info" style="background-color: #17a2b8; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner">
+                                    <h3 style="color: #fff; font-family: Tahoma">304K</h3>
+                                    <br />
+                                    <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic;">ACCOUNTS RECEIVABLE</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fa fa-handshake-o"></i>
+
+                                </div>
+                                <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-info" style="background-color: #28a745; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner">
+                                    <h3 style="color: #fff; font-family: Tahoma">918K</h3>
+                                    <br />
+                                    <p style="color: #fff; font-size: 18px; font-family: 'Microsoft JhengHei'; font-weight: bold; font-style: italic; ">ACCOUNTS PAYABLE</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fa fa-address-book-o"></i>
+
+                                </div>
+                                <a href="#" class="small-box-footer" style="font-size: 25px">More info <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                        <!-- ./col -->
+                        <!-- ./col -->
+                    </div>
+                </div>
+
+
+                @*<canvas id="barcanvas" width="6" height="1"></canvas>*@
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="row">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Inventory</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+            <div class="box-body border-radius-none">
+
+
+                <div class="container-fluid">
+
+                    <div class="row">
+
+                        <!-- small box -->
+                        <!-- ./col -->
+
+
+                        <div class="col-lg-4 col-6" style="">
+                            <!-- small box -->
+                            <div class="small-box bg-success" style="background-color: darkcyan; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner">
+
+                                    <h3 style="color: #fff; font-family: Tahoma">106,828K <sup style="font-size: 22px">Value</sup></h3>
+                                    <h2 style="color: #fff; font-family: Tahoma">24,899.6 <sup style="font-size: 18px">M</sup></h2>
+                                    @*<p style="color: #fff; font-size: 18px; font-family: Tahoma; font-weight: normal;">Inventory</p>*@
+                                </div>
+                                <div class="icon">
+                                    <i class="ion-ios-pulse-strong"></i>
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma;">Reserves</p>
+                                </div>
+                                @*<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>*@
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="col-lg-4 col-6" style="">
+                            <!-- small box -->
+                            <div class="small-box bg-success" style="background-color: #17a2b8; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner">
+
+                                    <h3 style="color: #fff; font-family: Tahoma">859,112K <sup style="font-size: 22px">Value</sup></h3>
+                                    <h2 style="color: #fff; font-family: Tahoma">204,256.8 <sup style="font-size: 18px">M</sup></h2>
+                                    @*<p style="color: #fff; font-size: 18px; font-family: Tahoma; font-weight: normal;">Inventory</p>*@
+                                </div>
+                                <div class="icon">
+                                    <i class="ion-bag"></i>
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma; font-weight: normal;">Sales</p>
+                                </div>
+                                @*<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>*@
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-6" style="">
+                            <!-- small box -->
+                            <div class="small-box bg-success" style="background-color: #28a745; box-shadow: 0 0 1px rgba(0,0,0,.125),0 1px 3px rgba(0,0,0,.2); border-radius: 10px; ">
+                                <div class="inner">
+
+                                    <h3 style="color: #fff; font-family: Tahoma">93,067K <sup style="font-size: 22px">Value</sup></h3>
+                                    <h2 style="color: #fff; font-family: Tahoma">228,840 <sup style="font-size: 18px">M</sup></h2>
+                                    @*<p style="color: #fff; font-size: 18px; font-family: Tahoma; font-weight: normal;">Inventory</p>*@
+                                </div>
+                                <div class="icon">
+                                    <i class="ion-ios-cart"></i>
+                                </div>
+                                <div class="small-box-footer">
+                                    <p style=" color: #fff; font-size: 25px; font-family: Tahoma; font-weight: normal;">Purchases</p>
+                                </div>
+                                @*<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>*@
+                            </div>
+                        </div>
+
+                        <!-- ./col -->
+                        <!-- ./col -->
+                    </div>
+                </div>
+
+
+                @*<canvas id="barcanvas" width="6" height="1"></canvas>*@
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="row">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Distribution Chart</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+                <canvas id="barcanvas" width="6" height="2"></canvas>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="row">
+    <section class="col-lg-12 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header" style="background-color: #3c8dbc;">
+                <i style="color: #fff; font-size: 25px" class="fa fa-th"></i>
+                <h3 class="box-title" style="color: #fff; font-size: 25px">Sales Person Progress</h3>
+                <div class="box-tools pull-right">
+                    <button style="background-color: #fff; text-align: center; vertical-align: middle" type="button" class="btn btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus" style="color: #3c8dbc; font-size: 21px; "></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="box-body border-radius-none">
+                <canvas id="horizontalbarcanvas" width="6" height="2"></canvas>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<div class="row" style="display:none">
+    <section class="col-lg-7 connectedSortable">
+        <div class="box box-solid">
+            <div class="box-header ">
+                <i class="fa fa-th"></i>
+                <h3 class="box-title">Chart</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="remove">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="box-body border-radius-none">
+                <canvas id="Piecanvas" width="6" height="4"></canvas>
+            </div>
+        </div>
+    </section>
+    <section class="col-lg-5 connectedSortable">
+
+        <div class="box box-solid bg-teal-gradient">
+            <div class="box-header">
+                <i class="fa fa-th"></i>
+                <h3 class="box-title">Chart</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn bg-teal btn-sm" data-widget="remove">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="box-body border-radius-none">
+
+                <div id="container" style="height: 250px;"></div>
+            </div>
+        </div>
+    </section>
+
+
+</div>
+@*End Mid Body*@
+
+
+
+<script src="~/Scripts/AdminLTE/dist/js/pages/dashboard.js"></script>

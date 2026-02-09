@@ -1,0 +1,142 @@
+﻿@using TestAjax.Helpers
+@model IEnumerable<CoreModel.Models.IOpeningMView>
+
+@{
+    ViewBag.Title = "Index";
+
+
+}
+<style>
+    .Descc {
+        font-size: 11px;
+        color: gray;
+    }
+</style>
+
+                        <link rel="stylesheet" href="~/Content/style.css" />
+
+            <h2 style="color: #3276b1; font-family:'Times New Roman'; font-weight:200;">Inventory Opening</h2>
+                      @if (TempData["msg2"] != null)
+                      {
+                          <div class="alert alert-info" role="alert">
+                              <strong>Info!</strong> @TempData["msg2"].ToString()
+
+                          </div>
+                      }
+
+
+             
+                      <input style="display:none;"  id="cInPutType" type="text" value="@TempData["cInPutType"]" />
+
+
+                      <div id="Searchdiv" class="form-horizontal">
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Company", htmlAttributes: new { @class = "control-label hidden" })
+                                  @Html.DropDownList("CompanyID", null, htmlAttributes: new { @class = "form-control  selectpicker hidden", @id = "Company" })
+                              </div>
+                          </div>
+
+                          @*<div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Party", htmlAttributes: new { @class = "control-label " })
+                                  @Html.DropDownList("BookCode", null, htmlAttributes: new { @class = "form-control selectpicker", @id = "Book" })
+
+                              </div>
+                          </div>*@
+
+                          <div class="row">
+                              <div class="col-md-3">                                
+                                  @Html.Label("Form", htmlAttributes: new { @class = "control-label " })                                   
+                                  <div class="inner-addon right-addon ">
+                                      <i class="glyphicon glyphicon-calendar"></i>
+                                      @Html.TextBox("FDate", Convert.ToDateTime(Session["FromDate"].ToString()).Date.ToString("MM/dd/yyyy"), new { @class = "form-control", @id = "FDate", autocomplete = "off" })
+                                      @*@Html.TextBox("FDate", DateTime.Now.ToShortDateString(), new { @class = "form-control", @id = "FDate", autocomplete = "off" })*@
+
+                                  </div>
+                                  </div>
+                              <div class="col-md-3">
+                                  @Html.Label("To", htmlAttributes: new { @class = "control-label  " })
+                                  <div class="inner-addon right-addon ">
+                                      <i class="glyphicon glyphicon-calendar"></i>
+                                      @Html.TextBox("TDate", DateTime.Now.ToShortDateString(), new { @class = "form-control", @id = "TDate", autocomplete = "off" })
+                                  </div>
+                                  </div>
+
+                          </div>
+                          <div class="row">
+                              <div class="col-md-6">
+                                  @Html.Label("Search", htmlAttributes: new { @class = "control-label" })
+                                  @Html.TextBox("Search", null, htmlAttributes: new { @class = "form-control", autocomplete = "off", @id = "Search" })
+                              </div>
+                              <div class="col-md-6">
+                                  <div class="ManualHeader">
+                                      <a name="Create" data-modal="" href="InventoryOpening/Create/@ViewBag.MenuID" class="btn btn-success pull-right"><span class="glyphicon glyphicon-plus"></span><span> Create</span></a>
+                                  </div>
+
+                              </div>
+                          </div>
+                              <hr />
+                          </div>
+                      
+                      <table id="myGrid" class="table table-hover" width="100%">
+                          <thead>
+                              <tr>
+                                  <th>
+                                      @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "InventoryOpening", routeValues: new { id = @ViewBag.MenuID }, htmlAttributes: new { data_modal = "", @class = "btn btn-success pull-left" })*@
+
+                                  </th>
+                                  <th style="display:none;">
+
+                                  </th>
+                                  <th>
+                                      @Html.Label("Date")
+                                  </th>
+                                  <th>
+                                      @Html.Label("Ref #")
+                                  </th>
+                                  <th>
+                                      @Html.Label("Item")
+                                  </th>
+                                  
+                                  <th>
+                                      @Html.Label("Quantity")
+                                  </th>
+                                  <th>
+                                      @Html.Label("Rate")
+                                  </th>
+
+                               
+                                  <th id="numberheading">
+                                      @Html.Label("Amount")
+                                  </th>
+                                  <th>
+                                  </th>
+                              
+                             
+
+
+                              </tr>
+                          </thead>
+                      </table>
+
+                          <div id='myModal' class='modal fade in'>
+                              <div class="modal-dialog">
+                                  <div class="modal-content">
+                                      <div id='myModalContent'></div>
+                                  </div>
+                              </div>
+                          </div>
+                      <div id='myModal-Delete' class='modal fade in' data-backdrop="static">
+                          <div class="modal-dialog">
+                              <div class="modal-content">
+                                  <div id='myModalContent-Delete'></div>
+                              </div>
+                          </div>
+                      </div>
+
+                      @section Scripts {
+                      <script src="~/Scripts/Forms/InventoryOpening.js"></script>
+                      <script src="~/Scripts/Forms/modal-setting.js"></script>
+                      <script src="~/Scripts/AllDate.js"></script>
+                      }

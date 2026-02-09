@@ -1,0 +1,187 @@
+﻿@using TestAjax.Helpers
+@model CoreModel.Models.CBookM
+
+@{
+    ViewBag.Title = "Edit";
+    
+}
+@{
+
+    int EditLock = ViewBag.EditLock;
+        int IsAdminChk = Convert.ToInt32(Session["IsAdminUser"]);
+}
+
+
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+
+    <div class="row">
+        <div class="col-md-6">
+            <h2 class="Inputhead">@ViewBag.Heading</h2>
+            <span class="MiniHeading">Cash Receipt</span>
+        </div>
+        <div class="col-md-6">
+            <div class="ManualHeader">
+                @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span> <span> Insert Transition</span>", "Add", "Create", "CBookD", routeValues: new { PersonId = Model.Id }, htmlAttributes: new { data_modal = "", @class = "btn btn-info" })*@
+
+                <button class="btn btn-success" onclick="location.href='@Html.EncodedActionLink("", "Index", "CashReceipt", new { FID = @ViewBag.MenuID }, null)';return false;">
+                    <span class='glyphicon glyphicon-saved'></span>
+                    <span>Update</span>
+                </button>
+                @if (EditLock == 0)
+                {
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Cancel</span>", "Cancel", "Cancel", "CashReceipt", routeValues: new { id = Model.Id }, htmlAttributes: new { @class = "btn btn-default" })
+
+                }
+                else
+                {
+                    @Html.EncodedActionLink("<span class='glyphicon glyphicon-remove'></span> <span>Close</span>", "Index", "CashReceipt", new { FID = @ViewBag.MenuID }, htmlAttributes: new { @class = "btn btn-default" })
+                }
+            </div>
+            @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "Addresses", routeValues: new { PersonId = ViewBag.PersonID }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary pull-right" })
+                @Html.NoEncodeActionLink(null,"Edit", "Edit", "CashReceiptVoucher", new { FID = @ViewBag.MenuID }, null)*@
+        </div>
+
+    </div>
+
+
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.MCode)
+    @Html.HiddenFor(model => model.CompanyID)
+    @Html.HiddenFor(model => model.InputType)
+    @Html.HiddenFor(model => model.UserID)
+    @Html.HiddenFor(model => model.Voucher)
+    @Html.HiddenFor(model => model.Posted, htmlAttributes: new { @id = "Posted" })
+    @Html.HiddenFor(model => model.CurrentDate)
+    <div class="row">
+        <div class="col-md-6">
+            @*  @Html.LabelFor(model => model.CompanyID, "Company", new { @class = "control-label" })*@
+            @Html.LabelFor(model => model.CompanyID, new { @class = "control-label hidden" })
+            @Html.DropDownList("CompanyID", null, htmlAttributes: new { @disabled = "disabled", @readonly = "readonly", @class = "form-control selectpicker hidden" })
+            @Html.ValidationMessageFor(model => model.CompanyID)
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            @Html.LabelFor(model => model.BookCode, htmlAttributes: new { @class = "control-label" })
+            @Html.DropDownList("BookCode", null, htmlAttributes: new { @class = "form-control selectpicker" })
+            @Html.ValidationMessageFor(model => model.BookCode)
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            @Html.LabelFor(model => model.VDate, htmlAttributes: new { @class = "control-label" })
+            <div class="inner-addon right-addon">
+                <i class="glyphicon glyphicon-calendar"></i>
+                @Html.EditorFor(model => model.VDate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.VDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            @Html.LabelFor(model => model.Voucher, htmlAttributes: new { @class = "control-label" })
+            @Html.TextBoxFor(model => model.Voucher, htmlAttributes: new { disabled = "disabled", @style = "background:#ffffff !important;", @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Voucher, "", new { @class = "text-danger" })
+        </div>
+
+
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            @Html.LabelFor(model => model.Remarks, htmlAttributes: new { @class = "control-label" })
+
+            @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+            @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+
+
+
+    &nbsp;
+</div>
+}
+
+
+<!-- modal placeholder-->
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+<div id='myModal-Delete' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent-Delete'></div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12" id="replacetarget">
+        @{ Html.RenderAction("Index", "CBookD", new { id = Model.Id, CompanyID = Model.CompanyID }); }
+    </div>
+</div>
+@*<script>
+
+    $(document).ready(function () {
+
+        var ShowR = $("#Posted").val();
+        if (ShowR == "False") {
+
+
+            $("#isLock").hide();
+
+        } else {
+
+
+            $("#isLock").show();
+        }
+
+        $("#btnUpload").click(function () {
+
+
+            var result = $("#Posted").val();
+            if (result == "False") {
+                $('#Posted').val("True");
+                $("#isLock").show();
+
+
+            } else {
+                $('#Posted').val("False");
+                $("#isLock").hide();
+
+            }
+
+
+
+        });
+
+    });
+</script>*@
+
+
+
+
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+
+
+<script src="~/Scripts/AllDate.js"></script>
+
+
+
+}

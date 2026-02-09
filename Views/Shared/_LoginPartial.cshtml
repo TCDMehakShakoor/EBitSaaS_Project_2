@@ -1,0 +1,63 @@
+﻿@using TestAjax.Helpers
+@using Microsoft.AspNet.Identity
+@if (Session["userName"] != null)
+{
+    using (Html.BeginForm("Logout", "Login", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    {
+    @Html.AntiForgeryToken()
+               <ul class="nav navbar-nav">
+
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img src="@Session["Userpath"]" class="user-image" alt="User Image">
+                                <span class="hidden-xs">@Session["userName"]</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img src="@Session["Userpath"]" class="img-circle" alt="User Image">
+                                    <p>
+                                        @Session["userName"] 
+                                
+                                    </p>
+                                </li>
+                                <!-- Menu Body -->
+                            
+                                <!-- Menu Footer-->
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                        
+                                        @Html.NoEncodeActionLink("Change Password","Change Password", "ChangePassword", "Login", routeValues: new { id = @Session["UserID"] }, htmlAttributes: new { @class = "btn btn-default" })
+                                        
+                                    </div>
+                                    <div class="pull-right">
+                                        <a href="/Login/Logout" class="btn btn-default btn-flat">Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                   
+                    </ul>
+    
+        
+    @*<ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span class="glyphicon glyphicon-user"></span> @Session["userName"]<span class="caret"></span></a>          
+                <ul class="dropdown-menu">
+                    <li><a href="/Account/Account/ChangePassword"><span class="Spansize">Change Password</span><span class="glyphicon glyphicon-lock pull-right"></span></a></li>
+                    <li><a href="/Account/Account/Settings"><span class="Spansize">Settings</span><span class="glyphicon glyphicon-wrench pull-right"></span></a></li>
+                    <li role="separator" class="divider"></li>
+                    <li><a href="/Login/Logout"><span class="Spansize">Logout</span> <span class="glyphicon glyphicon-log-out pull-right"></span></a></li>
+                </ul>
+        </li>
+    </ul>*@
+    }
+}
+else
+{
+
+
+    <ul class="nav navbar-nav navbar-right">
+        <li>@Html.ActionLink("Register", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink" })</li>
+        <li>@Html.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })</li>
+    </ul>
+}

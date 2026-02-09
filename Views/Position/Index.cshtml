@@ -1,0 +1,45 @@
+﻿@using TestAjax.Helpers
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<link rel="stylesheet" href="~/Content/style.css" />
+<script src="~/Scripts/Forms/Position.js"></script>
+<script src="~/Scripts/Forms/modal-master-setting.js"></script>
+<h2>Position</h2>
+
+<div id="Searchdiv" class="form-horizontal">
+    <div class="row">
+        <div class="col-md-4">
+            @Html.Label("Search", htmlAttributes: new { @class = "control-label" })
+            @Html.TextBox("Search", null, htmlAttributes: new { @class = "form-control", autocomplete = "off", @id = "Search" })
+        </div>
+    </div>
+    &nbsp;
+</div>
+<table id="myGrid" class="table table-hover" width="100%">
+    <thead>
+        <tr>
+            <th>
+                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "Position", routeValues: null, htmlAttributes: new { data_modal = "", @class = "btn btn-success pull-left" })
+            </th>
+            <th>#</th>
+            <th>
+                @Html.Label("Name")
+            </th>
+            <th>
+                @Html.Label("Description")
+            </th>
+            <th>
+            </th>
+        </tr>
+    </thead>
+</table>
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
